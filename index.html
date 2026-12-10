@@ -235,6 +235,27 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .yn-note{margin:.3rem 0 0;font-size:.92rem;color:var(--ink-light);line-height:1.5}
 .yn-entry{padding-bottom:.7rem;border-bottom:1px solid var(--line)}
 .yn-entry:last-child{border-bottom:0}
+/* Edit on a journal entry */
+.journal-entry-view,.yn-hl,.yn-entry{position:relative}
+.journal-entry-view .journal-entry-body,.yn-hl,.yn-entry{padding-right:3.6rem}
+.entry-edit{position:absolute;top:.1rem;right:.3rem;min-height:44px;min-width:44px;padding:0 .7rem;border:0;border-radius:22px;background:transparent;color:var(--burgundy);font:600 .82rem 'Lora',serif;cursor:pointer}
+.entry-edit:hover,.entry-edit:focus-visible{background:var(--parchment-mid)}
+.je-acts{display:flex;align-items:center;gap:.2rem}.je-acts .entry-edit{position:static;min-height:40px}
+/* The entry editor: the whole screen, sized to what the keyboard leaves */
+#entryEdit{position:fixed;left:0;right:0;top:0;height:100%;z-index:8650;background:var(--parchment);display:flex;flex-direction:column}
+.ee-head{flex:none;padding:calc(.6rem + env(safe-area-inset-top)) 1rem .7rem;background:#0f1a2e;color:#fff}
+.ee-head h3{margin:0;font:600 1.05rem 'Playfair Display',serif}
+.ee-head p{margin:.1rem 0 0;font-size:.8rem;color:var(--gold-lt);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ee-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:1rem}
+.ee-body label{display:block;margin-bottom:.3rem;font:.74rem 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--ink-faint)}
+.ee-body textarea,.ee-body input{width:100%;padding:.7rem .8rem;border:1.5px solid var(--parchment-dark);border-radius:var(--r-sm);background:var(--cream);color:var(--ink);font:1.05rem/1.55 'Lora',Georgia,serif}
+.ee-body textarea{field-sizing:content;min-height:9rem;max-height:60vh;resize:none}
+.ee-body textarea.ee-short{min-height:4.5rem}
+.ee-body textarea:focus,.ee-body input:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(31,58,104,.12)}
+.ee-foot{flex:none;display:flex;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--parchment)}
+.ee-foot button{flex:1;min-height:48px;border-radius:24px;border:1.5px solid var(--burgundy);background:transparent;color:var(--burgundy);font:700 .98rem 'Playfair Display',serif;cursor:pointer}
+.ee-foot button.p{background:var(--burgundy);color:#fff}
+
 .yn-text{margin:.2rem 0 0;line-height:1.6;white-space:pre-wrap}
 .yn-words{display:grid;gap:.4rem}
 .yn-word{display:block;width:100%;min-height:48px;padding:.55rem .75rem;border:1px solid var(--parchment-dark);border-radius:10px;background:var(--parchment);text-align:left;cursor:pointer;font-family:'Lora',serif;color:var(--ink)}
@@ -4842,13 +4863,137 @@ function renderJournalEntries(bookId){
     return `<div class="journal-entry">
       <div class="journal-entry-head">
         <span class="journal-entry-date">${fmtDate(e.date)}${e.time?` · ${e.time}`:''}${journalTag(e)}</span>
-        <button class="journal-entry-del" onclick="deleteJournalEntry('${bookId}',${idx})">✕</button>
+        <span class="je-acts">${entryEditHtml(bookId,e)}<button class="journal-entry-del" onclick="deleteJournalEntry('${bookId}',${idx})">✕</button></span>
       </div>
       <div class="journal-entry-text">${journalBodyHtml(e)}</div>
       ${hlWordsButton(bookId,e)}
     </div>`;
   }).join('');
 }
+
+// ══════════════════════════════════════════
+// EDITING A JOURNAL ENTRY
+// ══════════════════════════════════════════
+// A note or highlight can be corrected from the Journal, a book's Notes tab or
+// the book editor. Sync tells entries apart by their text (entryKey), so an edit
+// that changes the text is a delete of the old entry plus a new one, with a
+// tombstone so the old wording can't come back from another device. An edit that
+// only changes the page or note keeps the same key; the copy stamped newer wins.
+
+// What an edited entry becomes. Pure.
+function editedEntry(old,fields,now){
+  const clean=v=>String(v==null?'':v).trim();
+  const e={...old};
+  if(fields.text!==undefined)e.text=clean(fields.text);
+  if(isHighlight(old))for(const k of ['page','note']){
+    if(fields[k]===undefined)continue;
+    const v=clean(fields[k]);
+    if(v)e[k]=v;else delete e[k];
+  }
+  const was=[clean(old.text),clean(old.page),clean(old.note)],is=[e.text,clean(e.page),clean(e.note)];
+  e.at=now;
+  return {entry:e,changed:was.join('\u0001')!==is.join('\u0001'),keyChanged:entryKey(e)!==entryKey(old)};
+}
+// Applies an edit to the entry whose key is oldKey, in place. Returns what
+// happened: 'edited' | 'merged' (now identical to another entry) | 'same' |
+// 'empty' | 'gone' (changed or removed since it was shown). Pure but for db.
+function applyEntryEdit(db,bookId,oldKey,fields,now){
+  const list=db[bookId]||[];
+  const i=list.findIndex(x=>entryKey(x)===oldKey);
+  if(i<0)return {status:'gone'};
+  const old=list[i],r=editedEntry(old,fields,now);
+  if(!r.entry.text)return {status:'empty'};
+  if(!r.changed)return {status:'same'};
+  if(r.keyChanged&&list.some((x,k)=>k!==i&&entryKey(x)===entryKey(r.entry))){list.splice(i,1);return {status:'merged',old};}
+  list[i]=r.entry;
+  return {status:'edited',old,entry:r.entry,keyChanged:r.keyChanged};
+}
+function saveEntryEdit(bookId,oldKey,fields){
+  const r=applyEntryEdit(journalDB,bookId,oldKey,fields,Date.now());
+  if(r.status==='merged'||(r.status==='edited'&&r.keyChanged))tombstoneEntries('j',bookId,[r.old]);
+  if(r.status==='merged'||r.status==='edited')save(SK.journal,journalDB);
+  return r.status;
+}
+
+function entryEditHtml(bookId,e){
+  return `<button type="button" class="entry-edit" data-book="${esc(bookId)}" data-key="${esc(entryKey(e))}" aria-label="Edit this entry">✎ Edit</button>`;
+}
+function entryEditEl(bookId,e){
+  const b=vEl('button','entry-edit','✎ Edit');b.type='button';b.dataset.book=bookId;b.dataset.key=entryKey(e);b.setAttribute('aria-label','Edit this entry');
+  return b;
+}
+
+// Every screen that lists entries, redrawn after an edit. The Journal keeps the
+// books you had open.
+function refreshEntryViews(bookId){
+  const jv=document.getElementById('view-journal');
+  if(jv&&jv.classList.contains('active')){
+    const open=[...document.querySelectorAll('#journalViewContent .journal-entries-wrap')].filter(x=>x.style.display!=='none').map(x=>x.id.replace('jsection-',''));
+    renderJournalView();
+    for(const id of open)toggleJournalSection(id);
+  }
+  if(bookHomeOpen())renderBookHome();
+  const bm=document.getElementById('bookModal');
+  if(bm&&bm.style.display!=='none'&&editId===bookId)renderJournalEntries(bookId);
+  renderLibrary();
+}
+
+function openEntryEditor(bookId,key){
+  const b=books.find(x=>x.id===bookId),e=(journalDB[bookId]||[]).find(x=>entryKey(x)===key);
+  if(!b||!e){toast('That entry has changed — open it again.','err');return;}
+  if(document.getElementById('entryEdit'))return;
+  const hl=isHighlight(e),prevOverflow=document.body.style.overflow;
+  const ov=vEl('div');ov.id='entryEdit';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','eeTitle');
+  const head=vEl('div','ee-head'),h=vEl('h3',null,hl?'Edit highlight':'Edit note');h.id='eeTitle';
+  head.append(h,vEl('p',null,`${ddShort(b.title)} · ${fmtDate(e.date)}${e.time?' · '+e.time:''}`));
+  const body=vEl('div','ee-body');
+  const field=(id,label,el)=>{const w=vEl('div'),l=vEl('label',null,label);l.htmlFor=id;el.id=id;w.append(l,el);body.append(w);return el;};
+  const area=(v,short)=>{const t=document.createElement('textarea');t.value=v||'';if(short)t.className='ee-short';return t;};
+  const text=field('eeText',hl?'PASSAGE':'YOUR NOTE',area(e.text));
+  let page=null,note=null;
+  if(hl){
+    page=document.createElement('input');page.type='text';page.inputMode='numeric';page.value=e.page||'';page.placeholder='e.g. 142';
+    note=area(e.note,true);note.placeholder='Why it stayed with you (optional)';
+    field('eePage','PAGE',page);field('eeNote','YOUR NOTE',note);
+  }
+  const read=()=>({text:text.value,...(hl?{page:page.value,note:note.value}:{})});
+  const initial=JSON.stringify(read());
+  const foot=vEl('div','ee-foot');
+  const cancel=vEl('button',null,'Cancel');cancel.type='button';cancel.id='eeCancel';
+  const saveB=vEl('button','p','Save');saveB.type='button';saveB.id='eeSave';
+  foot.append(cancel,saveB);
+  ov.append(head,body,foot);document.body.append(ov);document.body.style.overflow='hidden';
+  // Follow the part of the screen the keyboard leaves, so the Save button and
+  // the text being typed never sit underneath it.
+  const vv=window.visualViewport;
+  const fit=()=>{if(!vv)return;ov.style.height=vv.height+'px';ov.style.top=vv.offsetTop+'px';};
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit();}
+  const keep=ev=>{if(ev.key==='Escape'&&!document.getElementById('appAsk')){ev.preventDefault();leave();}};
+  document.addEventListener('keydown',keep);
+  const close=()=>{
+    if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit);}
+    document.removeEventListener('keydown',keep);ov.remove();document.body.style.overflow=prevOverflow;
+  };
+  const leave=async()=>{
+    if(JSON.stringify(read())!==initial&&!await appAsk({title:'Discard your changes?',message:'What you changed here won’t be saved.',ok:'Discard',cancel:'Keep editing',danger:true}))return;
+    close();
+  };
+  cancel.addEventListener('click',leave);
+  saveB.addEventListener('click',()=>{
+    const st=saveEntryEdit(bookId,key,read());
+    if(st==='empty'){toast(hl?'The passage can’t be empty.':'The note can’t be empty.','err');text.focus();return;}
+    close();
+    if(st==='gone'){toast('That entry changed on another device — open it again.','err');return;}
+    if(st==='same')return;
+    refreshEntryViews(bookId);
+    toast(st==='merged'?'Saved — it matched another entry, so they’re one now.':'Saved','ok');
+  });
+  text.focus();text.setSelectionRange(text.value.length,text.value.length);
+}
+document.addEventListener('click',ev=>{
+  const btn=ev.target&&ev.target.closest&&ev.target.closest('.entry-edit');
+  if(btn)openEntryEditor(btn.dataset.book,btn.dataset.key);
+});
 
 // ══════════════════════════════════════════
 // LOAN LOG
@@ -6978,6 +7123,7 @@ function journalBookSection(b){
         <div class="journal-entry-text-view">${journalBodyHtml(e)}</div>
         ${hlWordsButton(b.id,e)}
       </div>
+      ${entryEditHtml(b.id,e)}
     </div>`).join('');
 
   return `<div class="journal-book-section">
@@ -8124,6 +8270,7 @@ function bookNotesKids(b,withReview){
       const meta=[e.page?`p. ${e.page}`:'',fmtShortDate(e.date)].filter(Boolean).join(' · ');
       d.append(vEl('span','yn-meta',meta));
       if(e.note)d.append(vEl('p','yn-note',e.note));
+      d.append(entryEditEl(b.id,e));
       list.append(d);
     }
     sec('HIGHLIGHTS',list);
@@ -8132,7 +8279,7 @@ function bookNotesKids(b,withReview){
     const list=vEl('div','yn-list');
     for(const e of notes){
       const d=vEl('div','yn-entry');
-      d.append(vEl('span','yn-meta',fmtShortDate(e.date)+(e.time?` · ${e.time}`:'')),vEl('p','yn-text',e.text));
+      d.append(vEl('span','yn-meta',fmtShortDate(e.date)+(e.time?` · ${e.time}`:'')),vEl('p','yn-text',e.text),entryEditEl(b.id,e));
       list.append(d);
     }
     sec('JOURNAL',list);

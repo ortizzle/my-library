@@ -3905,6 +3905,128 @@ test('the Report says how a book compares with your usual pace, and the Stats pa
   await ctx.close();
 });
 
+// ── Editing a journal entry ──────────────────────────────────────────────
+
+const EDIT_HL = { date: '2026-06-10', time: '9:00 PM', type: 'highlight', text: 'Lucy danced to anotherr record.', page: '112', note: 'tender', at: 5 };
+const EDIT_NOTE = { date: '2026-06-11', time: '8:00 PM', text: 'Slow start, then it opens up.', at: 5 };
+const EDIT_HL_TEXT = EDIT_HL.text;
+async function seedEditable(page) {
+  await seedFinished(page);
+  await page.evaluate(([h, n]) => { journalDB = { b1: [{ ...h }, { ...n }] }; save(SK.journal, journalDB); showView('journal'); }, [EDIT_HL, EDIT_NOTE]);
+  await page.click('.journal-book-header');
+}
+
+test('the Journal edits a highlight: a roomy editor, the text fixed, the sync told, the section still open', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditable(page);
+  const oldKey = await page.evaluate(() => entryKey(journalDB.b1[0]));
+  await page.locator('.journal-entry-view', { hasText: 'anotherr record' }).locator('.entry-edit').click();
+  const ed = page.locator('#entryEdit');
+  assert.equal(await ed.isVisible(), true);
+  assert.match(await ed.locator('.ee-head').textContent(), /Edit highlight[\s\S]*The House in the Cerulean Sea/);
+  assert.equal(await page.inputValue('#eeText'), 'Lucy danced to anotherr record.');
+  assert.equal(await page.inputValue('#eePage'), '112');
+  assert.equal(await page.inputValue('#eeNote'), 'tender');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'eeText', 'typing starts in the passage');
+  // The editor is the whole screen and uses the readable size.
+  const box = await ed.boundingBox();
+  const win = await page.evaluate(() => [innerWidth, innerHeight]);
+  assert.deepEqual([Math.round(box.width), Math.round(box.height)], win, 'it fills the whole window');
+  assert.ok(await page.evaluate(() => parseFloat(getComputedStyle(document.getElementById('eeText')).fontSize) >= 16), 'text at least 16px');
+  await page.fill('#eeText', 'Lucy danced to another record.');
+  await page.fill('#eePage', '113');
+  await page.fill('#eeNote', '');
+  await page.click('#eeSave');
+  assert.equal(await ed.count(), 0, 'it closes');
+  const saved = await page.evaluate(() => journalDB.b1.find(e => e.type === 'highlight'));
+  assert.equal(saved.text, 'Lucy danced to another record.');
+  assert.equal(saved.page, '113');
+  assert.equal('note' in saved, false, 'a cleared note is removed');
+  assert.ok(saved.at > 5, 'stamped newer');
+  assert.equal(await page.evaluate(k => Object.keys(entryDeletedDB).some(x => x.endsWith(k)), oldKey), true, 'the old wording is tombstoned');
+  assert.equal(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('trr_v1_entrydel') || '{}')).length), 1, 'and saved');
+  // The Journal shows the new text without collapsing the book you had open.
+  assert.equal(await page.isVisible('#jsection-b1'), true);
+  assert.match(await page.textContent('#jsection-b1'), /Lucy danced to another record\.[\s\S]*p\. 113/);
+  assert.doesNotMatch(await page.textContent('#jsection-b1'), /anotherr/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('editing only the page keeps the entry’s identity (no tombstone); an empty passage is refused', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditable(page);
+  await page.locator('.journal-entry-view', { hasText: 'anotherr record' }).locator('.entry-edit').click();
+  await page.fill('#eePage', '120');
+  await page.click('#eeSave');
+  assert.equal(await page.evaluate(() => Object.keys(entryDeletedDB).length), 0, 'same wording, same identity');
+  assert.equal(await page.evaluate(() => journalDB.b1[0].page), '120');
+  await page.locator('.journal-entry-view', { hasText: 'anotherr record' }).locator('.entry-edit').click();
+  await page.fill('#eeText', '   ');
+  await page.click('#eeSave');
+  assert.equal(await page.locator('#entryEdit').isVisible(), true, 'stays open');
+  assert.match(await page.textContent('.toast-wrap'), /can’t be empty/);
+  assert.equal(await page.evaluate(() => journalDB.b1[0].text), EDIT_HL_TEXT, 'nothing changed');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('cancelling asks before throwing away a change, and not otherwise', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditable(page);
+  const edit = () => page.locator('.journal-entry-view', { hasText: 'Slow start' }).locator('.entry-edit').click();
+  await edit();
+  await page.click('#eeCancel');
+  assert.equal(await page.locator('#entryEdit').count(), 0, 'no change, no question');
+  assert.equal((await page.evaluate(() => window.__asked)).length, 0);
+  await edit();
+  await page.fill('#eeText', 'Changed my mind.');
+  await page.click('#eeCancel');
+  await page.locator('#entryEdit').waitFor({ state: 'detached' });
+  assert.match((await page.evaluate(() => window.__asked)).join(' '), /Discard your changes\?/);
+  assert.equal(await page.evaluate(() => journalDB.b1.find(e => !e.type).text), 'Slow start, then it opens up.', 'unchanged');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a note is edited from a book’s Notes tab, and the same button is in the book editor’s journal', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page);
+  await page.evaluate(([h, n]) => { journalDB = { b1: [{ ...h }, { ...n }] }; save(SK.journal, journalDB); openBook('b1'); }, [EDIT_HL, EDIT_NOTE]);
+  await page.click('#bookHome .bh-tab:text-is("Your notes")');
+  assert.equal(await page.locator('#bookHome .bh-body .entry-edit').count(), 2, 'one on the highlight, one on the note');
+  await page.locator('#bookHome .yn-entry .entry-edit').click();
+  assert.match(await page.textContent('#entryEdit .ee-head'), /Edit note/);
+  assert.equal(await page.locator('#eePage').count(), 0, 'a plain note has no page field');
+  await page.fill('#eeText', 'Slow start, then it opens up beautifully.');
+  await page.click('#eeSave');
+  assert.match(await page.textContent('#bookHome .bh-body'), /opens up beautifully/, 'the tab shows it at once');
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Your notes', 'and stays where it was');
+  // The book editor's own journal list.
+  await page.click('#bhEdit');
+  await page.click('#bookModal .modal-tab[data-tab="reading"]');
+  assert.ok(await page.locator('#journalEntries .entry-edit').count() >= 2);
+  await page.locator('#journalEntries .journal-entry', { hasText: 'beautifully' }).locator('.entry-edit').click();
+  await page.fill('#eeText', 'Slow start, then it really opens up.');
+  await page.click('#eeSave');
+  assert.match(await page.textContent('#journalEntries'), /really opens up/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('an entry that vanished from under the editor (synced away) is reported, not resurrected', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditable(page);
+  await page.locator('.journal-entry-view', { hasText: 'Slow start' }).locator('.entry-edit').click();
+  await page.evaluate(() => { journalDB.b1 = journalDB.b1.filter(e => e.type); });
+  await page.fill('#eeText', 'Edited after it was deleted elsewhere.');
+  await page.click('#eeSave');
+  assert.match(await page.textContent('.toast-wrap'), /changed on another device/);
+  assert.equal(await page.evaluate(() => journalDB.b1.length), 1, 'nothing was added back');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('"Write Breakdown" on the Report starts it and shows the Breakdown tab; without a key it says so', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedFinished(page, { key: false });
