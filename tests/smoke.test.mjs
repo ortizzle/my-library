@@ -2661,7 +2661,7 @@ test('the Breakdown is written on request from the book’s page, with no mind m
   await seedFinished(page);
   await stubClaudeScript(page, [textReply('```json\n' + JSON.stringify(BREAKDOWN) + '\n```'), { status: 529, body: { error: { message: 'Overloaded' } } }]);
   await page.evaluate(() => openBook('b1'));
-  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Breakdown', 'Map', 'Your notes', 'Review']);
+  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Map', 'Your notes', 'Review']);
   await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   await page.click('#bdCreate');
   await page.locator('#bookHome .bd-hook').waitFor();
@@ -2687,9 +2687,12 @@ test('the Breakdown is written on request from the book’s page, with no mind m
   assert.match(await q1.locator('.bd-mine').textContent(), /The dinners change the village/);
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('trr_v1_breakdowns')).b1.takes[0]), 0);
   assert.equal(await page.evaluate(() => JSON.parse(gistPayload()).bd.b1.bd.turns.length), 2, 'it syncs');
-  // Reopening the book lands on the Breakdown.
+  // Reopening the book lands on its Report, which shows Claude's reading and leads to the Breakdown.
   await page.click('#bookHome .bh-back');
   await page.evaluate(() => openBook('b1'));
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Report');
+  assert.match(await page.textContent('#bookHome .rp-card.claude'), /choosing your family/);
+  await page.click('#rpBreakdown');
   assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Breakdown');
   // A failed rewrite keeps the one that's there.
   await page.click('#bdRedo');
@@ -2799,6 +2802,7 @@ test('"Argue it out" opens the book club on that question and the take picked', 
   await seedBreakdown(page);
   await stubClaudeScript(page, [textReply('I’d push back: DICOMY is still standing at the end. Does that bother you?')]);
   await page.evaluate(() => openBook('b1'));
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   const q1 = page.locator('#bookHome .bd-q').nth(0);
   await q1.locator('.bd-opt').nth(0).click();
   await q1.locator('.bd-talk').click();
@@ -2822,6 +2826,8 @@ test('a Breakdown shipped with the app lands on its finished book', async () => 
   await page.waitForFunction(() => breakdownDB.b1);
   assert.equal(await page.evaluate(() => breakdownDB.b1.from), 'shipped');
   await page.evaluate(() => openBook('b1'));
+  assert.match(await page.textContent('#bookHome .rp-card.claude'), /choosing your family/, 'the Report shows it');
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   assert.match(await page.textContent('#bookHome .bd-hook'), /choosing your family/);
   assert.deepEqual(errors, []);
   await ctx.close();
@@ -3780,7 +3786,7 @@ test('“Your notes” says so when there’s nothing yet', async () => {
 
 // ── Book home ────────────────────────────────────────────────────────────
 
-test('a finished book opens its home page: header, and Breakdown / Map / Your notes / Review tabs', async () => {
+test('a finished book opens its home page: a slim bar, and Report / Breakdown / Map / Your notes / Review tabs', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedFinished(page);
   await page.evaluate(raw => {
@@ -3794,13 +3800,17 @@ test('a finished book opens its home page: header, and Breakdown / Map / Your no
   await page.click('#bc-b1');
   assert.equal(await page.isVisible('#bookHome'), true, 'a finished book opens its home, not the editor');
   assert.equal(await page.isVisible('#bookModal'), false);
-  const head = await page.textContent('#bookHome .bh-head');
-  assert.match(head, /The House in the Cerulean Sea/);
-  assert.match(head, /★★★★☆/);
-  assert.match(head, /Finished Sat, Jun 20/);
-  assert.match(head, /Lovely and kind\./, 'the review sits in the header');
-  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Breakdown', 'Map', 'Your notes', 'Review']);
-  assert.match(await page.textContent('#bookHome .bh-thesis'), /\S/, 'with no Breakdown yet, it opens on the map');
+  assert.match(await page.textContent('#bookHome .bh-bar'), /The House in the Cerulean Sea/, 'a slim bar carries the title');
+  assert.equal(await page.locator('#bookHome .bh-head').count(), 0, 'the tall header is gone');
+  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Map', 'Your notes', 'Review']);
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Report', 'a book opens on its Report');
+  const report = await page.textContent('#bookHome .bh-body');
+  assert.match(report, /BOOK REPORT/);
+  assert.match(report, /★★★★☆/);
+  assert.match(report, /FINISHEDJun 20, 2026/);
+  assert.match(report, /MY TAKELovely and kind\./, 'the review is "my take"');
+  await page.click('#bookHome .bh-tab:text-is("Map")');
+  assert.match(await page.textContent('#bookHome .bh-thesis'), /\S/);
   await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   assert.equal(await page.isVisible('#bdCreate'), true, 'a Breakdown can be written');
   assert.match(await page.textContent('#bookHome .bh-body'), /THE EARLIER COMPANION[\s\S]*Central moments[\s\S]*Lucy’s records/, 'and the Companion it already has is still there');
@@ -3820,11 +3830,12 @@ test('a finished book opens its home page: header, and Breakdown / Map / Your no
   await page.evaluate(() => closeMindmap());
   assert.equal(await page.isVisible('#bookHome'), true);
   // Edit opens the editor on top; closing it refreshes the page.
+  await page.click('#bookHome .bh-tab:text-is("Report")');
   await page.click('#bhEdit');
   assert.equal(await page.isVisible('#bookModal'), true);
   assert.equal(await page.evaluate(() => document.getElementById('bookModal').style.zIndex), '8320');
   await page.evaluate(() => { books[0].rating = 5; closeM('bookModal'); });
-  assert.match(await page.textContent('#bookHome .bh-head'), /★★★★★/);
+  assert.match(await page.textContent('#bookHome .rp-stars'), /★★★★★/);
   assert.equal(await page.evaluate(() => document.getElementById('bookModal').style.zIndex), '');
   await page.click('#bookHome .bh-back');
   assert.equal(await page.isVisible('#bookHome'), false);
@@ -3835,10 +3846,64 @@ test('a finished book opens its home page: header, and Breakdown / Map / Your no
   await ctx.close();
 });
 
+test('the Report: the open book, the facts, my take, and Claude’s reading with a way into the Breakdown', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page);
+  await page.evaluate(() => {
+    Object.assign(books[0], { genre: 'Fantasy', date: '2026-06-20', startDate: '2026-06-14', pages: 396, copies: { physical: { how: 'borrowed', note: 'Library' }, audio: { how: 'own', note: '' } },
+      location: { room: 'Study', shelf: 'Top' } });
+    save(SK.books, books); openBook('b1');
+  });
+  const body = page.locator('#bookHome .bh-body');
+  assert.equal(await page.locator('#bookHome .rp-stage.rp-anim').count(), 1, 'the book opens with its animation the first time');
+  assert.match(await body.locator('.rp-right').textContent(), /The House in the Cerulean Sea[\s\S]*T\. J\. KLUNE|The House in the Cerulean Sea[\s\S]*T\. J\. Klune/i, 'the title page');
+  assert.equal(await body.locator('.rp-left .rp-gen').count(), 1, 'with no cover, the generated one carries the title');
+  assert.deepEqual(await body.locator('.rp-chip').allTextContents(), ['Read', 'Fantasy', 'Print · borrowed', 'Audio']);
+  const facts = await body.locator('.rp-fact').allTextContents();
+  assert.deepEqual(facts, ['FINISHEDJun 20, 2026', 'READ IN7 days', 'PAGES396', 'ON THE SHELFStudy · Top']);
+  assert.match(await body.locator('.rp-card:not(.claude)').textContent(), /MY TAKELovely and kind\./);
+  assert.match(await body.locator('.rp-card.claude').textContent(), /No Breakdown yet/);
+  assert.equal(await page.textContent('#rpBreakdown'), '✍️ Write Breakdown');
+  // A cover that loads replaces the generated one; one that doesn't falls back.
+  await page.evaluate(() => { coversDB.b1 = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; renderBookHome(); });
+  assert.equal(await page.locator('#bookHome .rp-left img').count(), 1);
+  assert.equal(await page.locator('#bookHome .rp-stage.rp-anim').count(), 0, 'the animation plays once, not on every refresh');
+  await page.evaluate(() => { coversDB.b1 = 'data:image/png;base64,broken'; renderBookHome(); });
+  await page.locator('#bookHome .rp-left .rp-gen').waitFor();
+  // With a Breakdown, the Report shows its first line and opens it.
+  await page.evaluate(raw => { storeBreakdown('b1', normalizeBreakdown(raw), 1000); renderBookHome(); }, BREAKDOWN);
+  assert.match(await body.locator('.rp-card.claude').textContent(), /A gentle fable that is really about choosing your family/);
+  await page.click('#rpBreakdown');
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Breakdown');
+  assert.equal(await page.locator('#bookHome .bd-hook').count(), 1);
+  await page.click('#bookHome .bh-tab:text-is("Report")');
+  await page.click('#rpNotes');
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Your notes');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('"Write Breakdown" on the Report starts it and shows the Breakdown tab; without a key it says so', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page, { key: false });
+  await page.evaluate(() => openBook('b1'));
+  assert.equal(await page.locator('#rpBreakdown').count(), 0, 'no button without a key');
+  assert.match(await page.textContent('#bookHome .rp-card.claude'), /Add an Anthropic key in Settings/);
+  await page.evaluate(() => { localStorage.setItem(SK.api, 'sk-ant-test'); renderBookHome(); });
+  await stubClaudeStream(page, { text: JSON.stringify(BREAKDOWN) });
+  await page.click('#rpBreakdown');
+  await page.locator('#bookHome .bd-hook').waitFor();
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Breakdown');
+  assert.equal((await page.evaluate(() => window.__reqs)).length, 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('a finished book with no map yet offers to make one from its home page', async () => {
   const { ctx, page } = await openApp(browser, base);
   await seedFinished(page);
   await page.evaluate(() => { mindmapDB = {}; openBook('b1'); });
+  await page.click('#bookHome .bh-tab:text-is("Map")');
   assert.match(await page.textContent('#bookHome .bh-body'), /No mind map yet/);
   await page.click('#bookHome .bh-tab:text-is("Review")');
   assert.match(await page.textContent('#bookHome .bh-body'), /Make the map first/);

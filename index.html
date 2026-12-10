@@ -133,20 +133,46 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .prog-label strong{font-size:.76rem;color:var(--amber)}
 .prog-bar{height:5px;background:var(--parchment-mid);border-radius:5px;overflow:hidden}
 #bookHome{position:fixed;inset:0;z-index:8300;background:var(--parchment);overflow-y:auto;-webkit-overflow-scrolling:touch}
-.bh-head{color:#fff;padding:calc(.6rem + env(safe-area-inset-top)) 1.1rem 1.1rem}
-.bh-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;max-width:620px;margin:0 auto}
-.bh-back{width:48px;height:48px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;font-size:1.6rem;cursor:pointer}
-.bh-kicker{font-family:'IM Fell English SC',serif;letter-spacing:.16em;font-size:.76rem;color:rgba(255,255,255,.75)}
-.bh-edit{min-height:48px;padding:0 1rem;border-radius:24px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 .9rem 'Lora',serif;cursor:pointer}
-.bh-id{display:flex;gap:1rem;align-items:flex-end;max-width:620px;margin:.9rem auto 0}
-.bh-cover{width:104px;height:152px;border-radius:5px;object-fit:cover;flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.bh-cover-gen{display:flex;align-items:flex-end;padding:.5rem;font-family:'Playfair Display',serif;font-size:.8rem;line-height:1.3;color:rgba(255,255,255,.9)}
-.bh-meta{min-width:0}
-.bh-title{font-family:'Playfair Display',serif;font-size:1.6rem;line-height:1.15;margin:0;color:#fff}
-.bh-author{font-style:italic;color:rgba(255,255,255,.85);margin-top:.2rem}
-.bh-stars{color:#f1cf7a;letter-spacing:.12em;margin-top:.45rem;font-size:1.05rem}
-.bh-when{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.25rem}
-.bh-review{max-width:620px;margin:1rem auto 0;padding:.75rem .9rem;border-radius:12px;background:rgba(255,255,255,.12);border-left:3px solid #f1cf7a;line-height:1.6;font-style:italic;white-space:pre-wrap}
+.bh-bar{display:flex;align-items:center;gap:.5rem;color:#fff;padding:calc(.45rem + env(safe-area-inset-top)) .7rem .5rem}
+.bh-bar-in{display:flex;align-items:center;gap:.5rem;width:100%;max-width:620px;margin:0 auto}
+.bh-back{width:48px;height:48px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;font-size:1.6rem;cursor:pointer;flex:none}
+.bh-bar-t{flex:1;min-width:0;text-align:center}
+.bh-kicker{display:block;font-family:'IM Fell English SC',serif;letter-spacing:.16em;font-size:.66rem;color:var(--gold-lt)}
+.bh-bar-title{margin:0;font:600 1rem 'Playfair Display',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.bh-edit{min-height:48px;padding:0 1rem;border-radius:24px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 .9rem 'Lora',serif;cursor:pointer;flex:none}
+.rp-stage{perspective:900px;display:flex;justify-content:center;margin:.2rem 0 1rem}
+.rp-book{position:relative;width:min(100%,340px);height:230px;display:flex;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.rp-left{flex:1;border-radius:6px 0 0 6px;position:relative;overflow:hidden;transform-origin:right center}
+.rp-left img{width:100%;height:100%;object-fit:cover;display:block}
+.rp-left::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.35));pointer-events:none}
+.rp-gen{display:flex;align-items:flex-end;height:100%;padding:.6rem;font:600 .85rem/1.3 'Playfair Display',serif;color:rgba(255,255,255,.9)}
+.rp-right{flex:1;background:var(--cream);border-radius:0 6px 6px 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem .8rem;box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.35)}
+.rp-right b{font:600 .98rem/1.25 'Playfair Display',serif;margin-top:.3rem}
+.rp-right hr{width:2rem;border:0;border-top:1px solid var(--gold);margin:.6rem 0}
+.rp-right span{font:.62rem 'Lora',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-light)}
+.rp-right em{margin-top:auto;color:var(--gold);font-style:normal}
+.rp-anim .rp-left{animation:rpOpen .55s ease-out both}
+@keyframes rpOpen{from{transform:rotateY(-160deg)}to{transform:rotateY(0)}}
+@media (prefers-reduced-motion:reduce){.rp-anim .rp-left{animation:none}}
+.rp-kick{font-family:'IM Fell English SC',serif;letter-spacing:.16em;font-size:.72rem;color:var(--gold)}
+.rp-title{font:700 1.45rem/1.15 'Playfair Display',serif;margin:.2rem 0 .15rem}
+.rp-by{font-style:italic;color:var(--ink-light)}
+.rp-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
+.rp-chip{font:.72rem 'IM Fell English SC',serif;letter-spacing:.07em;padding:.15rem .6rem;border-radius:20px;background:var(--parchment-mid);color:var(--ink-light)}
+.rp-chip.read{background:#e6f0e6;color:var(--sage)}
+.rp-stars{color:var(--gold);letter-spacing:.1em;font-size:1.05rem}
+.rp-facts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.rp-fact{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:.55rem .7rem;min-width:0}
+.rp-fact small{display:block;font:.64rem 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--ink-faint)}
+.rp-fact b{font:600 .95rem 'Playfair Display',serif}
+.rp-card{background:var(--cream);border:1px solid var(--line);border-left:3px solid var(--gold-lt);border-radius:var(--r-sm);padding:.7rem .85rem;margin:.6rem 0;line-height:1.55;font-size:.95rem;white-space:pre-line}
+.rp-card small{display:block;font:.64rem 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--ink-faint);margin-bottom:.2rem}
+.rp-card.claude{border-left-color:var(--burgundy);font-style:italic}
+.rp-card.quiet{font-style:normal;color:var(--ink-light)}
+.rp-acts{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.9rem}
+.rp-acts button{min-height:48px;border-radius:24px;border:1.5px solid var(--burgundy);background:transparent;color:var(--burgundy);font:700 .95rem 'Playfair Display',serif;cursor:pointer}
+.rp-acts button.p{background:var(--burgundy);color:#fff}
+.rp-acts button:only-child{grid-column:1/-1}
 .bh-tabs{position:sticky;top:0;z-index:2;display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding:.55rem 1.1rem;background:var(--parchment);border-bottom:1px solid var(--parchment-dark)}
 .bh-tabs::-webkit-scrollbar{display:none}
 .bh-tab{flex:1 0 auto;min-height:48px;padding:0 .95rem;border:0;border-radius:24px;background:transparent;color:var(--ink-light);font:600 .92rem 'Lora',serif;cursor:pointer;white-space:nowrap}
@@ -8105,8 +8131,8 @@ function bookNotesKids(b,withReview){
 // ══════════════════════════════════════════
 // BOOK HOME
 // ══════════════════════════════════════════
-// A finished book's own page: cover, rating and review at the top, then its
-// Breakdown, map, your notes and review practice as tabs. Tapping a finished
+// A finished book's own page: a slim bar, then its Report, Breakdown, map,
+// your notes and review practice as tabs. Tapping a finished
 // book anywhere opens this; the editor is a tap away (✏️ Edit).
 
 function openBook(id){
@@ -8115,10 +8141,10 @@ function openBook(id){
   else openEditModal(id);
 }
 let _bh=null; // {bookId, tab}
-const BH_TABS=[['breakdown','Breakdown'],['map','Map'],['notes','Your notes'],['review','Review']];
+const BH_TABS=[['report','Report'],['breakdown','Breakdown'],['map','Map'],['notes','Your notes'],['review','Review']];
 function openBookHome(id,tab){
   if(!books.some(b=>b.id===id))return;
-  _bh={bookId:id,tab:tab||(_bh&&_bh.bookId===id?_bh.tab:breakdownDB[id]?'breakdown':'map')};
+  _bh={bookId:id,tab:tab||'report',fresh:true}; // a book opens on its Report; the open-book animation plays once
   let v=document.getElementById('bookHome');
   if(!v){v=vEl('div');v.id='bookHome';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-labelledby','bhTitle');document.body.append(v);}
   v.style.display='block';document.body.style.overflow='hidden';
@@ -8135,30 +8161,17 @@ function renderBookHome(){
   const b=books.find(x=>x.id===_bh.bookId);
   if(!b){closeBookHome();return;}
   const rec=mindmapDB[b.id],map=rec&&rec.map,pal=(map&&map.palette)||['#1f3a5f','#0f1a2e'];
-  // Header
-  const head=vEl('header','bh-head');
+  // A slim bar: back, the title, edit. The cover and details live in the Report tab.
+  const head=vEl('header','bh-bar');
   head.style.background=`linear-gradient(160deg,${pal[0]},${pal[1]||pal[0]} 70%,#0f1a2e)`;
-  const top=vEl('div','bh-top');
+  const row=vEl('div','bh-bar-in');
   const back=vEl('button','bh-back','‹');back.type='button';back.setAttribute('aria-label','Back');back.addEventListener('click',closeBookHome);
   const edit=vEl('button','bh-edit','✏️ Edit');edit.type='button';edit.id='bhEdit';
   edit.addEventListener('click',()=>{openEditModal(b.id);document.getElementById('bookModal').style.zIndex='8320';});
-  top.append(back,vEl('span','bh-kicker','YOUR BOOK'),edit);
-  const id=vEl('div','bh-id');
-  const cv=coversDB[b.id];
-  let cover;
-  if(cv){cover=document.createElement('img');cover.src=cv;cover.alt='';cover.className='bh-cover';cover.addEventListener('error',()=>cover.replaceWith(bhCoverFallback(b)));}
-  else cover=bhCoverFallback(b);
-  const meta=vEl('div','bh-meta');
-  const h=vEl('h2','bh-title',b.title||'Untitled');h.id='bhTitle';
-  meta.append(h);
-  if(b.author)meta.append(vEl('div','bh-author',b.author));
-  if(b.rating)meta.append(vEl('div','bh-stars','★'.repeat(b.rating)+'☆'.repeat(5-b.rating)));
-  const when=b.date?`Finished ${fmtShortDate(b.date)}`:'Finished';
-  meta.append(vEl('div','bh-when',when));
-  id.append(cover,meta);
-  head.append(top,id);
-  const review=String(b.notes||'').trim();
-  if(review)head.append(vEl('p','bh-review',review));
+  const mid=vEl('div','bh-bar-t');
+  const h=vEl('h2','bh-bar-title',b.title||'Untitled');h.id='bhTitle';
+  mid.append(vEl('span','bh-kicker','YOUR BOOK'),h);
+  row.append(back,mid,edit);head.append(row);
   // Tabs
   const nav=vEl('nav','bh-tabs');nav.setAttribute('role','tablist');
   for(const [k,label] of BH_TABS){
@@ -8170,16 +8183,61 @@ function renderBookHome(){
   body.append(...bookHomeTab(b,map,_bh.tab));
   v.replaceChildren(head,nav,body);
 }
-function bhCoverFallback(b){
-  const d=vEl('div','bh-cover bh-cover-gen');d.style.background=bookGradient(b.title,b.author);
-  d.append(vEl('span',null,b.title||''));return d;
-}
 function bhButton(label,id,fn,primary){
   const x=vEl('button','btn '+(primary?'btn-primary':'btn-secondary')+' bh-btn',label);x.type='button';if(id)x.id=id;x.addEventListener('click',fn);return x;
+}
+// The Report: the book opened on its title page, with the quick facts, your own
+// take and Claude's reading beneath it.
+function bookReportKids(b){
+  const has=!!localStorage.getItem(SK.api),bd=breakdownDB[b.id]&&breakdownDB[b.id].bd;
+  const out=[];
+  const stage=vEl('div','rp-stage'+(_bh&&_bh.fresh?' rp-anim':'')),book=vEl('div','rp-book');
+  const left=vEl('div','rp-left');
+  left.style.background=bookGradient(b.title,b.author);
+  const gen=()=>{left.replaceChildren(vEl('div','rp-gen',b.title||''));};
+  const cv=coversDB[b.id];
+  if(cv){const im=document.createElement('img');im.alt='';im.src=cv;im.addEventListener('error',gen);left.append(im);}else gen();
+  const right=vEl('div','rp-right');
+  right.append(vEl('b',null,ddShort(b.title)),document.createElement('hr'),vEl('span',null,b.author||''),vEl('em',null,'❦'));
+  book.append(left,right);stage.append(book);out.push(stage);
+  if(_bh)_bh.fresh=false;
+  out.push(vEl('div','rp-kick','BOOK REPORT'),vEl('div','rp-title',ddShort(b.title)));
+  if(b.author)out.push(vEl('div','rp-by',b.author));
+  const chips=vEl('div','rp-chips');
+  chips.append(vEl('span','rp-chip read','Read'));
+  if(b.genre)chips.append(vEl('span','rp-chip',b.genre));
+  const c=bookCopies(b);
+  for(const [k,,label] of COPY_FORMATS)if(c[k])chips.append(vEl('span','rp-chip',label+(c[k].how==='borrowed'?' · borrowed':'')));
+  out.push(chips);
+  if(b.rating)out.push(vEl('div','rp-stars','★'.repeat(b.rating)+'☆'.repeat(5-b.rating)));
+  const facts=[];
+  if(b.yearOnly)facts.push(['FINISHED',`In ${b.yearOnly}`]);
+  else if(b.date)facts.push(['FINISHED',fmtDate(b.date)]);
+  if(b.startDate&&b.date&&!b.yearOnly){const d=Math.max(1,Math.round((new Date(b.date+'T12:00:00')-new Date(b.startDate+'T12:00:00'))/864e5)+1);facts.push(['READ IN',plural(d,'day')]);}
+  if(b.pages)facts.push(['PAGES',String(b.pages)]);
+  if(b.location&&b.location.room)facts.push(['ON THE SHELF',b.location.room+(b.location.shelf?' · '+b.location.shelf:'')]);
+  if(facts.length){
+    const g=vEl('div','rp-facts');
+    for(const [k,v] of facts){const f=vEl('div','rp-fact');f.append(vEl('small',null,k),vEl('b',null,v));g.append(f);}
+    out.push(g);
+  }
+  const take=String(b.notes||'').trim();
+  if(take){const d=vEl('div','rp-card');d.append(vEl('small',null,'MY TAKE'),document.createTextNode(take));out.push(d);}
+  const cl=vEl('div','rp-card claude'+(bd?'':' quiet'));cl.append(vEl('small',null,'CLAUDE’S READING'));
+  cl.append(document.createTextNode(bd?bd.hook:has?'No Breakdown yet. Claude can write one: the story in its turning points, what it all meant, and three questions to take a side on.':'No Breakdown yet. Add an Anthropic key in Settings and Claude can write one.'));
+  out.push(cl);
+  const acts=vEl('div','rp-acts');
+  const go=tab=>()=>{_bh.tab=tab;renderBookHome();document.getElementById('bookHome').scrollTop=0;};
+  if(bd){const x=vEl('button','p','Open Breakdown');x.type='button';x.id='rpBreakdown';x.addEventListener('click',go('breakdown'));acts.append(x);}
+  else if(has){const x=vEl('button','p','✍️ Write Breakdown');x.type='button';x.id='rpBreakdown';x.addEventListener('click',()=>{go('breakdown')();generateBreakdown(b.id);});acts.append(x);}
+  const n=vEl('button',null,'My notes');n.type='button';n.id='rpNotes';n.addEventListener('click',go('notes'));acts.append(n);
+  out.push(acts);
+  return out;
 }
 function bookHomeTab(b,map,tab){
   const has=!!localStorage.getItem(SK.api);
   const openMap=then=>()=>{openMindmap(b.id);if(then)then();};
+  if(tab==='report')return bookReportKids(b);
   if(tab==='map'){
     if(!map)return [vEl('p','bh-empty',has?'No mind map yet. Claude can make one — the people, themes and story of the book, at a glance.':'No mind map yet. Add an Anthropic key in Settings and Claude can make one.'),
       bhButton('🧠 Make the mind map','bhOpenMap',openMap(),true)];
