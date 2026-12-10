@@ -165,6 +165,7 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .rp-fact{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:.55rem .7rem;min-width:0}
 .rp-fact small{display:block;font:.64rem 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--ink-faint)}
 .rp-fact b{font:600 .95rem 'Playfair Display',serif}
+.rp-sub{display:block;font:italic .74rem 'Lora',serif;color:var(--ink-faint);margin-top:.1rem}
 .rp-card{background:var(--cream);border:1px solid var(--line);border-left:3px solid var(--gold-lt);border-radius:var(--r-sm);padding:.7rem .85rem;margin:.6rem 0;line-height:1.55;font-size:.95rem;white-space:pre-line}
 .rp-card small{display:block;font:.64rem 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--ink-faint);margin-bottom:.2rem}
 .rp-card.claude{border-left-color:var(--burgundy);font-style:italic}
@@ -354,6 +355,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .pace-table td{padding:.38rem .5rem;border-bottom:1px solid var(--line);color:var(--ink-light)}
 .pace-table td:first-child{font-family:'Playfair Display',serif;font-weight:600;color:var(--ink);font-size:.87rem}
 .pace-table tr:last-child td{border-bottom:none}
+.pace-table tr[data-book]{cursor:pointer}.pace-table tr[data-book]:hover td,.pace-table tr[data-book]:focus-visible td{background:var(--parchment)}
 
 /* JOURNAL */
 /* JOURNAL VIEW */
@@ -6482,15 +6484,28 @@ function svgBarChart(vals,labels,color,fmtTip,yMin=0,yMax=null){
   return `<div class="chart-wrap"><svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${bars}${axisLabels}</svg></div>`;
 }
 
+// Days from starting a book to finishing it; null when either date is missing.
+// Used by the Stats pace table and the Report, so they always agree.
+function daysToFinish(b){
+  if(!b||b.yearOnly||!b.startDate||!b.date||b.date<b.startDate)return null;
+  return Math.round((new Date(b.date)-new Date(b.startDate))/86400000)||1;
+}
+// The middle value of how long the reader's other finished books took, or null
+// with fewer than three to compare against.
+function usualDays(list,exceptId){
+  const d=list.filter(b=>b.id!==exceptId&&b.status==='read'&&b.itemType!=='article').map(daysToFinish).filter(n=>n!=null).sort((a,b)=>a-b);
+  if(d.length<3)return null;
+  const m=d.length>>1;return d.length%2?d[m]:Math.round((d[m-1]+d[m])/2);
+}
 function renderPaceTable(readBks){
   const paceEl=document.getElementById('paceSection');
   // books with both start and end date
   const timed=readBks.filter(b=>b.startDate&&b.date&&b.date>b.startDate).map(b=>{
-    const days=Math.round((new Date(b.date)-new Date(b.startDate))/86400000)||1;
+    const days=daysToFinish(b);
     const prog=progressDB[b.id]||[];
     const totalPages=prog.length?prog[prog.length-1].total:null;
     const paceStr=totalPages?Math.round(totalPages/days)+' p/day':'—';
-    return{title:b.title,author:b.author,days,paceStr,totalPages};
+    return{id:b.id,title:b.title,author:b.author,days,paceStr,totalPages};
   }).sort((a,b)=>a.days-b.days).slice(0,8);
 
   if(!timed.length){paceEl.innerHTML='';return;}
@@ -6499,10 +6514,17 @@ function renderPaceTable(readBks){
   const withPages=timed.filter(t=>t.totalPages);
   const avgPace=withPages.length?Math.round(withPages.reduce((s,t)=>s+t.totalPages/t.days,0)/withPages.length):null;
 
+  // Tapping a row opens that book's Report (wired once; the table is redrawn often).
+  if(!paceEl.dataset.wired){
+    paceEl.dataset.wired='1';
+    paceEl.addEventListener('click',e=>{const r=e.target.closest('tr[data-book]');if(r)openBook(r.dataset.book);});
+    paceEl.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const r=e.target.closest('tr[data-book]');if(r)openBook(r.dataset.book);});
+  }
   paceEl.innerHTML=`<div class="chart-title">⏱ Time to Finish &amp; Reading Pace${avgPace?` <span style="font-size:.82rem;font-family:'Lora',serif;font-weight:400;color:var(--ink-faint)">· avg ${avgPace} p/day</span>`:''}</div>
+  <div class="usage-sub" style="margin:-.4rem 0 .5rem">Tap a book to open its report.</div>
   <table class="pace-table">
     <thead><tr><th>Book</th><th>Days</th><th>Pace</th></tr></thead>
-    <tbody>${timed.map(t=>`<tr><td>${esc(t.title)}<span style="display:block;font-size:.79rem;color:var(--ink-faint);font-family:'Lora',serif;font-weight:400">${esc(t.author)}</span></td><td>${t.days}d</td><td>${t.paceStr}</td></tr>`).join('')}</tbody>
+    <tbody>${timed.map(t=>`<tr data-book="${esc(t.id)}" tabindex="0" role="link" aria-label="Open ${esc(t.title)}"><td>${esc(t.title)}<span style="display:block;font-size:.79rem;color:var(--ink-faint);font-family:'Lora',serif;font-weight:400">${esc(t.author)}</span></td><td>${t.days}d</td><td>${t.paceStr}</td></tr>`).join('')}</tbody>
   </table>`;
 }
 
@@ -8213,12 +8235,13 @@ function bookReportKids(b){
   const facts=[];
   if(b.yearOnly)facts.push(['FINISHED',`In ${b.yearOnly}`]);
   else if(b.date)facts.push(['FINISHED',fmtDate(b.date)]);
-  if(b.startDate&&b.date&&!b.yearOnly){const d=Math.max(1,Math.round((new Date(b.date+'T12:00:00')-new Date(b.startDate+'T12:00:00'))/864e5)+1);facts.push(['READ IN',plural(d,'day')]);}
+  const took=daysToFinish(b);
+  if(took!=null){const u=usualDays(books,b.id);facts.push(['READ IN',plural(took,'day'),u!=null?`usually ${plural(u,'day')}`:'']);}
   if(b.pages)facts.push(['PAGES',String(b.pages)]);
   if(b.location&&b.location.room)facts.push(['ON THE SHELF',b.location.room+(b.location.shelf?' · '+b.location.shelf:'')]);
   if(facts.length){
     const g=vEl('div','rp-facts');
-    for(const [k,v] of facts){const f=vEl('div','rp-fact');f.append(vEl('small',null,k),vEl('b',null,v));g.append(f);}
+    for(const [k,v,sub] of facts){const f=vEl('div','rp-fact');f.append(vEl('small',null,k),vEl('b',null,v));if(sub)f.append(vEl('span','rp-sub',sub));g.append(f);}
     out.push(g);
   }
   const take=String(b.notes||'').trim();

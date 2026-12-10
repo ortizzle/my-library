@@ -3860,7 +3860,7 @@ test('the Report: the open book, the facts, my take, and Claude’s reading with
   assert.equal(await body.locator('.rp-left .rp-gen').count(), 1, 'with no cover, the generated one carries the title');
   assert.deepEqual(await body.locator('.rp-chip').allTextContents(), ['Read', 'Fantasy', 'Print · borrowed', 'Audio']);
   const facts = await body.locator('.rp-fact').allTextContents();
-  assert.deepEqual(facts, ['FINISHEDJun 20, 2026', 'READ IN7 days', 'PAGES396', 'ON THE SHELFStudy · Top']);
+  assert.deepEqual(facts, ['FINISHEDJun 20, 2026', 'READ IN6 days', 'PAGES396', 'ON THE SHELFStudy · Top'], 'no "usually" line with fewer than three other books to compare');
   assert.match(await body.locator('.rp-card:not(.claude)').textContent(), /MY TAKELovely and kind\./);
   assert.match(await body.locator('.rp-card.claude').textContent(), /No Breakdown yet/);
   assert.equal(await page.textContent('#rpBreakdown'), '✍️ Write Breakdown');
@@ -3879,6 +3879,28 @@ test('the Report: the open book, the facts, my take, and Claude’s reading with
   await page.click('#bookHome .bh-tab:text-is("Report")');
   await page.click('#rpNotes');
   assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Your notes');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('the Report says how a book compares with your usual pace, and the Stats pace table opens the Report', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page);
+  await page.evaluate(() => {
+    const mk = (id, title, start, end) => ({ id, title, author: 'A', status: 'read', itemType: 'book', startDate: start, date: end, addedAt: 2, updatedAt: 2 });
+    Object.assign(books[0], { startDate: '2026-06-01', date: '2026-06-07' }); // 6 days
+    books.push(mk('t1', 'Ten', '2026-05-01', '2026-05-11'), mk('t2', 'Twelve', '2026-04-01', '2026-04-13'), mk('t3', 'Twenty', '2026-03-01', '2026-03-21'));
+    save(SK.books, books); openBook('b1');
+  });
+  assert.deepEqual(await page.locator('#bookHome .rp-fact').allTextContents(), ['FINISHEDJun 7, 2026', 'READ IN6 daysusually 12 days']);
+  await page.evaluate(() => { closeBookHome(); showView('stats'); });
+  const rows = page.locator('#paceSection tr[data-book]');
+  assert.deepEqual(await rows.evaluateAll(r => r.map(x => x.dataset.book)), ['b1', 't1', 't2', 't3'], 'fastest first');
+  assert.match(await rows.first().textContent(), /6d/, 'the table and the Report give the same days');
+  await rows.nth(1).click();
+  assert.equal(await page.isVisible('#bookHome'), true);
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Report');
+  assert.match(await page.textContent('#bookHome .bh-bar'), /Ten/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
