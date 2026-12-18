@@ -4027,6 +4027,83 @@ test('an entry that vanished from under the editor (synced away) is reported, no
   await ctx.close();
 });
 
+// ── The reading calendar on Stats ────────────────────────────────────────
+
+async function seedCalendar(page) {
+  await page.evaluate(() => {
+    const t = localDateStr(), ym = t.slice(0, 7), d = n => `${ym}-${String(n).padStart(2, '0')}`;
+    const mk = (id, title, extra) => ({ id, title, author: 'Author ' + id, status: 'reading', itemType: 'book', addedAt: 1, updatedAt: 1, ...extra });
+    books = [mk('a', 'Alpha', { status: 'read', startDate: d(1), date: d(3), rating: 4 }), mk('b', 'Beta', {}), mk('c', 'Gamma', {}), mk('w', 'Wishy', { status: 'wishlist' })];
+    progressDB = {
+      a: [{ date: d(1), type: 'pages', cur: 30, total: 200, at: 1 }, { date: d(2), type: 'pages', cur: 90, total: 200, at: 1 }],
+      b: [{ date: d(2), type: 'nocount', cur: 0, total: 0, note: 'Reading session', at: 1 }, { date: d(3), type: 'audio', cur: 40, total: 100, at: 1 }],
+      c: [{ date: d(2), type: 'nocount', cur: 0, total: 0, note: 'Saved a highlight', at: 1 }]
+    };
+    coversDB = { a: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' };
+    streakDB = { [d(5)]: 1 }; // a day read with no book recorded
+    save(SK.books, books); save(SK.prog, progressDB); save(SK.covers, coversDB); save(SK.streak, streakDB);
+    _calYM = null; showView('stats');
+  });
+}
+
+test('the Stats calendar puts a cover on each day a book was read, a count where there are several, and a dot where no book is known', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedCalendar(page);
+  const cell = n => page.locator('#monthCalCard .mc-cell .mc-n', { hasText: new RegExp('^' + n + '$') }).locator('..');
+  assert.equal(await page.locator('#monthCalCard .mc-cell').count(), 3, 'days 1, 2 and 3 have books');
+  assert.equal(await cell(1).locator('.mc-count').count(), 0, 'one book, no count');
+  assert.equal(await cell(2).locator('.mc-count').textContent(), '3', 'Alpha, Beta and Gamma');
+  assert.equal(await cell(3).locator('.mc-count').textContent(), '2', 'Alpha finished, Beta listened');
+  assert.match(await cell(1).evaluate(e => e.style.backgroundImage), /data:image\/gif/, 'the book’s own cover');
+  assert.match(await cell(1).evaluate(e => e.style.backgroundImage), /linear-gradient/, 'with the generated one behind it');
+  assert.match(await cell(1).getAttribute('aria-label'), /Alpha/);
+  assert.equal(await page.locator('#monthCalCard .mcal-day.read').count(), 1, 'a streak day with no book is still a dot');
+  assert.match(await page.textContent('#monthCalCard'), /4 days read in \w+ · 3 books/);
+  assert.equal(await page.locator('#monthCalCard .mc-wrap .mc-stack').count(), 2, 'busy days look stacked');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('tapping a day shows what you read that day, and a book in it opens its page', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedCalendar(page);
+  await page.locator('#monthCalCard .mc-cell[data-day$="-02"]').click();
+  const sheet = page.locator('#dayBooks');
+  assert.equal(await sheet.locator('.dd-sheet').isVisible(), true);
+  assert.match(await sheet.locator('#dayBooksTitle').textContent(), /\w+day, \w+ 2/);
+  assert.equal(await sheet.locator('.db-row').count(), 3);
+  const alpha = await sheet.locator('.db-row[data-book="a"]').textContent();
+  assert.match(alpha, /Alpha/);
+  assert.match(alpha, /Read to page 90 · \+60 pages/);
+  assert.match(await sheet.locator('.db-row[data-book="b"]').textContent(), /Read/);
+  assert.match(await sheet.locator('.db-row[data-book="c"]').textContent(), /✦ 1 highlight/);
+  // Escape closes it; the day with a finished book offers the Report.
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#dayBooks').count(), 0);
+  await page.locator('#monthCalCard .mc-cell[data-day$="-03"]').click();
+  assert.match(await page.textContent('#dayBooks .db-row[data-book="a"]'), /✓ Finished it/);
+  await page.locator('#dayBooks .db-row[data-book="a"]').click();
+  assert.equal(await page.locator('#dayBooks').count(), 0, 'the sheet closes');
+  assert.equal(await page.isVisible('#bookHome'), true, 'and the finished book opens');
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Report');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('the calendar moves between months, and a month with no reading is just numbers', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedCalendar(page);
+  assert.equal(await page.isDisabled('#monthCalCard .mcal-nav >> nth=1'), true, 'no going past this month');
+  await page.click('#monthCalCard .mcal-nav >> nth=0');
+  assert.equal(await page.locator('#monthCalCard .mc-cell').count(), 0);
+  assert.match(await page.textContent('#monthCalCard'), /0 days read in/);
+  assert.doesNotMatch(await page.textContent('#monthCalCard'), /Tap a cover/);
+  await page.click('#monthCalCard .mcal-nav >> nth=1');
+  assert.equal(await page.locator('#monthCalCard .mc-cell').count(), 3, 'and back');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('"Write Breakdown" on the Report starts it and shows the Breakdown tab; without a key it says so', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedFinished(page, { key: false });

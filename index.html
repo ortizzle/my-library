@@ -366,6 +366,22 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .mcal-day.today{box-shadow:0 0 0 2px var(--gold)}
 .mcal-day.read.today{box-shadow:0 0 0 2px var(--gold),0 2px 6px rgba(31,58,104,.35)}
 .mcal-day.future{color:var(--parchment-dark)}
+.mc-cell{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;background-color:var(--parchment-mid);background-size:cover;background-position:center;box-shadow:0 1px 3px rgba(15,26,46,.35)}
+.mc-cell::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 38%);pointer-events:none}
+.mc-cell.today{box-shadow:0 0 0 2px var(--gold),0 1px 3px rgba(15,26,46,.35)}
+.mc-cell:focus-visible{outline:2px solid var(--burgundy);outline-offset:1px}
+.mc-n{position:absolute;top:3px;left:3px;z-index:1;min-width:1rem;padding:2px 3px;border-radius:4px;background:rgba(15,26,46,.78);text-align:center;font:700 .66rem/1 'Lora',serif;color:#fff}
+.mc-count{position:absolute;right:3px;bottom:3px;z-index:1;min-width:1.15rem;height:1.15rem;padding:0 .25rem;border-radius:.6rem;background:var(--burgundy);color:#fff;font:700 .68rem/1.15rem 'Lora',serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mc-stack{position:absolute;inset:0;border-radius:6px;background:var(--parchment-dark);transform:translate(2px,2px);z-index:-1}
+.mc-wrap{position:relative;isolation:isolate;margin:0 3px 3px 0}
+.mc-hint{font-size:.78rem;color:var(--ink-faint);font-style:italic;margin-top:.45rem}
+.db-row{display:flex;gap:.8rem;align-items:flex-start;width:100%;padding:.7rem .2rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.db-row:last-child{border-bottom:0}
+.db-cover{flex:none;width:60px;height:90px;border-radius:4px;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.db-t{font:700 1rem/1.25 'Playfair Display',serif}
+.db-a{font-style:italic;color:var(--ink-light);font-size:.88rem}
+.db-f{margin:.35rem 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-light);line-height:1.5}
+.db-go{margin-left:auto;align-self:center;color:var(--ink-faint);font-size:1.3rem}
 .mcal-nav{width:27px;height:27px;border-radius:50%;border:1px solid var(--parchment-dark);background:var(--parchment);cursor:pointer;font-size:.95rem;line-height:1;color:var(--ink-light);display:flex;align-items:center;justify-content:center;transition:all .15s}
 .mcal-nav:hover:not(:disabled){border-color:var(--burgundy);color:var(--burgundy)}
 .mcal-nav:disabled{opacity:.35;cursor:default}
@@ -6522,7 +6538,47 @@ function renderStreakBanner(){
   </div>`;
 }
 
-// ── Month calendar: real day numbers, browsable with ‹ › ──
+// ── Which books were read on which day ──
+// A book is on a day if anything was logged for it then (a page, a listen, a
+// "read today" tap, a saved highlight or word) or it was started or finished
+// that day. Returns {date: [bookId…]}: finished first, then started, then by title.
+function readingByDay(books,progressDB){
+  const day={};
+  const add=(d,b,why)=>{if(!d)return;((day[d]=day[d]||{})[b.id]=day[d][b.id]||{b,why:new Set()}).why.add(why);};
+  for(const b of books){
+    if(!b||b.status==='wishlist')continue;
+    for(const e of progressDB[b.id]||[])add(e.date,b,'log');
+    if(b.startDate)add(b.startDate,b,'start');
+    if(b.date&&b.status==='read'&&!b.yearOnly)add(b.date,b,'finish');
+  }
+  const rank=x=>x.why.has('finish')?0:x.why.has('start')?1:2;
+  const out={};
+  for(const [d,m] of Object.entries(day))
+    out[d]=Object.values(m).sort((x,y)=>rank(x)-rank(y)||String(x.b.title).localeCompare(String(y.b.title))).map(x=>x.b.id);
+  return out;
+}
+// What happened with one book on one day, as short lines for the day's sheet.
+function dayBookFacts(b,date,progressDB){
+  const prog=progressDB[b.id]||[],todays=prog.filter(e=>e.date===date),out=[];
+  if(b.date===date&&b.status==='read'&&!b.yearOnly)out.push('✓ Finished it');
+  if(b.startDate===date)out.push('Started it');
+  const isPages=e=>e.type!=='audio'&&e.type!=='nocount';
+  const pages=todays.filter(isPages);
+  if(pages.length){
+    const last=pages[pages.length-1],before=prog.slice(0,prog.indexOf(pages[0])).filter(isPages).pop();
+    const gain=before?last.cur-before.cur:0;
+    out.push(`Read to page ${last.cur}${gain>0?` · +${gain} pages`:''}`);
+  }
+  const audio=todays.filter(e=>e.type==='audio');
+  if(audio.length){const a=audio[audio.length-1];out.push(a.total===100?`🎧 Listened to ${Math.round(a.cur)}%`:'🎧 Listened');}
+  const hl=todays.filter(e=>e.note==='Saved a highlight').length,wd=todays.filter(e=>e.note==='Saved a word').length;
+  if(hl)out.push(`✦ ${hl===1?'1 highlight':hl+' highlights'}`);
+  if(wd)out.push(`Aa ${wd===1?'1 word':wd+' words'}`);
+  if(!pages.length&&!audio.length&&!hl&&!wd&&todays.length)out.push('Read');
+  return out;
+}
+
+// ── Month calendar: a cover on every day a book was read, browsable with ‹ › ──
 let _calYM=null; // [year, month 1-12] currently shown
 function shiftMonthCal(delta){
   let[y,m]=_calYM;m+=delta;
@@ -6535,20 +6591,35 @@ function renderMonthCal(){
   if(!_calYM)_calYM=[now.getFullYear(),now.getMonth()+1];
   const[y,m]=_calYM;
   const{days}=computeStreak();const active=new Set(days);
+  const byDay=readingByDay(books,progressDB);
   const pad2=n=>String(n).padStart(2,'0');
   const daysInMonth=new Date(y,m,0).getDate();
   const firstDow=new Date(y,m-1,1).getDay();
   const todayStr=localDateStr();
   const isCurMonth=y===now.getFullYear()&&m===now.getMonth()+1;
-  let readCount=0;
-  const cells=[];
-  for(let i=0;i<firstDow;i++)cells.push('<div></div>');
-  for(let d=1;d<=daysInMonth;d++){
-    const iso=`${y}-${pad2(m)}-${pad2(d)}`;
-    const read=active.has(iso);if(read)readCount++;
-    cells.push(`<div class="mcal-day${read?' read':''}${iso===todayStr?' today':''}${iso>todayStr?' future':''}">${d}</div>`);
-  }
   const monthName=new Date(y,m-1,1).toLocaleDateString('en-US',{month:'long'});
+  let readCount=0;const monthBooks=new Set();
+  const grid=vEl('div','mcal-grid');grid.style.alignItems='center';
+  for(let i=0;i<firstDow;i++)grid.append(vEl('div'));
+  for(let d=1;d<=daysInMonth;d++){
+    const iso=`${y}-${pad2(m)}-${pad2(d)}`,ids=byDay[iso]||[];
+    if(active.has(iso)||ids.length)readCount++;
+    ids.forEach(id=>monthBooks.add(id));
+    if(ids.length){
+      const bk=books.find(x=>x.id===ids[0]),cv=coversDB[ids[0]];
+      const wrap=vEl('div','mc-wrap');
+      if(ids.length>1)wrap.append(vEl('span','mc-stack'));
+      const cell=vEl('button','mc-cell'+(iso===todayStr?' today':''));cell.type='button';cell.dataset.day=iso;
+      cell.style.backgroundImage=(cv?`url(${JSON.stringify(cv)}),`:'')+bookGradient(bk.title,bk.author);
+      cell.setAttribute('aria-label',`${new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}: ${ids.map(id=>books.find(x=>x.id===id).title).join(', ')}`);
+      cell.append(vEl('span','mc-n',String(d)));
+      if(ids.length>1)cell.append(vEl('span','mc-count',String(ids.length)));
+      wrap.append(cell);grid.append(wrap);
+    }else{
+      const read=active.has(iso);
+      grid.append(vEl('div',`mcal-day${read?' read':''}${iso===todayStr?' today':''}${iso>todayStr?' future':''}`,String(d)));
+    }
+  }
   el.innerHTML=`
     <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem;flex-wrap:wrap">
       <div class="chart-title" style="margin-bottom:0">📖 Days I Read</div>
@@ -6558,9 +6629,53 @@ function renderMonthCal(){
         <button class="mcal-nav" onclick="shiftMonthCal(1)" ${isCurMonth?'disabled':''} aria-label="Next month">›</button>
       </div>
     </div>
-    <div class="mcal-lbls">${['S','M','T','W','T','F','S'].map(d=>`<div>${d}</div>`).join('')}</div>
-    <div class="mcal-grid">${cells.join('')}</div>
-    <div style="font-size:.80rem;color:var(--ink-faint);font-style:italic;margin-top:.55rem">${readCount} day${readCount!==1?'s':''} read in ${monthName}</div>`;
+    <div class="mcal-lbls">${['S','M','T','W','T','F','S'].map(d=>`<div>${d}</div>`).join('')}</div>`;
+  el.append(grid);
+  const sum=vEl('div',null,`${readCount} day${readCount!==1?'s':''} read in ${monthName}${monthBooks.size?` · ${monthBooks.size} book${monthBooks.size!==1?'s':''}`:''}`);
+  sum.style.cssText='font-size:.80rem;color:var(--ink-faint);font-style:italic;margin-top:.55rem';
+  el.append(sum);
+  if(monthBooks.size)el.append(vEl('div','mc-hint','Tap a cover to see what you read that day.'));
+  if(!el.dataset.wired){
+    el.dataset.wired='1';
+    el.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.mc-cell');if(c)openDayBooks(c.dataset.day);});
+  }
+}
+
+// The books read on one day, as a sheet; a tap on one opens its page.
+function closeDayBooks(){const w=document.getElementById('dayBooks');if(w)w.remove();document.removeEventListener('keydown',_dayKey);}
+function _dayKey(e){if(e.key==='Escape')closeDayBooks();}
+function openDayBooks(date){
+  const ids=readingByDay(books,progressDB)[date]||[];
+  if(!ids.length)return;
+  closeDayBooks();
+  const wrap=vEl('div');wrap.id='dayBooks';
+  const scrim=vEl('div','dd-scrim');scrim.addEventListener('click',closeDayBooks);
+  const sheet=vEl('div','dd-sheet');sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','dayBooksTitle');
+  const head=vEl('div');head.style.cssText='display:flex;align-items:center;gap:.5rem;padding:0 .4rem 0 1.1rem';
+  const t=vEl('div');t.style.flex='1';
+  const h=vEl('div','db-t',new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));h.id='dayBooksTitle';
+  t.append(h,vEl('div','db-a',ids.length===1?'1 book':`${ids.length} books`));
+  const x=vEl('button','dd-x','×');x.type='button';x.setAttribute('aria-label','Close');x.style.color='var(--ink-light)';x.addEventListener('click',closeDayBooks);
+  head.append(t,x);
+  const list=vEl('div');list.style.padding='.2rem 1.1rem 1rem';
+  for(const id of ids){
+    const b=books.find(z=>z.id===id);if(!b)continue;
+    const row=vEl('button','db-row');row.type='button';row.dataset.book=id;
+    const cover=vEl('span','db-cover'),cv=coversDB[id];
+    cover.style.backgroundImage=(cv?`url(${JSON.stringify(cv)}),`:'')+bookGradient(b.title,b.author);
+    const info=vEl('span');info.style.minWidth='0';
+    info.append(vEl('div','db-t',ddShort(b.title)));
+    if(b.author)info.append(vEl('div','db-a',b.author));
+    const ul=vEl('ul','db-f');
+    for(const f of dayBookFacts(b,date,progressDB))ul.append(vEl('li',null,f));
+    info.append(ul);
+    row.append(cover,info,vEl('span','db-go','›'));
+    row.addEventListener('click',()=>{closeDayBooks();openBook(id);});
+    list.append(row);
+  }
+  sheet.append(vEl('div','mm-grip'),head,list);wrap.append(scrim,sheet);document.body.append(wrap);
+  document.addEventListener('keydown',_dayKey);
+  x.focus();
 }
 
 function renderCharts(dailyMap,readBks,rated){
