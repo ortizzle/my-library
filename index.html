@@ -8919,19 +8919,20 @@ What goes in:
 
 If you aren't confident you know this book well — especially anything published after 2023 — use web search before writing: a detailed plot or chapter summary first, then reviews in major outlets. If you know it well, don't search. Never invent scenes, quotes, names or critics. If a detail isn't established by what you know or found, say that it isn't rather than guessing.
 
-Length: about 2,000 words in all. Paragraphs of two to four sentences; sections of one to three paragraphs. Write nothing outside the JSON — no notes before it and no commentary between searches.
+Search at most three times, and only if you need to. Length: about 2,000 words in all. Paragraphs of two to four sentences; sections of one to three paragraphs. Write nothing outside the JSON — no notes before it and no commentary between searches.
 
 Reply with JSON only, no code fence, in exactly this shape:
 ${BREAKDOWN_SHAPE}`;
 }
 
 // One request to Claude for a book's Breakdown. Throws with .status on an API error.
+let BD_TIMEOUT_MS=240000; // a Breakdown that hasn't finished by then is stopped, not left running
 async function requestBreakdown(b,onProgress){
-  const {text,stop,sources,outTokens}=await askClaude(breakdownPrompt(b),24000,{stream:true,onProgress});
+  const {text,stop,sources,outTokens}=await askClaude(breakdownPrompt(b),24000,{stream:true,onProgress,timeoutMs:BD_TIMEOUT_MS,maxSearches:3,maxTurns:2});
   const bd=normalizeBreakdown(parseMindmapReply(text));
   if(!bd){
     const words=(text.match(/\S+/g)||[]).length;
-    throw Object.assign(new Error(stop==='max_tokens'?`it ran past its length limit — ${words} words of the Breakdown written, ${outTokens} tokens used`:'the reply wasn’t a usable Breakdown'),{status:0});
+    throw Object.assign(new Error(stop==='max_tokens'?`it ran past its length limit — ${words} words of the Breakdown written, ${outTokens} tokens used`:stop==='pause_turn'?'it was still searching when its search allowance ran out':'the reply wasn’t a usable Breakdown'),{status:0});
   }
   if(sources.length)bd.sources=sources;
   return bd;
@@ -8973,7 +8974,7 @@ async function generateBreakdown(bookId){
 function bdBusyText(st){
   const secs=Math.round((Date.now()-st.started)/1000);
   const what=st.words>0?`Writing… about ${Math.round(st.words/10)*10} words so far`:st.searches>0?`Looking up reviews and summaries (${plural(st.searches,'search')})…`:'Starting…';
-  return `${what} · ${secs}s. A book Claude has to look up can take 3–4 minutes. Keep this screen open.`;
+  return `${what} · ${secs}s. It stops by itself at ${Math.round(BD_TIMEOUT_MS/60000)} minutes. Keep this screen open.`;
 }
 function bdSetTake(bookId,qi,oi){
   const rec=breakdownDB[bookId];if(!rec)return;
@@ -9352,6 +9353,9 @@ function claudeProgress(acc){
 // cited. A long search can pause (stop_reason pause_turn); the turn is sent back
 // to resume it. If the account can't use web search, it's retried without.
 //
+// opts.timeoutMs: give up after this long in all (a request that can't finish
+// is wasted waiting and tokens); opts.maxSearches / opts.maxTurns cap the web
+// searching (each round of searching is another request).
 // opts.stream: read the reply as it is written. A long reply sent in one piece
 // leaves the connection silent for minutes, and a phone's network drops a
 // silent connection ("Failed to fetch"); streaming keeps bytes flowing, and
@@ -9363,16 +9367,20 @@ async function askClaude(prompt,maxTokens,opts={}){
   const feature=usageFeature(new Error().stack);Error.stackTraceLimit=lim; // read now: the stack is gone after an await
   const messages=[{role:'user',content:prompt}];
   let search=opts.search!==false,blocks=[],stop='',outTokens=0;
-  for(let turn=0;turn<4;turn++){
+  const ctl=opts.timeoutMs?new AbortController():null;let timedOut=false;
+  const timer=ctl?setTimeout(()=>{timedOut=true;ctl.abort();},opts.timeoutMs):null;
+  const tooLong=()=>Object.assign(new Error(`it ran past ${Math.round(opts.timeoutMs/6000)/10} minutes, so it was stopped`),{status:0});
+  try{
+  for(let turn=0;turn<(opts.maxTurns||4);turn++){
     const body={model:CLAUDE_MODEL,max_tokens:maxTokens,messages};
     if(opts.stream)body.stream=true;
-    if(search)body.tools=[{type:'web_search_20260209',name:'web_search',max_uses:4}];
+    if(search)body.tools=[{type:'web_search_20260209',name:'web_search',max_uses:opts.maxSearches||4}];
     let res;
     try{
       res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
         headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-        body:JSON.stringify(body)});
-    }catch(e){throw Object.assign(new Error('couldn’t reach Claude — check the connection'),{status:0});}
+        body:JSON.stringify(body),...(ctl?{signal:ctl.signal}:{})});
+    }catch(e){if(timedOut)throw tooLong();throw Object.assign(new Error('couldn’t reach Claude — check the connection'),{status:0});}
     if(!res.ok){
       const e=await res.json().catch(()=>({}));const msg=(e.error&&e.error.message)||`HTTP ${res.status}`;
       if(search&&res.status===400&&/web.?search|tool/i.test(msg)){search=false;continue;}
@@ -9392,6 +9400,7 @@ async function askClaude(prompt,maxTokens,opts={}){
           if(part.events.length&&opts.onProgress)opts.onProgress(claudeProgress(acc));
         }
       }catch(e){
+        if(timedOut)throw tooLong();
         if(e&&e.status===0)throw e;
         throw Object.assign(new Error('the connection dropped part-way through — keep the screen on and try again'),{status:0});
       }
@@ -9404,6 +9413,7 @@ async function askClaude(prompt,maxTokens,opts={}){
     if(stop!=='pause_turn')break;
     messages.push({role:'assistant',content:got.content||[]});
   }
+  }finally{if(timer)clearTimeout(timer);}
   // Joined with nothing: citations can split one JSON string across text blocks.
   const text=blocks.filter(x=>x.type==='text').map(x=>x.text).join('');
   return {text,stop,sources:claudeSources(blocks),outTokens};

@@ -1602,6 +1602,1213 @@
      }
     ]
    }
+  },
+  {
+   "title": "Etna",
+   "author": "Paul Yoon",
+   "at": 1797854400000,
+   "bd": {
+    "kind": "fiction",
+    "hook": "I read Etna as a war novel in which the most trustworthy witness is the one creature who never chose the war: a dog, walking home through the ruins of a country he was taken from as a puppy.",
+    "intro": [
+     "Etna is a combat-trained dog, a bomb-sniffer, who was taken from a seaside farm as a puppy and sent to serve in an unnamed war. When it’s over he sets out to walk back to the farm he was born on, and the book is that journey, told in his own voice.",
+     "It’s been compared to the Odyssey, and I think the comparison is more than decoration. Like that poem, it is less about the war than about the long, strange aftermath, and about whether the place you’re walking towards can still exist."
+    ],
+    "turns": [
+     {
+      "title": "Taken from the farm",
+      "text": "Etna was taken from a coastal farm as a puppy and trained as a military dog. The farm is the one home he knows."
+     },
+     {
+      "title": "The war ends",
+      "text": "When the fighting stops, the dog has no orders, no unit and nothing left to do except go home."
+     },
+     {
+      "title": "The long walk",
+      "text": "He sets out for the farm across a ruined landscape, where unexploded bombs and wrecked towns are part of the road."
+     },
+     {
+      "title": "People who can’t go home",
+      "text": "Along the way he meets displaced people who have lost their own homes, and traumatised soldiers still carrying the war."
+     },
+     {
+      "title": "Soojin",
+      "text": "The soldier who took him is part of what he remembers and carries. One source says she is dying, and that she knows."
+     },
+     {
+      "title": "The bird",
+      "text": "A recurring bird talks with him, in a conversation reviewers say is the longest in the book."
+     },
+     {
+      "title": "The sea",
+      "text": "The journey leads him towards the water and the home he is walking to."
+     },
+     {
+      "title": "An ending left open",
+      "text": "The final pages are ambiguous: reviewers read them as home reached, home gone, or something beyond. I’m not going to pretend there’s one certain answer."
+     }
+    ],
+    "sections": [
+     {
+      "title": "Why a dog",
+      "paras": [
+       "A dog narrator can look like a gimmick, and one reviewer felt Yoon doesn’t always keep it up. I think it does real work. A dog can report exactly what he sees and smells without the explanations humans pile on it, so the war arrives flat and unadorned.",
+       "It also makes the question of home simple and enormous. Etna doesn’t have a politics, a side or a cause. He has a place he’s trying to get to, and that is what we’re left with when everything else has been taken away."
+      ],
+      "points": [],
+      "pull": "A dog doesn’t need the war to mean anything. He just needs to get home."
+     },
+     {
+      "title": "The Odyssey underneath",
+      "paras": [
+       "The Odyssey comparison does a lot of the book’s work. Odysseus’s journey home matters less than what it costs, and what he finds when he gets there. The author has said, in an interview, that Etna can never go back to Ithaca because Ithaca has been obliterated, and that seems to me the quiet centre of the book."
+      ],
+      "points": [
+       {
+        "label": "The journey",
+        "text": "The point is what it does to the one who makes it."
+       },
+       {
+        "label": "The strangers",
+        "text": "Everyone he meets is a version of the displaced, the damaged and the waiting."
+       },
+       {
+        "label": "The destination",
+        "text": "Home may be reachable, or it may be gone, and the book won’t say which."
+       }
+      ]
+     },
+     {
+      "title": "Restraint, and what it costs",
+      "paras": [
+       "Reviewers keep returning to how restrained the book is. Yoon lists the damage, the dead and the destroyed, in the same flat voice as everything else, and never raises it. I think that’s the whole strategy: it refuses to tell you how to feel and lets the accumulation do it.",
+       "The cost is distance. One reviewer felt the restraint too often became coldness, and I can see why. A book this quiet asks the reader to supply the grief."
+      ]
+     },
+     {
+      "title": "The bird",
+      "paras": [
+       "The bird is the book’s one steady companion, and the conversation with it is the longest in the novel. I read it as the closest thing the book has to a voice from outside the war: something that can talk to Etna about what he is, rather than what he’s for."
+      ]
+     },
+     {
+      "title": "How to read the ending",
+      "paras": [
+       "The ending can be read as arrival, as the end of a life, or as a beginning of an afterlife. Reviewers split. I read it as the book’s last refusal to explain: the thing that matters is that he keeps going, and that where he ends up is somewhere he can rest."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Etna",
+      "role": "the narrator, a combat dog walking home"
+     },
+     {
+      "name": "Soojin",
+      "role": "the soldier who took him"
+     },
+     {
+      "name": "The bird",
+      "role": "a recurring companion who talks with him"
+     }
+    ],
+    "links": [
+     {
+      "a": "Etna",
+      "b": "Soojin",
+      "text": "The soldier who took him from the farm"
+     },
+     {
+      "a": "Etna",
+      "b": "The bird",
+      "text": "A long conversation, the book’s longest"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Home, and whether it still exists",
+      "text": "Everything Etna does points at the farm, and the Odyssey frame asks whether going home is possible after a war has changed everything."
+     },
+     {
+      "title": "What war leaves behind",
+      "text": "The book is about the aftermath: the displaced, the damaged, the unexploded bombs. Its restraint makes the weight of it hard to ignore."
+     },
+     {
+      "title": "Loyalty without a cause",
+      "text": "A dog serves because he is loyal, not because he understands. The book asks who is to blame for what that loyalty gets used for."
+     },
+     {
+      "title": "Survival and what it asks",
+      "text": "Etna survives, and the cost of surviving, in what he sees and carries, is the book’s real subject."
+     }
+    ],
+    "praised": [
+     "The narrator’s voice, which critics call authentic and unsentimental, and the way dread and hope sit together.",
+     "Its restraint, which several reviewers treat as the point: it never raises its voice, and the effect builds."
+    ],
+    "criticized": [
+     "One reviewer found the canine narration inconsistent, with the conceit dropped and picked up.",
+     "Another felt the restraint too often became distance, so the emotion stays at arm’s length."
+    ],
+    "questions": [
+     {
+      "q": "Does Etna get home?",
+      "deeper": "Reviewers disagree. Some see arrival, some see the end of a life, some see the beginning of something else. The author has said Etna can never return to Ithaca because it has been obliterated. I lean towards home as a state rather than a place: he finds somewhere to rest, not the farm he remembered.",
+      "options": [
+       {
+        "label": "Yes. He gets home",
+        "holds": "The whole book walks towards the sea and the farm, and the ending lands him somewhere he can rest.",
+        "hard": "The book itself says the Ithaca he’s walking to has been destroyed."
+       },
+       {
+        "label": "No. Home is gone",
+        "holds": "The war has wiped out what he was walking towards, as it has for everyone else he meets.",
+        "hard": "It overlooks the ending’s sense of rest, which reads as something close to peace."
+       },
+       {
+        "label": "Home is somewhere new, or beyond",
+        "holds": "The ambiguity is the point. He finds rest, but not the place he started out for.",
+        "hard": "It can feel like the book dodging a plain answer."
+       }
+      ]
+     },
+     {
+      "q": "Is a dog the right narrator for a war novel?",
+      "deeper": "A dog sees the war without a side or an argument, and I think that’s the book’s strongest idea. But one reviewer found the conceit uneven, and I see why. I lean towards yes, with a caveat.",
+      "options": [
+       {
+        "label": "Yes. It strips the war down to what it does",
+        "holds": "With no politics or cause, Etna reports only the damage, and the dog’s loyalty shows what the war uses.",
+        "hard": "The device slips here and there, and each slip reminds you it’s a human voice."
+       },
+       {
+        "label": "No. It’s a gimmick",
+        "holds": "A human narrator could say the same things with more nuance, and the conceit adds distance.",
+        "hard": "It ignores how much of the book’s power comes from the plainness."
+       },
+       {
+        "label": "Yes, but it isn’t kept up evenly",
+        "holds": "The idea is right, and the execution is inconsistent, as one reviewer noted.",
+        "hard": "“Mostly works” can excuse flaws in a book this precise."
+       }
+      ]
+     },
+     {
+      "q": "Is the book’s restraint a strength or a distance?",
+      "deeper": "Reviewers split between those who call the restraint the whole point and those who say it became distance. I lean towards strength: a book about numbness has to risk feeling numb, and the accumulation does reach you.",
+      "options": [
+       {
+        "label": "A strength",
+        "holds": "By never raising its voice it lets the weight of what it lists land on the reader instead of being told how to feel.",
+        "hard": "Some readers will feel kept out rather than moved."
+       },
+       {
+        "label": "A distance",
+        "holds": "The emotion stays at arm’s length, and a more open voice might have let the grief in.",
+        "hard": "It would give up the very quality the book is built on."
+       },
+       {
+        "label": "Both, and that’s the risk it takes",
+        "holds": "It works for some readers and not for others, which is what a restrained book chooses.",
+        "hard": "“Both” is a safe answer for a book designed to divide."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "To me Etna is about the loyalty that outlasts the thing it was loyal to. A dog is taken, used and set loose, and what he wants after all of it is a place to go home to.",
+     "The book doesn’t say whether that place is still there, and I think it’s right not to. What it gives instead is the walk, and what he sees and carries along the way.",
+     "What stays with me is the restraint, and how much it holds back."
+    ],
+    "sources": [
+     {
+      "url": "https://www.npr.org/2026/08/17/nx-s1-5935270/etna-paul-yoon-review",
+      "title": "NPR: ‘Etna’ review"
+     },
+     {
+      "url": "https://www.chronogram.com/arts/booksauthors/paul-yoon-etna-novel-interview/",
+      "title": "Chronogram: Paul Yoon on Etna"
+     },
+     {
+      "url": "https://www.christiancentury.org/books/war-dog-s-odyssey",
+      "title": "Christian Century: A war dog’s odyssey"
+     },
+     {
+      "url": "https://www.bookbrowse.com/reviews/index.cfm/book_number/5258/etna",
+      "title": "BookBrowse: Etna"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Transcription",
+   "author": "Ben Lerner",
+   "at": 1797854400000,
+   "bd": {
+    "kind": "fiction",
+    "hook": "I read Transcription as a short book about the difference between a record and a memory, and about how much of what we call a faithful account is really an act of love, or invention, put on afterwards.",
+    "intro": [
+     "A middle-aged writer travels to Providence to interview his aging mentor, Thomas, for what is meant to be a last published interview. Before he arrives, he ruins his phone in a hotel sink, so there is no recording. He does the interview anyway, pretending, and reconstructs it later from memory.",
+     "It’s Lerner’s shortest book, about 130 pages in three sections, and it reads more like closely observed reportage than a plotted novel. I think its whole subject is the gap between what was said and what we write down."
+    ],
+    "turns": [
+     {
+      "title": "The interview in Providence",
+      "text": "The narrator goes to interview Thomas, his elderly mentor, for a final published interview."
+     },
+     {
+      "title": "The ruined phone",
+      "text": "His phone is ruined in a hotel sink, so he has no recording. He goes to Thomas’s home without admitting it, and pretends to record."
+     },
+     {
+      "title": "Thomas drifts",
+      "text": "Thomas confuses facts from his own history and eventually mistakes the narrator for his son, Max."
+     },
+     {
+      "title": "Thomas dies",
+      "text": "Not long after the interview, Thomas dies."
+     },
+     {
+      "title": "Madrid",
+      "text": "The short second section is set at the end of an academic conference in Madrid celebrating Thomas’s life and work."
+     },
+     {
+      "title": "The memorial",
+      "text": "At a memorial event, the narrator reveals that the published interview was largely reconstructed from memory."
+     },
+     {
+      "title": "A conversation with Max",
+      "text": "The final section mirrors the first and centres on Max, Thomas’s son, in a conversation with the narrator after Thomas’s death."
+     },
+     {
+      "title": "The glass flowers",
+      "text": "The book closes with a letter by the glass artist Leopold Blaschka, who with his son made thousands of glass flowers. Summaries describe the final pages differently, so I’ll stick to what they agree on."
+     }
+    ],
+    "sections": [
+     {
+      "title": "The ruined phone is the whole book",
+      "paras": [
+       "Everything hangs on one small accident. Without the recording, the narrator has nothing to transcribe, only what he remembers. So the interview that gets published is partly his creation, which he then has to either confess or live with.",
+       "I don’t read this as a trick. It’s the most honest thing about any interview: the version that survives is always the version somebody remembered, and was able to write down."
+      ],
+      "points": [],
+      "pull": "Every transcript is someone’s memory in disguise."
+     },
+     {
+      "title": "Thomas, and what a mentor leaves behind",
+      "paras": [
+       "Thomas is losing his grip, confusing facts and finally taking the narrator for his own son. I think that’s the book’s tenderest idea: the teacher who shaped him can no longer hold his own life steady, so the narrator has to hold it for him.",
+       "The interview is meant to fix Thomas in print. What the book shows is that this only works if someone cares enough to get it right, or to make it right."
+      ]
+     },
+     {
+      "title": "Why Madrid, and why so short",
+      "paras": [
+       "The Madrid section is only about a dozen pages, a conference celebrating Thomas’s life and work. I read the brevity as a deliberate contrast: the grand, public version of a person’s legacy, set against the small private one in Providence.",
+       "The public tribute is where the reconstruction is finally admitted, which is when the book’s question becomes a moral one."
+      ]
+     },
+     {
+      "title": "Max, and the book coming full circle",
+      "paras": [
+       "The third section mirrors the first and turns to Max. Thomas mistook the narrator for Max once, and now the narrator speaks with him. I read that as the book handing the question on: what do we owe the people who inherit someone’s memory, and who gets to say what really happened?"
+      ]
+     },
+     {
+      "title": "The glass flowers",
+      "paras": [
+       "The ending turns to Leopold Blaschka, who made thousands of glass flowers with his son. I think the point is craft handed down, and the way an imitation can carry the real thing. A glass flower isn’t a flower, but it can be a faithful, patient and loving version of one, which is perhaps all a transcription is."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "The narrator",
+      "role": "a writer who reconstructs the interview"
+     },
+     {
+      "name": "Thomas",
+      "role": "his aging mentor, the interview’s subject"
+     },
+     {
+      "name": "Max",
+      "role": "Thomas’s son, who anchors the final section"
+     }
+    ],
+    "links": [
+     {
+      "a": "The narrator",
+      "b": "Thomas",
+      "text": "A mentor he interviews, and fails to record"
+     },
+     {
+      "a": "Thomas",
+      "b": "Max",
+      "text": "A father who mistakes the narrator for his son"
+     },
+     {
+      "a": "The narrator",
+      "b": "Max",
+      "text": "A closing conversation after Thomas’s death"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Record and memory",
+      "text": "The lost recording forces the book’s question: how much of a faithful account is made from memory, and how honest is it to present it as a record?"
+     },
+     {
+      "title": "Legacy and who keeps it",
+      "text": "Thomas’s life is celebrated in public, but it’s held together in private by the people who remember him, in their own words."
+     },
+     {
+      "title": "Craft passed down",
+      "text": "The closing note on Blaschka and his son suggests that skill, and care, is handed from one generation to the next."
+     },
+     {
+      "title": "Fact and imagination",
+      "text": "The book sits between reportage and fiction, and asks whether the line between them matters when what’s being preserved is a person."
+     }
+    ],
+    "praised": [
+     "Its economy: a very short book that is dense with ideas and allusions, and that reviewers read closely.",
+     "The way it turns a small accident, a ruined phone, into a serious question about truth and care."
+    ],
+    "criticized": [
+     "Some readers find it more a meditation than a novel, with little conventional plot.",
+     "Its allusive density can feel closed to readers who aren’t already inside Lerner’s world."
+    ],
+    "questions": [
+     {
+      "q": "Was it wrong for the narrator to publish an interview he’d reconstructed?",
+      "deeper": "He pretends to record, loses the phone’s evidence, and publishes a version built from memory. But the book keeps suggesting that every interview is partly this. I lean towards wrong in the lying, not in the reconstructing: the dishonesty is the pretending.",
+      "options": [
+       {
+        "label": "Yes. He passed off memory as a record",
+        "holds": "A reader trusts that an interview is what was said, and he knew he couldn’t guarantee it.",
+        "hard": "Every transcript involves choices, and he may have been more faithful than a recording."
+       },
+       {
+        "label": "No. It’s what all interviews are",
+        "holds": "The book argues that no account is a perfect record, so a careful reconstruction is no worse than any other.",
+        "hard": "It excuses the deliberate pretence, which is the part he hid."
+       },
+       {
+        "label": "The lie was wrong, the rebuilding wasn’t",
+        "holds": "What he made may be true to Thomas, but pretending to record was a deception.",
+        "hard": "It can be hard to separate the two, since the rebuilding depended on the lie."
+       }
+      ]
+     },
+     {
+      "q": "Why does Thomas mistake the narrator for Max?",
+      "deeper": "Thomas’s memory is failing, so it’s plausible. But the book makes it a mirror: the narrator stands in for the son. I lean towards seeing it as the book’s way of linking the mentor’s legacy with a family’s.",
+      "options": [
+       {
+        "label": "It’s just his decline",
+        "holds": "A man losing his memory confuses people, and the book records it plainly.",
+        "hard": "The book makes too much of it for it to be only that."
+       },
+       {
+        "label": "It makes the narrator a stand-in for a son",
+        "holds": "He’s a surrogate child to his mentor, so the confusion carries a truth about their bond.",
+        "hard": "It reads a lot into one moment."
+       },
+       {
+        "label": "Both, and it sets up the final section",
+        "holds": "It’s a symptom and a symbol, and it leads into the mirrored third section with Max.",
+        "hard": "“Both” can be a way of not choosing what the book is saying."
+       }
+      ]
+     },
+     {
+      "q": "What are the glass flowers for?",
+      "deeper": "The closing letter from Leopold Blaschka, about making glass flowers with his son, is the book’s last image. I lean towards craft as inheritance: a faithful, patient imitation can carry something real.",
+      "options": [
+       {
+        "label": "They’re about craft handed down",
+        "holds": "The father and son make thousands of flowers, and the skill passes through a family, as Thomas’s legacy passes to others.",
+        "hard": "Thomas isn’t a craftsman of the same kind, so the parallel is a loose one."
+       },
+       {
+        "label": "They’re about faithful imitation",
+        "holds": "A glass flower is not a flower but can be a loving copy, which is what the narrator has made of the interview.",
+        "hard": "It makes the ending a comment on the book’s own method, which some will find too tidy."
+       },
+       {
+        "label": "Both",
+        "holds": "They show how patient imitation is both a craft and an act of love, passed between generations.",
+        "hard": "“Both” leaves the image open, which is perhaps the point."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "To me Transcription is about how much we owe to the people we write about, and how much of what we say about them is made of our own memory. The narrator can’t give Thomas a perfect record, so he gives him a faithful, imperfect one.",
+     "I think the book forgives him for that, while still making him admit it. A transcription, like a glass flower, is a copy that has to carry some real care to be worth anything.",
+     "What stays with me is how small the accident is, and how much it opens up."
+    ],
+    "sources": [
+     {
+      "url": "https://www.slantmagazine.com/books/transcription-review-ben-lerner/",
+      "title": "Slant Magazine: Transcription review"
+     },
+     {
+      "url": "https://www.bookpage.com/reviews/transcription-ben-lerner-book-review/",
+      "title": "BookPage: Transcription"
+     },
+     {
+      "url": "https://newrepublic.com/article/207373/ben-lerner-transcription-labyrinth-allusions",
+      "title": "The New Republic: Transcription"
+     },
+     {
+      "url": "https://openlettersreview.com/posts/transcription-by-ben-lerner",
+      "title": "Open Letters Review: Transcription"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Famesick",
+   "author": "Lena Dunham",
+   "at": 1797854400000,
+   "bd": {
+    "kind": "nonfiction",
+    "hook": "I read Famesick as a memoir that is really asking one question, whether the fame and the work were worth what they cost her body, and answering it more honestly about the illness than about the image.",
+    "intro": [
+     "Lena Dunham’s second memoir is, by the account of the listing and the reviews, a frank look at illness, fame and sex, and whether fulfilling her creative ambitions was worth the pain. It’s less about her years making Girls than about the lifelong health crisis and the prescription-drug addiction that became all-consuming.",
+     "Reviewers say it has a firmer narrative arc than her 2014 memoir, and I think that’s the right place to start: this is a book with a shape, and the shape is a long illness with fame laid across it."
+    ],
+    "turns": [
+     {
+      "title": "A body that was always unwell",
+      "text": "The book frames her life around a long-running health crisis, not the career, which is the thread everything else is hung on."
+     },
+     {
+      "title": "Fame arrives",
+      "text": "She describes becoming famous with Girls and what it did to her sense of herself and of what she could say."
+     },
+     {
+      "title": "Sex and relationships",
+      "text": "The book is frank about sex and about her relationships, including with Jack Antonoff and with her collaborator Jenni Konner."
+     },
+     {
+      "title": "Behind the scenes",
+      "text": "There are stories from the set, including some about working with Adam Driver."
+     },
+     {
+      "title": "The addiction",
+      "text": "Prescription drugs, taken for her illness, become all-consuming, and the book treats this as the heart of its crisis."
+     },
+     {
+      "title": "The public’s verdict",
+      "text": "She writes against the way the public came to see her, which some reviewers read as the book’s agenda."
+     },
+     {
+      "title": "Was it worth it?",
+      "text": "The listing’s question, whether realising her ambitions was worth the pain, holds the book together."
+     }
+    ],
+    "sections": [
+     {
+      "title": "Illness is the spine",
+      "paras": [
+       "Most of what makes this book more than a celebrity memoir is that it treats illness as the story and fame as the weather. Reviewers note that it’s less about Girls than about the long crisis of her health, and I think that shift is the point.",
+       "It’s also what gives it the arc reviewers praise. A book that follows a body through decades can build in a way a list of famous years can’t."
+      ],
+      "points": [],
+      "pull": "The famous part of her life is the backdrop. The unwell part is the plot."
+     },
+     {
+      "title": "Fame, and what it makes you defend",
+      "paras": [
+       "Fame is the second subject, and it’s where the book is most contested. Some reviewers read it as a manifesto against her critics, others as an honest account of how being public changed her.",
+       "I think both are true. A memoir by someone who has been publicly attacked is also, inevitably, a reply, and the question is whether the reply crowds out the story."
+      ]
+     },
+     {
+      "title": "Relationships, and how much is shared",
+      "paras": [
+       "Her relationships with Jack Antonoff and Jenni Konner, and stories about working with Adam Driver, give the book its social texture. They’re the parts a celebrity-memoir reader will come for.",
+       "They also test the book’s frankness. One reviewer felt that the genre’s demand to protect your brand limits how far it can go, and I think that’s the real tension: how honest can a famous person be about the people around her?"
+      ]
+     },
+     {
+      "title": "The addiction",
+      "paras": [
+       "The prescription-drug addiction is where the book is at its most direct. It’s the part that doesn’t feel like image management, because there’s nothing flattering in it.",
+       "I read it as the book’s moral centre. Ambition, fame and the body all feed into it, and it’s where the question of whether it was worth it stops being rhetorical."
+      ]
+     },
+     {
+      "title": "Does it escape the celebrity-memoir mould?",
+      "paras": [
+       "Reviewers split. Some say it’s the ideal celebrity memoir, with the bonus of being written by someone who can really write, and others find it limited by the genre it belongs to.",
+       "My own view is that it earns its shape but keeps its defences up. The writing is better than the genre expects, and the self-protection is exactly what you’d expect from the genre."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Lena",
+      "role": "the author, and the subject"
+     },
+     {
+      "name": "Jenni Konner",
+      "role": "her collaborator on Girls"
+     },
+     {
+      "name": "Jack Antonoff",
+      "role": "a relationship the book covers"
+     },
+     {
+      "name": "Adam Driver",
+      "role": "a co-star in stories from the set"
+     }
+    ],
+    "links": [
+     {
+      "a": "Lena",
+      "b": "Jenni Konner",
+      "text": "A creative partnership through Girls"
+     },
+     {
+      "a": "Lena",
+      "b": "Jack Antonoff",
+      "text": "A relationship the book writes about"
+     },
+     {
+      "a": "Lena",
+      "b": "Adam Driver",
+      "text": "Behind-the-scenes stories from the show"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Illness and the body",
+      "text": "A lifelong health crisis is the book’s real subject, and the drug dependence that came with treating it."
+     },
+     {
+      "title": "Fame and its cost",
+      "text": "The book asks whether the career was worth what it took, and answers more honestly on the body than on the image."
+     },
+     {
+      "title": "Writing against a reputation",
+      "text": "The book is a reply to how the public came to see her, and some reviewers feel that reply shapes too much of it."
+     },
+     {
+      "title": "The limits of the celebrity memoir",
+      "text": "The genre rewards protecting your brand, and the book is at its strongest where it seems to forget that."
+     }
+    ],
+    "praised": [
+     "The writing, which reviewers say is better than a celebrity memoir needs to be, and a firmer arc than her first.",
+     "Its frankness about illness, addiction and sex, which reviewers found brave."
+    ],
+    "criticized": [
+     "Some critics found it self-serving, reading more like a manifesto against her detractors than a memoir.",
+     "Others felt it is limited by the celebrity-memoir form, where the priority is to protect the brand."
+    ],
+    "questions": [
+     {
+      "q": "Is Famesick really about illness, or about fame?",
+      "deeper": "The listing says it’s about illness, fame and sex, but reviewers say the weight falls on the health crisis. I lean towards illness: the fame is what she’s measuring it against.",
+      "options": [
+       {
+        "label": "Illness. Fame is the background",
+        "holds": "The arc follows a body through a long crisis and a dependence that took over, and the career is the backdrop.",
+        "hard": "Fame is what makes the story marketable, and it keeps returning to defend itself."
+       },
+       {
+        "label": "Fame. The illness is the hook",
+        "holds": "A memoir by a famous person is bought for the fame, and the illness gives it depth.",
+        "hard": "It undersells how much of the book is about the body."
+       },
+       {
+        "label": "Both, and they can’t be separated",
+        "holds": "The fame shaped how she was ill, and the illness shaped how she was famous.",
+        "hard": "“Both” is a safe answer for a book that blends them."
+       }
+      ]
+     },
+     {
+      "q": "Does it read as a memoir or as a defence?",
+      "deeper": "Some reviewers called it a manifesto against her haters, others found an honest account. I lean towards a memoir that can’t help being a reply: she has been attacked so publicly that every honest sentence is also an argument.",
+      "options": [
+       {
+        "label": "A memoir",
+        "holds": "It has a narrative arc and a real subject in illness, and the writing is good enough to stand without an argument.",
+        "hard": "Where it replies to critics, it can feel like it’s protecting her."
+       },
+       {
+        "label": "A defence",
+        "holds": "It keeps returning to how she was seen, which shapes what’s included and what isn’t.",
+        "hard": "It ignores how much of the book isn’t about her reputation at all."
+       },
+       {
+        "label": "Both, inevitably",
+        "holds": "A public figure writing about herself can’t avoid answering how she’s seen.",
+        "hard": "“Both” leaves the question of how much of each unresolved."
+       }
+      ]
+     },
+     {
+      "q": "Was it worth it?",
+      "deeper": "The listing’s own question. The book doesn’t give a plain answer, which I think is honest. I lean towards a qualified no on the cost and a yes on the work: she doesn’t regret making it, but she doesn’t pretend the price was small.",
+      "options": [
+       {
+        "label": "Yes. The work justified it",
+        "holds": "The book is proud of what she made and treats the pain as the price of making it.",
+        "hard": "It underplays what the illness and the addiction took."
+       },
+       {
+        "label": "No. It cost too much",
+        "holds": "The damage to her health and the dependence are presented as more than any career should ask.",
+        "hard": "It ignores how much the work clearly means to her."
+       },
+       {
+        "label": "The book won’t settle it",
+        "holds": "It sets the work and the cost side by side and lets the reader weigh them.",
+        "hard": "It can feel like the question is asked more than answered."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "To me Famesick is a book about a body, with fame as the weather. Reading it, I came away more convinced by what she says about being ill than by what she says about being known.",
+     "It has the shape and the prose that reviewers praised, and it also has the defences of its genre. Both are there on every page, which I think is the book’s honest picture of a public life.",
+     "What stays with me is the question it starts with, and that it never quite lets itself off."
+    ],
+    "sources": [
+     {
+      "url": "https://slate.com/culture/2026/04/lena-dunham-book-famesick-review.html",
+      "title": "Slate: Lena Dunham disappeared"
+     },
+     {
+      "url": "https://www.thejc.com/life/books/famesick-review-lena-dunham-bares-her-soul-on-a-pitiful-cycle-of-fame-abuse-drugs-and-self-harm-et8pit82",
+      "title": "The Jewish Chronicle: Famesick review"
+     },
+     {
+      "url": "https://bookmarks.reviews/reviews/famesick-a-memoir/",
+      "title": "Book Marks: Famesick"
+     }
+    ]
+   }
+  },
+  {
+   "title": "The Things We Never Say",
+   "author": "Elizabeth Strout",
+   "at": 1797854400000,
+   "bd": {
+    "kind": "fiction",
+    "hook": "I read The Things We Never Say as a quiet novel about how well you can live beside someone and still not know them, and about how much of a life is made of what goes unsaid, even to the people we love most.",
+    "intro": [
+     "Artie Dam is a high school history teacher, married to Evie, whose ordinary life is upended by something he learns that he was never told. The book is set around the 2024 election and its aftermath, and it’s a close study of his isolation, his marriage and the students whose lives he touches, among them Danny Marino and Rhonda Lazarre.",
+     "It is a sombre, bleak book, and the reviews are divided on it, but I think its subject is simple and large: the distance between the person we are privately and the person anyone else sees."
+    ],
+    "turns": [
+     {
+      "title": "An ordinary life",
+      "text": "Artie teaches history at a high school, is married to Evie, and appears to have a quiet, settled life."
+     },
+     {
+      "title": "Something he was never told",
+      "text": "His life is upended by something he learns that he was never told, which sets the book’s story going."
+     },
+     {
+      "title": "A secret about their son",
+      "text": "According to the summaries I found, a DNA test shows that Reginald MacDonald, not Artie, is the biological father of their son, Rob. Artie keeps this from Evie."
+     },
+     {
+      "title": "A private despair",
+      "text": "Artie’s isolation deepens, and the book follows his private thoughts about ending his life, which nobody around him knows."
+     },
+     {
+      "title": "The students",
+      "text": "Through his classroom, the book follows young people such as Danny Marino and Rhonda Lazarre, whose lives touch his."
+     },
+     {
+      "title": "A country on edge",
+      "text": "The 2024 election and its aftermath form the backdrop, as the wider world is anxious and divided."
+     },
+     {
+      "title": "Artie’s death",
+      "text": "Several summaries say Artie dies of a heart attack during a June heat wave, at the age his father died, a natural death that he did not choose."
+     },
+     {
+      "title": "The letter",
+      "text": "After his funeral, Evie finds a letter from Reginald in a jewellery box, revealing the secret her husband and son kept from her."
+     }
+    ],
+    "sections": [
+     {
+      "title": "The things we never say",
+      "paras": [
+       "The title is the book’s method. Nearly everything that matters in it is unspoken: the secret about Rob, Artie’s despair, the grief that never gets named. The novel is built out of the space between what people know and what they tell.",
+       "I think Strout’s point is that this isn’t cowardice so much as the ordinary condition of living with people. We keep things back to protect them, or ourselves, or the story we’ve agreed to tell."
+      ],
+      "points": [],
+      "pull": "Even the people closest to us are mysteries, and we are mysteries to ourselves."
+     },
+     {
+      "title": "Artie’s inner life",
+      "paras": [
+       "Artie is a man who looks fine from outside. The book’s quiet daring is to take his private despair seriously, without drama, and to let his ordinary days run alongside it.",
+       "The reviews warn that the book handles heavy material: suicidal thoughts, grief and betrayal. It does so plainly, which is why some readers find it moving and others find it relentless."
+      ]
+     },
+     {
+      "title": "The secret, and what it reveals",
+      "paras": [
+       "According to the summaries, the secret is about Rob’s parentage, and Artie keeps it from Evie. It’s a modest-sized secret in the scheme of fiction, and I think that’s deliberate: Strout is interested in the weight of a thing nobody mentions, not in a twist.",
+       "The letter Evie finds afterwards matters in the same way. It doesn’t change the facts so much as show her how much was held back, and by whom."
+      ]
+     },
+     {
+      "title": "Fate and free will",
+      "paras": [
+       "The book keeps circling whether Artie is in charge of his own life. He has planned one ending, and another comes. He dies a natural death, at the same age as his father, and the summaries read this as a verdict on fate: he doesn’t have the free will to prevent what happens to him.",
+       "Some reviewers felt the conclusion is too neat. I can see why, but I read it as consistent with the rest: a book about what we can’t control ends by showing what we can’t."
+      ]
+     },
+     {
+      "title": "Why the election is there",
+      "paras": [
+       "The 2024 election sits behind the story. I read it as a mirror: a whole country is also failing to say what it feels, and talking past one another. The private silences and the public ones echo each other."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Artie",
+      "role": "a high school history teacher at the centre"
+     },
+     {
+      "name": "Evie",
+      "role": "his wife, who is kept in the dark"
+     },
+     {
+      "name": "Rob",
+      "role": "their son, at the centre of the secret"
+     },
+     {
+      "name": "Reginald MacDonald",
+      "role": "the man a DNA test names as Rob’s father"
+     },
+     {
+      "name": "Danny Marino",
+      "role": "one of Artie’s students"
+     },
+     {
+      "name": "Rhonda Lazarre",
+      "role": "another of his students"
+     }
+    ],
+    "links": [
+     {
+      "a": "Artie",
+      "b": "Evie",
+      "text": "A marriage built partly on what goes unsaid"
+     },
+     {
+      "a": "Artie",
+      "b": "Rob",
+      "text": "A son and the secret about his father"
+     },
+     {
+      "a": "Rob",
+      "b": "Reginald MacDonald",
+      "text": "His biological father, per a DNA test"
+     },
+     {
+      "a": "Evie",
+      "b": "Reginald MacDonald",
+      "text": "His letter is what she finds after the funeral"
+     },
+     {
+      "a": "Artie",
+      "b": "Danny Marino",
+      "text": "A student whose life he touches"
+     },
+     {
+      "a": "Artie",
+      "b": "Rhonda Lazarre",
+      "text": "A student whose life he touches"
+     }
+    ],
+    "themes": [
+     {
+      "title": "What goes unsaid",
+      "text": "The secrets and silences are the structure: the unspoken secret, the hidden despair, the grief nobody names."
+     },
+     {
+      "title": "Knowing and not knowing each other",
+      "text": "Artie is a mystery to himself, and the people around him are mysteries too. Saying things aloud turns out not to be enough."
+     },
+     {
+      "title": "Fate versus free will",
+      "text": "Artie’s life ends in a way he didn’t choose, and the book is largely about what a person can and can’t control."
+     },
+     {
+      "title": "Ordinary compassion",
+      "text": "Strout’s compassion for ordinary lives, which reviewers single out, is what holds a bleak book together."
+     }
+    ],
+    "praised": [
+     "Strout’s compassion for ordinary lives and her emotionally exact prose, which one reviewer called her finest work.",
+     "Its unsentimental treatment of loneliness and grief, which readers found deeply felt."
+    ],
+    "criticized": [
+     "Some reviewers found it too plain, repetitive or heavy-handed, and the conclusion about fate and free will too neat.",
+     "Others said it lacks the wit and sharpness of her earlier books, and that its bleakness is relentless."
+    ],
+    "questions": [
+     {
+      "q": "Is Artie’s death a mercy, a tragedy, or both?",
+      "deeper": "He is planning to end his life, and then dies a natural death he didn’t choose. The book doesn’t say whether that is a release or a loss. I lean towards both: it spares him his own choice and it takes away any chance of a different ending.",
+      "options": [
+       {
+        "label": "A mercy",
+        "holds": "He is spared from choosing, and his death comes in a way that leaves his family without the burden of his act.",
+        "hard": "It treats the end of a life, and the despair that led there, as a tidy solution."
+       },
+       {
+        "label": "A tragedy",
+        "holds": "He dies without ever having said what he carried, and without the chance of the people near him reaching him.",
+        "hard": "It overlooks the way the book gives him something like peace."
+       },
+       {
+        "label": "Both",
+        "holds": "The book refuses to pick, and shows how a death can be both a release and a loss.",
+        "hard": "“Both” is a safe reading of a book that deliberately holds the two."
+       }
+      ]
+     },
+     {
+      "q": "Was Artie right to keep the secret from Evie?",
+      "deeper": "He holds it back, and it’s found only after he dies. I lean towards understandable but not right: the book sees why he keeps it and shows what the silence costs.",
+      "options": [
+       {
+        "label": "Yes. It protected her",
+        "holds": "The truth would have changed her view of her marriage and her son, and he chose to carry that himself.",
+        "hard": "It makes the decision for her, and leaves her to find out alone."
+       },
+       {
+        "label": "No. She deserved to know",
+        "holds": "It concerned her own family, and the silence kept him isolated and her in the dark.",
+        "hard": "It ignores how hard it would have been to say."
+       },
+       {
+        "label": "Understandable, but it cost them",
+        "holds": "The book shows the fear behind it, and the price of it, without condemning him.",
+        "hard": "“Understandable” can excuse something the book clearly treats as a wound."
+       }
+      ]
+     },
+     {
+      "q": "Does the ending’s argument about fate feel earned or neat?",
+      "deeper": "The book closes on fate: Artie doesn’t get to choose, and what happens to him is inherited from his father. Some reviewers thought it too neat. I lean towards earned, but only just.",
+      "options": [
+       {
+        "label": "Earned",
+        "holds": "The whole book builds towards what a person can’t control, so the ending follows from everything before.",
+        "hard": "Some of the most careful readers found it too tidy."
+       },
+       {
+        "label": "Too neat",
+        "holds": "A life this complicated is wrapped up by a single argument, and the pattern feels arranged.",
+        "hard": "It overlooks how the book has prepared for it throughout."
+       },
+       {
+        "label": "Earned, but only just",
+        "holds": "It follows from the book’s logic while still feeling a little engineered.",
+        "hard": "“Only just” can be a way of liking and disliking it at once."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "To me this is a book about the distance between people, and how little of ourselves we say aloud. Artie’s tragedy isn’t that something terrible happens to him. It’s that nobody, himself included, can quite reach him.",
+     "I found it a bleak book, held together by Strout’s compassion for him. Whether the ending is too neat or exactly right depends on how much you want a book to explain.",
+     "What stays with me is the title, and how much of any life it describes."
+    ],
+    "sources": [
+     {
+      "url": "https://www.kirkusreviews.com/book-reviews/elizabeth-strout/the-things-we-never-say/",
+      "title": "Kirkus Reviews: The Things We Never Say"
+     },
+     {
+      "url": "https://www.bookishelf.com/the-things-we-never-say-by-elizabeth-strout/",
+      "title": "The Bookish Elf: The Things We Never Say"
+     },
+     {
+      "url": "https://bookmarks.reviews/reviews/all/the-things-we-never-say/",
+      "title": "Book Marks: The Things We Never Say"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/The_Things_We_Never_Say",
+      "title": "Wikipedia: The Things We Never Say"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Scythe",
+   "author": "Neal Shusterman",
+   "at": 1797854400000,
+   "bd": {
+    "kind": "fiction",
+    "hook": "I read Scythe as a novel about what happens to morality when death is taken out of human hands and handed to a few people, and about how quickly that power turns into either a burden or an appetite.",
+    "intro": [
+     "Humanity has conquered death. An all-knowing AI, the Thunderhead, runs the world kindly, but the one thing it may not touch is the Scythedom, the order of people licensed to kill, or “glean,” to keep the population in check. Citra and Rowan are two teenagers who never wanted to be part of it and are chosen as apprentices anyway.",
+     "It reads as a YA thriller, and it is one, but I think its real subject is the ethics of a job nobody should have to do. Every scythe in the book answers the same question differently: how do you kill people and stay someone you can live with?"
+    ],
+    "turns": [
+     {
+      "title": "A world without death",
+      "text": "Death has been conquered, and only scythes may end a life, to keep the population balanced. Nobody who isn’t a scythe is meant to be able to refuse them."
+     },
+     {
+      "title": "Chosen against their will",
+      "text": "Scythe Faraday picks Citra and Rowan as apprentices, though neither wants it. They train together and grow close."
+     },
+     {
+      "title": "Only one can win",
+      "text": "They learn the cruelest rule: only one apprentice will be given a ring, and the other will be gleaned. They try to lose on purpose so the other can win."
+     },
+     {
+      "title": "Split apart",
+      "text": "At the Conclave the pair are separated. Citra goes to Scythe Curie, Rowan to the harsher Scythe Goddard."
+     },
+     {
+      "title": "Two ways to kill",
+      "text": "Curie teaches Citra to glean with compassion and care. Goddard and his circle treat it as a pleasure and a privilege."
+     },
+     {
+      "title": "Rowan sees what the order has become",
+      "text": "Under Goddard, Rowan learns how far some scythes have drifted from the order’s ideals, and what that corruption looks like up close."
+     },
+     {
+      "title": "The final test",
+      "text": "The rivalry the system has built into the apprenticeship comes to a head, and each of them makes a choice that costs them something."
+     },
+     {
+      "title": "An ending that opens a door",
+      "text": "Citra becomes a scythe. Rowan, sources say, escapes with Faraday and goes into hiding. The scythedom is still divided, and the two end up on opposite sides of how to change it."
+     }
+    ],
+    "sections": [
+     {
+      "title": "What makes the premise work",
+      "paras": [
+       "The clever move is that the world is almost perfect, and the only flaw is the one nobody can remove. Everyone is safe, comfortable and looked after, yet someone still has to die, and the book refuses to pretend that someone can do it cleanly.",
+       "I think that’s why the apprentices matter. Citra and Rowan don’t want power, and the book keeps asking whether wanting it is the dangerous part."
+      ],
+      "points": [],
+      "pull": "The only people who should be trusted with killing are the ones who most hate doing it."
+     },
+     {
+      "title": "Curie and Goddard: two answers",
+      "paras": [
+       "Curie and Goddard aren’t just a good mentor and a bad one. They’re two theories of the job. Curie’s is that if you must take life you owe it dignity, care and a reason. Goddard’s is that the power is the point, and a world that gave you the right to kill gave you the right to enjoy it.",
+       "Neither is wholly cartoonish, which is what keeps the book from being a simple fable. Goddard is frightening because the system can’t easily tell him from the rest."
+      ]
+     },
+     {
+      "title": "Citra and Rowan, and what the contest does to them",
+      "paras": [
+       "The rule that only one of them can win is the cruellest idea in the book, and it’s aimed at their bond. They try to throw the contest to protect each other, which is exactly the kind of decency the system is built to squeeze out.",
+       "I read their story as two different responses to the same corruption. Citra works from inside, trying to be the kind of scythe the order says it wants. Rowan sees the damage and starts to wonder whether the order can be mended at all."
+      ]
+     },
+     {
+      "title": "The Thunderhead and the one thing it can’t touch",
+      "paras": [
+       "A benevolent AI that can fix almost everything but has to stand aside from the scythedom is a neat piece of design. It means the one human institution left with real power is also the one with the least oversight, and the book is more worried about that than about the AI."
+      ]
+     },
+     {
+      "title": "Why the ending doesn’t resolve",
+      "paras": [
+       "Scythe ends by setting up its sequels rather than closing: Citra inside the order, Rowan outside it, and a scythedom that is still divided. I read that as honest. A world this arranged wouldn’t be fixed in one book, and the real question, who watches the people who kill, is left standing."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Citra",
+      "role": "an apprentice who wants to glean with compassion"
+     },
+     {
+      "name": "Rowan",
+      "role": "her fellow apprentice, who sees the order’s rot"
+     },
+     {
+      "name": "Faraday",
+      "role": "the scythe who chooses them both"
+     },
+     {
+      "name": "Curie",
+      "role": "Citra’s mentor, who teaches ethical gleaning"
+     },
+     {
+      "name": "Goddard",
+      "role": "Rowan’s mentor, who enjoys the power"
+     },
+     {
+      "name": "Thunderhead",
+      "role": "the AI that runs everything but the Scythedom"
+     }
+    ],
+    "links": [
+     {
+      "a": "Citra",
+      "b": "Rowan",
+      "text": "Apprentices told only one can be chosen"
+     },
+     {
+      "a": "Faraday",
+      "b": "Citra",
+      "text": "The scythe who picks her"
+     },
+     {
+      "a": "Faraday",
+      "b": "Rowan",
+      "text": "The scythe who picks him, and later hides him"
+     },
+     {
+      "a": "Curie",
+      "b": "Citra",
+      "text": "A mentor who teaches compassion"
+     },
+     {
+      "a": "Goddard",
+      "b": "Rowan",
+      "text": "A mentor who teaches the opposite"
+     },
+     {
+      "a": "Curie",
+      "b": "Goddard",
+      "text": "Two answers to the same job"
+     },
+     {
+      "a": "Thunderhead",
+      "b": "Citra",
+      "text": "The AI that may not interfere"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Power and who should hold it",
+      "text": "The book asks who can be trusted with the right to kill, and answers that it’s probably the people who don’t want it. That is a poor basis for choosing anyone."
+     },
+     {
+      "title": "Mortality and meaning",
+      "text": "With death removed, life has lost some of its stakes. Scythes are what stops the world from stagnating, and the book wonders what that costs everyone else."
+     },
+     {
+      "title": "Compassion versus appetite",
+      "text": "Curie and Goddard show two ways of living with the same power. One treats it as a burden to be honoured, the other as a licence."
+     },
+     {
+      "title": "A system that corrupts its own",
+      "text": "An order meant to be disciplined and humane has drifted, and the corruption is quiet and easy to excuse. That is more disturbing than an outright villain."
+     }
+    ],
+    "praised": [
+     "A strong, original premise that raises real moral questions without losing pace.",
+     "Two likeable leads and a mentor pair who represent genuinely different ethics."
+    ],
+    "criticized": [
+     "Some readers find the worldbuilding’s tidy rules too convenient, and the plot machinery visible.",
+     "Some felt the book ends more as a set-up for the next one than as a complete story."
+    ],
+    "questions": [
+     {
+      "q": "Is Curie’s way of gleaning really better than Goddard’s?",
+      "deeper": "Curie’s kindness is real, and it’s the only thing that makes the job bearable. But it’s still killing, dressed more gently. I lean towards better, because it keeps the person who does it human, though I don’t think the book lets it off the hook.",
+      "options": [
+       {
+        "label": "Yes. Compassion is the whole difference",
+        "holds": "Curie kills with care and a reason, and remains someone you could trust. Goddard shows what happens when the power is enjoyed.",
+        "hard": "A gentle killing is still a killing, and the kindness may only make it easier to keep doing."
+       },
+       {
+        "label": "No. It’s the same act either way",
+        "holds": "The people gleaned are just as dead, and being killed politely doesn’t change that.",
+        "hard": "It ignores that how a person kills is what decides whether they can be trusted with the power at all."
+       },
+       {
+        "label": "Better, but the book won’t let it be good",
+        "holds": "Curie keeps her humanity, and the story never pretends the job is clean.",
+        "hard": "“Better but still wrong” can be a way to avoid deciding what the order should become."
+       }
+      ]
+     },
+     {
+      "q": "Was it right for Citra and Rowan to throw the contest for each other?",
+      "deeper": "They try to lose on purpose so the other can win, which is the most human thing either does, and exactly what the system is built to punish. I lean towards right, in spirit, even though it makes the situation worse.",
+      "options": [
+       {
+        "label": "Yes. Loyalty to each other is the point",
+        "holds": "The contest is cruel by design, and refusing to play it by its rules is the one act of resistance they have.",
+        "hard": "It puts their bond ahead of the job they’ve been given, which the order sees as a failure."
+       },
+       {
+        "label": "No. It makes things harder for everyone",
+        "holds": "Each throwing the contest leaves the system in charge and the outcome unchanged. A clearer choice might have done more.",
+        "hard": "It asks them to be less loyal than the book wants us to admire."
+       },
+       {
+        "label": "It’s right, and it isn’t enough",
+        "holds": "It shows who they are, but only the rest of the book shows what to do about the system.",
+        "hard": "“Not enough” can excuse any gesture the book doesn’t reward."
+       }
+      ]
+     },
+     {
+      "q": "Does the ending show the scythedom can be reformed?",
+      "deeper": "Citra is inside the order and Rowan is outside it, with the scythedom still divided. They end on opposite sides of how to change it. I lean towards open: the book isn’t saying it can or can’t, only that it will take both kinds of person.",
+      "options": [
+       {
+        "label": "Yes, from the inside",
+        "holds": "Citra becoming a scythe means someone with the right values now has real power within the order.",
+        "hard": "One scythe against a divided and corrupt order is a very small bet."
+       },
+       {
+        "label": "No, only from outside",
+        "holds": "Rowan hiding and the order staying as it is suggests the system won’t reform itself.",
+        "hard": "It writes off the idea that someone inside can change the culture."
+       },
+       {
+        "label": "It needs both",
+        "holds": "The ending puts one on each side deliberately. Change would take someone within and someone without.",
+        "hard": "“Both” is easy to say and leaves the hardest choice unmade."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "To me Scythe is about what we should do with the power over life and death, if we could never get rid of it. The book’s answer is that you can’t make it clean, only decide who you’ll be while you hold it.",
+     "Citra and Rowan end up on opposite sides of the same question, and I think that’s the most honest thing the book does. It doesn’t say which of them is right.",
+     "What stays with me is the idea that the people most fit to kill are the ones who’d do anything to avoid it."
+    ],
+    "sources": [
+     {
+      "url": "https://www.sparknotes.com/lit/scythe/summary/",
+      "title": "SparkNotes: Scythe summary"
+     },
+     {
+      "url": "https://www.supersummary.com/scythe/summary",
+      "title": "SuperSummary: Scythe"
+     },
+     {
+      "url": "https://recaptains.co.uk/2018/07/scythe-by-neal-shusterman/",
+      "title": "Recaptains: Scythe"
+     }
+    ]
+   }
   }
  ]
 }

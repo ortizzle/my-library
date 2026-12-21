@@ -2779,6 +2779,48 @@ test('a Breakdown that hits its length limit says how far it got, keeps nothing,
   await ctx.close();
 });
 
+test('a Breakdown is stopped at its time limit, says so, saves nothing, and the button comes back', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page);
+  await page.evaluate(() => {
+    BD_TIMEOUT_MS = 600; window.__reqs = [];
+    window.fetch = async (url, opts) => {
+      window.__reqs.push(JSON.parse(opts.body));
+      // A reply that starts and then never finishes; the abort ends it, as it would for real.
+      const stream = new ReadableStream({ start(c) {
+        c.enqueue(new TextEncoder().encode('event: message_start\ndata: {"type":"message_start","message":{"usage":{"input_tokens":5}}}\n\n'));
+        opts.signal.addEventListener('abort', () => c.error(new DOMException('aborted', 'AbortError')));
+      } });
+      return new Response(stream, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    };
+  });
+  await page.evaluate(() => openBook('b1'));
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
+  await page.click('#bdCreate');
+  await page.locator('#bdStatus', { hasText: /ran past 0 minutes, so it was stopped/ }).waitFor();
+  assert.equal(await page.evaluate(() => !!breakdownDB.b1), false);
+  assert.equal(await page.isDisabled('#bdCreate'), false);
+  const req = (await page.evaluate(() => window.__reqs))[0];
+  assert.equal(req.tools[0].max_uses, 3, 'at most three searches');
+  assert.match(req.messages[0].content, /Search at most three times/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a Breakdown gets two rounds of searching, not four', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedFinished(page);
+  const searching = { body: { stop_reason: 'pause_turn', content: [{ type: 'server_tool_use', id: 's', name: 'web_search', input: { query: 'x' } }] } };
+  await stubClaudeScript(page, [searching, searching, searching, searching]);
+  await page.evaluate(() => openBook('b1'));
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
+  await page.click('#bdCreate');
+  await page.locator('#bdStatus', { hasText: /search allowance ran out/ }).waitFor();
+  assert.equal((await page.evaluate(() => window.__reqs)).length, 2, 'it did not keep going');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('a Breakdown whose connection drops part-way says so, keeps nothing half-made, and can be retried', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedFinished(page);
