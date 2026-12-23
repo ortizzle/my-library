@@ -50,46 +50,36 @@ to replace a shipped copy). The app takes it in for the matching *finished*
 book and never overwrites one written in the app. `tests/breakdown.test.mjs`
 checks every shipped entry.
 
-## Daily Breakdown check (scheduled)
+## Finding books that need a Breakdown
 
-Chris asked (Dec 2026) for a Breakdown to be written automatically for each book
-he finishes, published without asking. A scheduled task, **Daily Breakdown
-check**, starts a fresh session every day at 3:17 AM Arizona time. It follows
-this. To stop it, disable or delete that scheduled task.
+**There is no scheduled task.** A daily routine that wrote Breakdowns automatically
+was tried in Dec 2026 and Chris deleted it on Dec 23 because it did not work (it
+had no way to read his Google Drive backup). Don't recreate it without asking.
+Breakdowns are written on request: when Chris names a book, or asks for the
+recent ones.
 
-1. `git fetch origin main`, and work from `origin/main`.
-2. Find the newest Drive backup with the Google Drive connector:
-   `search_files` with `title contains 'reading-room-20' and mimeType = 'application/json'`,
-   `orderBy: modifiedTime desc`, `pageSize: 1`. Then `read_file_content` on it.
+To find which finished books still lack one, with the Google Drive connector:
+
+1. Find the newest backup: `search_files` with
+   `title contains 'reading-room-20' and mimeType = 'application/json'`,
+   `orderBy: modifiedTime desc`, `pageSize: 1`, then `read_file_content` on it.
    It is far too big to show, so the tool saves it to a file and says where.
    **Never print or read that file yourself**: it holds Chris's notes and journal.
-3. `python3 -I tools/backup_books.py <that saved file> --since 2026-12-22`
-   prints the books finished on or after 2026-12-22 that have no Breakdown
-   (not in `breakdowns.json`, none written in the app). If it prints `[]`,
-   stop: there is nothing to do, and nothing to report.
-4. For each book listed (at most two per run, oldest first), research it
-   (WebSearch: plot, ending, reviews) and write its Breakdown, shaped exactly
-   like the existing entries in `breakdowns.json` (see `BREAKDOWN_SHAPE` in
-   `index.html`; Kindred and Babel are good models). Rules:
-   - First person ("I think…"), committed readings, about 2,000 words.
-   - Never invent scenes, names, quotes, critics or endings. Keep to what
-     several sources agree on. Where sources disagree or an ending isn't
-     established, say so plainly in the text instead of picking one.
-   - `sources` are only URLs that came back from your own searches.
-   - If you cannot find enough reliable information for an honest Breakdown,
-     do not write one: say which book and why in your final reply.
-5. Add each as `{title, author, at, bd}` (title without any subtitle, `at` =
-   now in ms) to `breakdowns.json`. Check with
-   `node --test tests/breakdown.test.mjs`, then the full `npm test`
-   (if `node_modules` is missing, link the globally installed `playwright` and
-   `playwright-core` into it).
-6. Commit on a branch named `auto/breakdown-<date>`, push it, wait for its CI
-   run to be green, then fast-forward `main` (`git push origin <sha>:refs/heads/main`,
-   never force; if main has moved, merge it into the branch and retest). Confirm
-   the `main` run's `test` and `deploy` jobs succeed. If `deploy` fails with
-   "Found 0 artifact(s)", re-run only the failed job once.
-7. End with a short note: the books done, anything uncertain that Chris should
-   check, and the deploy result.
+2. `python3 -I tools/backup_books.py <that saved file> --since YYYY-MM-DD`
+   prints the books finished on or after that date that have no Breakdown (not in
+   `breakdowns.json`, none written in the app). It reads only titles, authors,
+   dates and ratings.
+
+Writing one: research the book (WebSearch: plot, ending, reviews) and shape it
+exactly like the entries in `breakdowns.json` (see `BREAKDOWN_SHAPE` in
+`index.html`; Kindred and Babel are good models).
+- First person ("I think…"), committed readings, about 2,000 words.
+- Never invent scenes, names, quotes, critics or endings. Keep to what several
+  sources agree on. Where sources disagree or an ending isn't established, say so
+  in the text instead of picking one. `sources` are only URLs from your own searches.
+- Add `{title, author, at, bd}` (title without any subtitle, `at` = now in ms),
+  run `node --test tests/breakdown.test.mjs` and the full `npm test`, then merge
+  and deploy as below, and tell Chris what to double-check.
 
 ## Deploying
 
