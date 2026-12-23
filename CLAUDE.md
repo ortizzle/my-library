@@ -52,11 +52,12 @@ checks every shipped entry.
 
 ## Finding books that need a Breakdown
 
-**There is no scheduled task.** A daily routine that wrote Breakdowns automatically
-was tried in Dec 2026 and Chris deleted it on Dec 23 because it did not work (it
-had no way to read his Google Drive backup). Don't recreate it without asking.
-Breakdowns are written on request: when Chris names a book, or asks for the
-recent ones.
+A scheduled task, **Daily Breakdown check** (3:17 AM Arizona), writes and publishes
+one for each book Chris finishes from 2026-12-22 on, without asking. It wakes the
+existing session that already has this repo, push access and Google Drive. The first
+version (Dec 22) started a fresh session with neither the repo nor Drive attached,
+so it could not work; don't go back to that setup. If that session is archived or
+deleted, the task has to be set up again. Chris can also ask for one at any time.
 
 To find which finished books still lack one, with the Google Drive connector:
 
