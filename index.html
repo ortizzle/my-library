@@ -946,7 +946,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 #lens{position:fixed;inset:0;z-index:8300;background:#000;color:#fff;overflow:hidden}
 #lensVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lens-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(.6rem + env(safe-area-inset-top)) .6rem .6rem 1.1rem;background:linear-gradient(180deg,rgba(10,18,34,.85),transparent)}
-.lens-top h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .lens-x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,18,34,.5);color:#fff;font-size:1.2rem;cursor:pointer}
 .lens-frame{position:absolute;left:8%;right:8%;top:22%;bottom:38%;pointer-events:none}
 .lens-frame .scan-corner{position:absolute}
@@ -957,6 +956,11 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .lens-shutter[disabled]{opacity:.35;cursor:default}
 .lens-shutter:not([disabled]):active span{background:#fff}
 .lens-shutter-label{font-size:.82rem;color:#dfe5f0;margin:.35rem 0 .9rem}
+.lens-modes{display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:rgba(10,18,34,.6);border:1px solid rgba(255,255,255,.25)}
+.lens-modes button{min-height:48px;padding:0 1.1rem;border:0;border-radius:999px;background:transparent;color:#fff;font-family:'Lora',serif;font-size:.95rem;cursor:pointer}
+.lens-modes button[aria-pressed="true"]{background:#d6ae4c;color:#14203a;font-weight:600}
+#lens:not(.scan) .lens-frame{display:none}
+#lens.scan .lens-shutter,#lens.scan .lens-shutter-label{display:none}
 .lens-manual{display:flex;width:100%;max-width:480px;gap:.4rem}
 .lens-manual button{flex:1;min-height:60px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.3rem .2rem}
 .lens-manual button span{font-family:'Lora',serif;font-size:.72rem;color:#dfe5f0;line-height:1.2;text-align:center}
@@ -1668,10 +1672,13 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 <div class="toast-wrap" id="toastWrap"></div>
 <!-- The floating ＋: a live camera. A book barcode adds the book; Capture page
      goes to the highlight/words flow; the row below covers everything by hand. -->
-<div id="lens" style="display:none" role="dialog" aria-modal="true" aria-labelledby="lensTitle">
+<div id="lens" style="display:none" role="dialog" aria-modal="true" aria-label="Camera">
   <video id="lensVideo" playsinline muted autoplay></video>
   <div class="lens-top">
-    <h3 id="lensTitle">Point at a barcode or a page</h3>
+    <div class="lens-modes" role="group" aria-label="What to point the camera at">
+      <button type="button" id="lensModePage" aria-pressed="true">Page</button>
+      <button type="button" id="lensModeScan" aria-pressed="false">Barcode</button>
+    </div>
     <button type="button" class="lens-x" id="lensClose" aria-label="Close camera">✕</button>
   </div>
   <div class="lens-frame" aria-hidden="true"><span class="scan-corner tl"></span><span class="scan-corner tr"></span><span class="scan-corner bl"></span><span class="scan-corner br"></span></div>
@@ -1834,7 +1841,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
   </div>
 </div>
 
-<button id="fab" aria-label="Open the camera: a book's barcode or a page" title="Camera: a book's barcode or a page" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--burgundy);color:#fff;font-size:1.9rem;line-height:1;border:none;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s" onmouseenter="this.style.transform='scale(1.08)';this.style.boxShadow='0 6px 22px rgba(0,0,0,.4)'" onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(0,0,0,.3)'">＋</button>
+<button id="fab" aria-label="Open the camera: a page or a book's barcode" title="Camera: a page or a book's barcode" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--burgundy);color:#fff;font-size:1.9rem;line-height:1;border:none;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s" onmouseenter="this.style.transform='scale(1.08)';this.style.boxShadow='0 6px 22px rgba(0,0,0,.4)'" onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(0,0,0,.3)'">＋</button>
 <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="handleImport(event)">
 
 <script src="ortiz-drive.js"></script>
@@ -3100,18 +3107,20 @@ function updateRatingDisplay(v){document.querySelectorAll('#ratingInput .star').
 // ══════════════════════════════════════════
 // THE CAMERA (the floating ＋)
 // ══════════════════════════════════════════
-// One button for everything that starts with a book in your hand: point at
-// its barcode and the book is added; point at a page and Capture goes to the
-// highlight/words flow. The row underneath does each by hand.
+// Opens ready to photograph a page, which goes to the highlight/words flow.
+// Barcode is a tap away at the top: only then does it look for one, and the
+// book is added. The row underneath does each by hand.
 //
 // Barcodes use Chrome's built-in BarcodeDetector (on Android: no download).
 // Elsewhere the ZXing library is the fallback. Only ISBNs (978/979…) count, so
 // a price sticker or another barcode in view can't hijack the camera.
-let _lens=null; // {stream, timer, detector, reader, busy, warned}
+let _lens=null; // {stream, mode, bookId, startedAt, timer, detector, reader, busy, warned}
 
 function initLens(){
   const $=id=>document.getElementById(id);
-  $('fab').addEventListener('click',openLens);
+  $('fab').addEventListener('click',()=>openLens());
+  $('lensModePage').addEventListener('click',()=>setLensMode('page'));
+  $('lensModeScan').addEventListener('click',()=>setLensMode('scan'));
   $('lensClose').addEventListener('click',closeLens);
   $('lensShutter').addEventListener('click',lensCapture);
   $('lensType').addEventListener('click',()=>{const id=lensAutoBook();closeLens();openHighlight(id,'page',null,{pickBook:true});typePassage();});
@@ -3126,11 +3135,32 @@ function initLens(){
 function lensAutoBook(){const r=books.filter(b=>b.status==='reading');return r.length===1?r[0].id:'';}
 function setLensStatus(t){document.getElementById('lensStatus').textContent=t;}
 
-async function openLens(){
+function setLensMode(mode){
+  const s=_lens;
+  if(!s||s.busy||s.mode===mode)return;
+  s.mode=mode;
+  showLensMode();
+  if(!s.stream)return;
+  s.warned=false;
+  setLensStatus(lensHint(mode));
+  clearTimeout(s.timer);
+  if(mode==='scan')startLensBarcodes(s);
+}
+function showLensMode(){
+  const scan=!!_lens&&_lens.mode==='scan';
+  document.getElementById('lens').classList.toggle('scan',scan);
+  document.getElementById('lensModePage').setAttribute('aria-pressed',String(!scan));
+  document.getElementById('lensModeScan').setAttribute('aria-pressed',String(scan));
+}
+function lensHint(mode){return mode==='scan'?'Point at the barcode on the back of the book.':'Fill the screen with the page, then Capture.';}
+
+// bookId: the book already chosen, when this is a retake.
+async function openLens(bookId=''){
   const $=id=>document.getElementById(id);
   if(_lens)closeLens();
-  const session=_lens={stream:null,timer:0,detector:null,reader:null,busy:false,warned:false};
+  const session=_lens={stream:null,mode:'page',bookId,startedAt:0,timer:0,detector:null,reader:null,busy:false,warned:false};
   $('lensShutter').disabled=true;
+  showLensMode();
   $('lens').style.display='block';
   document.body.style.overflow='hidden';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setLensStatus('No camera available here — use the options below.');return;}
@@ -3153,8 +3183,18 @@ async function openLens(){
   try{await v.play();}catch{}
   if(_lens!==session)return;
   $('lensShutter').disabled=false;
-  setLensStatus('Point at a book’s barcode — or at a page, then Capture.');
-  startLensBarcodes(session);
+  session.startedAt=performance.now();
+  setLensStatus(lensHint(session.mode));
+  keepFocusing(stream.getVideoTracks()[0]);
+  if(session.mode==='scan')startLensBarcodes(session);
+}
+
+// Ask the camera to keep refocusing by itself, where it can be asked.
+async function keepFocusing(track){
+  try{
+    const can=track.getCapabilities?track.getCapabilities():{};
+    if((can.focusMode||[]).includes('continuous'))await track.applyConstraints({advanced:[{focusMode:'continuous'}]});
+  }catch(e){console.warn('Continuous focus unavailable',e);}
 }
 
 async function startLensBarcodes(session){
@@ -3163,24 +3203,26 @@ async function startLensBarcodes(session){
     try{
       session.detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
       const tick=async()=>{
-        if(_lens!==session)return;
-        if(!session.busy&&v.readyState>=2){
-          try{for(const c of await session.detector.detect(v))if(lensBarcode(c.rawValue))return;}catch{}
+        const on=()=>_lens===session&&session.mode==='scan';
+        if(!on())return;
+        if(v.readyState>=2){
+          try{for(const c of await session.detector.detect(v))if(on()&&lensBarcode(c.rawValue))return;}catch{}
         }
-        if(_lens===session)session.timer=setTimeout(tick,300);
+        clearTimeout(session.timer);
+        if(on())session.timer=setTimeout(tick,300);
       };
       tick();
       return;
     }catch(e){console.warn('BarcodeDetector unavailable, using ZXing',e);}
   }
   try{await loadZXing();}
-  catch{if(_lens===session)setLensStatus('Barcodes need a connection the first time — Capture page and the options below still work.');return;}
-  if(_lens!==session)return;
+  catch{if(_lens===session)setLensStatus('Barcodes need a connection the first time — Page and the options below still work.');return;}
+  if(_lens!==session||session.reader)return; // the reader, once started, runs until the camera closes
   try{
     const hints=new Map();
     hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E]);
     session.reader=new ZXing.BrowserMultiFormatReader(hints);
-    session.reader.decodeFromVideoElementContinuously(v,r=>{if(r&&_lens===session&&!session.busy)lensBarcode(r.getText());});
+    session.reader.decodeFromVideoElementContinuously(v,r=>{if(r&&_lens===session&&session.mode==='scan')lensBarcode(r.getText());});
   }catch(e){console.warn('ZXing failed',e);}
 }
 
@@ -3199,28 +3241,78 @@ function lensBarcode(raw){
   return true;
 }
 
-// Full resolution where Chrome allows it (ImageCapture); otherwise the frame
-// on screen.
+// How crisp a square of grey pixels is: the spread of its edges. Blur flattens
+// edges, so the same page scores lower out of focus.
+function sharpness(g,w,h){
+  let n=0,sum=0,sq=0;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const i=y*w+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];
+    n++;sum+=l;sq+=l*l;
+  }
+  return n?sq/n-(sum/n)**2:0;
+}
+// Focus has stopped hunting: the last three looks are about equally crisp.
+function focusSettled(scores){
+  if(scores.length<3)return false;
+  const last=scores.slice(-3),max=Math.max(...last);
+  return max>0&&Math.min(...last)>=max*0.85;
+}
+// The middle of a picture, drawn at one size so a photo and a video frame compare.
+function pictureSharpness(src,w,h){
+  const N=320,side=Math.round(Math.max(w,h)*0.3),cv=document.createElement('canvas');
+  cv.width=cv.height=N;
+  const g=cv.getContext('2d',{willReadFrequently:true});
+  g.drawImage(src,(w-side)/2,(h-side)/2,side,side,0,0,N,N);
+  const d=g.getImageData(0,0,N,N).data,grey=new Float32Array(N*N);
+  for(let i=0;i<grey.length;i++)grey[i]=0.3*d[i*4]+0.59*d[i*4+1]+0.11*d[i*4+2];
+  return sharpness(grey,N,N);
+}
+// A camera that has just opened is still finding its focus and exposure. Wait
+// for the picture to hold steady, but never longer than LENS_SETTLE_MS.
+const LENS_WARM_MS=700,LENS_SETTLE_MS=1800,LENS_PHOTO_MS=3500;
+async function lensSettle(session){
+  const v=document.getElementById('lensVideo'),t0=performance.now(),scores=[];
+  while(_lens===session&&performance.now()-t0<LENS_SETTLE_MS){
+    if(v.videoWidth)scores.push(pictureSharpness(v,v.videoWidth,v.videoHeight));
+    if(performance.now()-session.startedAt>=LENS_WARM_MS&&focusSettled(scores))return;
+    await new Promise(r=>setTimeout(r,120));
+  }
+}
+
+// Waits for focus, then takes the full-resolution photo where Chrome allows it
+// (ImageCapture). The frame on screen is kept as well, and used if the photo
+// fails, stalls, or comes out clearly blurrier than what was on screen.
 async function lensCapture(){
   const session=_lens;
   if(!session||!session.stream||session.busy)return;
   session.busy=true;
-  setLensStatus('Capturing…');
-  let blob=null;
-  const track=session.stream.getVideoTracks()[0];
-  if(typeof ImageCapture!=='undefined'&&track){try{blob=await new ImageCapture(track).takePhoto();}catch{}}
-  if(!blob){
-    const v=document.getElementById('lensVideo');
-    if(v.videoWidth){
-      const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;
-      cv.getContext('2d').drawImage(v,0,0);
-      blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
-    }
-  }
+  document.getElementById('lensShutter').disabled=true;
+  setLensStatus('Hold still…');
+  try{await lensSettle(session);}catch(e){console.warn('Focus check failed',e);}
   if(_lens!==session)return;
-  if(!blob){session.busy=false;setLensStatus('Couldn’t capture that — try again.');return;}
+  const v=document.getElementById('lensVideo'),track=session.stream.getVideoTracks()[0];
+  let blob=null,frame=null;
+  if(v.videoWidth){
+    frame=document.createElement('canvas');frame.width=v.videoWidth;frame.height=v.videoHeight;
+    frame.getContext('2d').drawImage(v,0,0);
+  }
+  if(typeof ImageCapture!=='undefined'&&track){
+    try{blob=await Promise.race([new ImageCapture(track).takePhoto(),new Promise(r=>setTimeout(r,LENS_PHOTO_MS,null))]);}catch{}
+  }
+  if(blob&&frame){
+    try{
+      const bmp=await createImageBitmap(blob);
+      const blurry=pictureSharpness(bmp,bmp.width,bmp.height)<0.5*pictureSharpness(frame,frame.width,frame.height);
+      bmp.close();
+      if(blurry)blob=null;
+    }catch{blob=null;}
+  }
+  if(!blob&&frame)blob=await new Promise(r=>frame.toBlob(r,'image/jpeg',0.92));
+  if(_lens!==session)return;
+  if(!blob){session.busy=false;document.getElementById('lensShutter').disabled=false;setLensStatus('Couldn’t capture that — try again.');return;}
   closeLens();
-  openHighlight(lensAutoBook(),'page',null,{pickBook:true});
+  openHighlight(session.bookId||lensAutoBook(),'page',null,{pickBook:true});
+  if(_hl)_hl.fromLens=true;
   await usePhoto(blob);
 }
 
@@ -3313,7 +3405,7 @@ function initHighlights(){
   $('hlChooseBtn').addEventListener('click',()=>$('hlFile').click());
   $('hlCamera').addEventListener('change',e=>onHighlightPhoto(e.target));
   $('hlFile').addEventListener('change',e=>onHighlightPhoto(e.target));
-  $('hlRetake').addEventListener('click',()=>highlightStep('pick'));
+  $('hlRetake').addEventListener('click',retakeHighlight);
   $('hlRead').addEventListener('click',readHighlight);
   $('hlBack').addEventListener('click',()=>highlightStep(_hl&&_hl.bitmap?'mark':'pick')); // typed: no photo to go back to
   $('hlSave').addEventListener('click',savePageCapture);
@@ -3324,6 +3416,15 @@ function initHighlights(){
     $(id).addEventListener('click',()=>{const on=!$(id).classList.contains('on');$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on));refreshPageChoice();});
   $('hlAlso').addEventListener('change',refreshPageChoice);
   wireHighlightStage($('hlStage'));
+}
+
+// A page photographed with the app's camera goes straight back to it, keeping
+// the book. Any other photo returns to the choices it came from.
+function retakeHighlight(){
+  if(!_hl||!_hl.fromLens){highlightStep('pick');return;}
+  const id=_hl.bookId;
+  closeHighlight();
+  openLens(id);
 }
 
 function highlightStep(step){

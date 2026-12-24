@@ -1030,9 +1030,12 @@ test('＋ opens the camera straight away, with the manual options underneath', a
   await page.click('#fab');
   assert.equal(await page.isVisible('#lens'), true);
   await cameraLive(page);
-  assert.match(await page.textContent('#lensStatus'), /barcode.*page/i);
+  assert.match(await page.textContent('#lensStatus'), /page, then Capture/);
   assert.deepEqual(await page.$$eval('.lens-manual button span', els => els.map(e => e.textContent)),
                    ['Type a passage', 'Add a word', 'From gallery', 'Find a book']);
+  assert.equal(await page.evaluate(() => window.__formats), undefined, 'not looking for barcodes');
+  await page.click('#lensModeScan');
+  assert.equal(await page.isVisible('#lensShutter'), false);
   assert.deepEqual(await page.evaluate(() => window.__formats), ['ean_13', 'ean_8', 'upc_a', 'upc_e']);
   await page.keyboard.press('Escape');
   assert.equal(await page.isVisible('#lens'), false);
@@ -1048,6 +1051,7 @@ test('a book barcode in view starts adding that book', async () => {
   await fakeCamera(page);
   await page.click('#fab');
   await cameraLive(page);
+  await page.click('#lensModeScan');
   await page.evaluate(() => { window.__detected = '9780593328354'; });
   await page.waitForFunction(() => document.getElementById('bookModal').style.display === 'flex');
   assert.equal(await page.isVisible('#lens'), false);
@@ -1061,6 +1065,7 @@ test('a barcode that is not a book’s is ignored', async () => {
   await fakeCamera(page);
   await page.click('#fab');
   await cameraLive(page);
+  await page.click('#lensModeScan');
   await page.evaluate(() => { window.__detected = '012345678905'; }); // a grocery UPC
   await page.waitForFunction(() => /isn’t a book’s/.test(document.getElementById('lensStatus').textContent));
   assert.equal(await page.isVisible('#lens'), true, 'still the camera');
@@ -1086,6 +1091,65 @@ test('Capture page goes to marking the passage, for the one book being read', as
   await page.click('#hlSave');
   assert.equal((await page.evaluate(() => journalDB.r1))[0].type, 'highlight');
   assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a barcode in view never interrupts photographing a page', async () => {
+  const { ctx, page } = await openApp(browser, base);
+  await fakeCamera(page);
+  await page.click('#fab');
+  await cameraLive(page);
+  await page.click('#lensModeScan');
+  await page.click('#lensModePage');
+  await page.evaluate(() => { window.__detected = '9780593328354'; });
+  await page.waitForTimeout(900);
+  assert.equal(await page.isVisible('#lens'), true);
+  assert.equal(await page.isVisible('#bookModal'), false);
+  await page.click('#lensShutter');
+  await page.waitForFunction(() => document.getElementById('hlMark').style.display === 'block');
+  await ctx.close();
+});
+
+test('Retake goes straight back to the camera and keeps the chosen book', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedShelf(page, [{ id: 'r1', title: 'Piranesi', status: 'reading' }, { id: 'r2', title: 'Dune', status: 'reading' }]);
+  await fakeCamera(page);
+  const shoot = async () => { await cameraLive(page); await page.click('#lensShutter');
+    await page.waitForFunction(() => document.getElementById('hlMark').style.display === 'block' && !_lens); };
+  await page.click('#fab');
+  await shoot();
+  await page.click('#hlRead');
+  await page.click('#hlBooks .hl-bookchip:text-is("Dune")');
+  await page.click('#hlBack');
+  await page.click('#hlRetake');
+  assert.equal(await page.isVisible('#lens'), true, 'one tap, no menu');
+  assert.equal(await page.isVisible('#hlModal'), false);
+  await shoot();
+  assert.equal(await page.evaluate(() => _hl.bookId), 'r2');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a capture waits for focus, and a blurry photo loses to the frame on screen', async () => {
+  const { ctx, page } = await openApp(browser, base);
+  await fakeCamera(page);
+  await page.evaluate(() => {
+    window.ImageCapture = class { async takePhoto() {
+      window.__tookAt = performance.now() - _lens.startedAt;
+      const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 960;
+      cv.getContext('2d').fillStyle = '#999'; cv.getContext('2d').fillRect(0, 0, 1280, 960);
+      if (window.__crisp) { const g = cv.getContext('2d'); g.fillStyle = '#000'; for (let i = 0; i < 1280; i += 8) g.fillRect(i, 0, 4, 960); }
+      return new Promise(r => cv.toBlob(r, 'image/jpeg')); } };
+  });
+  const shoot = async () => { await cameraLive(page); await page.click('#lensShutter');
+    await page.waitForFunction(() => document.getElementById('hlMark').style.display === 'block' && !_lens);
+    return page.evaluate(() => _hl.bitmap.width); };
+  await page.click('#fab');
+  assert.equal(await shoot(), 640, 'the frame on screen, not the blurry photo');
+  assert.ok(await page.evaluate(() => window.__tookAt >= 700), 'not before the camera has warmed up');
+  await page.evaluate(() => { window.__crisp = true; });
+  await page.click('#hlRetake');
+  assert.equal(await shoot(), 1280, 'a crisp photo is used at full size');
   await ctx.close();
 });
 
