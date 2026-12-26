@@ -90,3 +90,13 @@ test('putting the original wording back after an edit beats the old tombstone', 
   E.applyEntryEdit(db, 'b1', E.entryKey(db.b1[0]), { text: orig.text, page: '112', note: 'tender' }, 2000);
   assert.deepEqual(sync(db, { b1: [hl()] }, del).b1.map(e => e.text), [orig.text]);
 });
+
+test('moving an entry to another day changes its key and drops the old clock time', () => {
+  const r = E.editedEntry(note(), { text: note().text, date: '2026-06-10' }, 500);
+  assert.equal(r.entry.date, '2026-06-10');
+  assert.equal('time' in r.entry, false);
+  assert.ok(r.changed && r.keyChanged);
+  const same = E.editedEntry(note(), { text: note().text, date: '2026-06-11' }, 500);
+  assert.equal(same.changed, false);
+  assert.equal(same.entry.time, '8:00 PM');
+});

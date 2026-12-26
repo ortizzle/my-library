@@ -263,6 +263,10 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .yn-word span{display:block;font-size:.88rem;color:var(--ink-light);line-height:1.4;margin-top:.1rem}
 .ph-src{font-size:.85rem;color:var(--gold);font-family:'Playfair Display',serif;white-space:nowrap;min-width:1.1rem;text-align:center}
 .log-pace{font-size:.8rem;color:var(--ink-light);font-style:italic;margin-top:.15rem;line-height:1.35}
+.log-when{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.log-when button{flex:1;min-height:48px;padding:0 .4rem;border:1px solid var(--parchment-dark);border-radius:24px;background:none;color:var(--ink-light);font-family:'Lora',serif;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.log-when button[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:#fff;font-weight:600}
+.log-when input{flex-basis:100%;min-height:48px;padding:.4rem .8rem;border:1px solid var(--parchment-dark);border-radius:var(--r-sm);background:var(--parchment);color:var(--ink);font-family:'Lora',serif;font-size:1rem}
 .log-apos{display:block;width:100%;min-height:48px;margin:0 0 .6rem;border:1px dashed var(--parchment-dark);border-radius:10px;background:none;color:var(--burgundy);font-family:'Lora',serif;font-size:.92rem;cursor:pointer}
 .ap-row{display:flex;gap:.6rem}.ap-row .fg{flex:1;min-width:0}
 .ap-row input{width:100%;min-height:48px;font-size:1.05rem}
@@ -5002,12 +5006,14 @@ function editedEntry(old,fields,now){
   const clean=v=>String(v==null?'':v).trim();
   const e={...old};
   if(fields.text!==undefined)e.text=clean(fields.text);
+  // Moved to another day: the clock time belonged to the old one.
+  if(fields.date&&fields.date!==old.date){e.date=fields.date;delete e.time;}
   if(isHighlight(old))for(const k of ['page','note']){
     if(fields[k]===undefined)continue;
     const v=clean(fields[k]);
     if(v)e[k]=v;else delete e[k];
   }
-  const was=[clean(old.text),clean(old.page),clean(old.note)],is=[e.text,clean(e.page),clean(e.note)];
+  const was=[clean(old.text),clean(old.page),clean(old.note),clean(old.date)],is=[e.text,clean(e.page),clean(e.note),clean(e.date)];
   e.at=now;
   return {entry:e,changed:was.join('\u0001')!==is.join('\u0001'),keyChanged:entryKey(e)!==entryKey(old)};
 }
@@ -5028,7 +5034,11 @@ function applyEntryEdit(db,bookId,oldKey,fields,now){
 function saveEntryEdit(bookId,oldKey,fields){
   const r=applyEntryEdit(journalDB,bookId,oldKey,fields,Date.now());
   if(r.status==='merged'||(r.status==='edited'&&r.keyChanged))tombstoneEntries('j',bookId,[r.old]);
-  if(r.status==='merged'||r.status==='edited')save(SK.journal,journalDB);
+  if(r.status==='merged'||r.status==='edited'){
+    sortByDay(journalDB[bookId]);
+    save(SK.journal,journalDB);
+    if(fields.date&&fields.date!==r.old.date)moveStreakDay(r.old.date,fields.date);
+  }
   return r.status;
 }
 
@@ -5073,7 +5083,9 @@ function openEntryEditor(bookId,key){
     note=area(e.note,true);note.placeholder='Why it stayed with you (optional)';
     field('eePage','PAGE',page);field('eeNote','YOUR NOTE',note);
   }
-  const read=()=>({text:text.value,...(hl?{page:page.value,note:note.value}:{})});
+  const day=document.createElement('input');day.type='date';day.value=e.date||'';day.max=localDateStr();
+  field('eeDate','DAY',day);
+  const read=()=>({text:text.value,date:day.value,...(hl?{page:page.value,note:note.value}:{})});
   const initial=JSON.stringify(read());
   const foot=vEl('div','ee-foot');
   const cancel=vEl('button',null,'Cancel');cancel.type='button';cancel.id='eeCancel';
@@ -5097,6 +5109,7 @@ function openEntryEditor(bookId,key){
   };
   cancel.addEventListener('click',leave);
   saveB.addEventListener('click',()=>{
+    if(day.value>localDateStr()){toast('That day hasn’t happened yet.','err');day.focus();return;}
     const st=saveEntryEdit(bookId,key,read());
     if(st==='empty'){toast(hl?'The passage can’t be empty.':'The note can’t be empty.','err');text.focus();return;}
     close();
@@ -5407,7 +5420,7 @@ function toggleLibraryPanel(id){
   }
 }
 
-function markDone(id){
+function markDone(id,date=''){
   const b=books.find(x=>x.id===id);if(!b)return;
   // Snapshot for undo
   const prevStatus=b.status;
@@ -5416,7 +5429,7 @@ function markDone(id){
   const prevStreak=JSON.parse(JSON.stringify(streakDB));
 
   b.status='read';
-  b.date=localDateStr();
+  b.date=date||localDateStr();
   const prog=progressDB[id];
   if(prog&&prog.length){
     const last=prog[prog.length-1];
@@ -5449,6 +5462,9 @@ function toggleReadingPanel(id){
   document.querySelectorAll('.book-card-wrap .book-card').forEach(c=>{c.style.borderRadius='var(--r)';});
   if(!isOpen) panel.style.display='block';
 }
+
+// Oldest day first; entries of one day keep their order.
+function sortByDay(list){return list.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));}
 
 function logProgressAndJournalInline(id, prefix='rp', suppressToast=false){
   const p=prefix+'-';
@@ -5510,21 +5526,25 @@ function logProgressAndJournalInline(id, prefix='rp', suppressToast=false){
     }
   }
 
-  // Journal — with timestamp
+  // Journal — with the time, unless it's for an earlier day (the time is now's)
   const ta=document.getElementById(p+'journal-'+id);
   const text=ta?ta.value.trim():'';
   if(text){
     if(!journalDB[id])journalDB[id]=[];
-    journalDB[id].push({date:sessionDate,time:now,text});
+    journalDB[id].push(sessionDate===today?{date:sessionDate,time:now,text}:{date:sessionDate,text});
+    sortByDay(journalDB[id]);
     save(SK.journal,journalDB);
     if(ta)ta.value='';
     saved=true;
   }
 
+  // A session for an earlier day belongs among that day's, not after today's.
+  if(sessionDate!==today&&progressDB[id]){sortByDay(progressDB[id]);save(SK.prog,progressDB);}
+
   // Finished checkbox
   const doneChk=document.getElementById(p+'done-'+id);
   if(doneChk&&doneChk.checked){
-    markDone(id);
+    markDone(id,sessionDate);
     return;
   }
 
@@ -6138,11 +6158,73 @@ function renderProgHistoryEdit(bookId, showAll=false){
     ${toggleBtn}`;
 }
 
+// Correcting a session. Sync tells entries apart by their content, so the old
+// version is tombstoned or another device would bring it back as a second one.
+// Moving a session to another day takes that day's notes along, once no other
+// session is left there, and moves the streak credit too.
 function editProgEntry(bookId,idx,field,val){
-  if(!progressDB[bookId]||!progressDB[bookId][idx])return;
-  progressDB[bookId][idx][field]=val;
+  const shown=(_shownEntries['p|'+bookId]||[])[idx],list=progressDB[bookId]||[];
+  const i=shown?list.findIndex(e=>entryKey(e)===entryKey(shown)):-1;
+  if(i<0){toast('That session changed on another device — open it again.','err');return;}
+  const old={...list[i]};
+  if(field==='date'&&(!val||val>localDateStr())){
+    toast(val?'That day hasn’t happened yet.':'Pick a day for this session.','err');
+    renderProgHistoryEdit(bookId);return;
+  }
+  if(old[field]===val)return;
+  const e={...old,[field]:val,at:Date.now()};
+  if(list.some((x,k)=>k!==i&&entryKey(x)===entryKey(e)))list.splice(i,1); // now the same as another
+  else list[i]=e;
+  _shownEntries['p|'+bookId][idx]=e;
+  tombstoneEntries('p',bookId,[old]);
+  let notes=0,pair=[];
+  if(field==='date'){
+    // One save can log pages and audio together: they move as one.
+    pair=list.filter(x=>x!==e&&x.date===old.date&&x.type!==old.type&&old.at>1&&Math.abs((x.at||0)-old.at)<2000);
+    tombstoneEntries('p',bookId,pair.map(x=>({...x})));
+    for(const x of pair){x.date=val;x.at=e.at;}
+    sortByDay(list);
+    // Some date pickers report each step on the way; notes already carried keep going.
+    const carried=_carriedNotes.get(shown)||[];
+    const alone=!list.some(x=>x.date===old.date);
+    const moved=moveNotes(bookId,n=>n.date===old.date&&(alone||carried.includes(entryKey(n))),val);
+    if(moved.length)_carriedNotes.set(e,moved);
+    notes=moved.length;
+  }
   save(SK.prog,progressDB);
+  if(field==='date'){
+    moveStreakDay(old.date,val);
+    if(notes)renderJournalEntries(bookId);
+    if(pair.length)renderProgHistoryEdit(bookId);
+    toast(`Moved to ${fmtShortDate(val)}${notes?` with ${notes===1?'its note':`its ${notes} notes`}`:''}`,'ok');
+  }
   renderLibrary();renderLogSession();
+}
+const _carriedNotes=new WeakMap(); // session → keys of the notes that moved with it
+
+// Re-dates the notes that match. The clock time belonged to the old day, so it goes.
+function moveNotes(bookId,match,date){
+  const list=journalDB[bookId]||[],was=[],keys=[];
+  for(let i=0;i<list.length;i++){
+    if(!match(list[i]))continue;
+    was.push(list[i]);
+    const n={...list[i],date,at:Date.now()};delete n.time;
+    list[i]=n;keys.push(entryKey(n));
+  }
+  if(!was.length)return keys;
+  const seen=new Set();
+  journalDB[bookId]=sortByDay(list.filter(n=>{const k=entryKey(n);return !seen.has(k)&&seen.add(k);}));
+  tombstoneEntries('j',bookId,was);
+  save(SK.journal,journalDB);
+  return keys;
+}
+// Reading moved between days: credit the new one, and take the old one back if
+// nothing else happened on it.
+function moveStreakDay(from,to){
+  logDay(to);
+  const used=books.some(b=>b.date===from)||[progressDB,journalDB].some(db=>Object.values(db).some(l=>Array.isArray(l)&&l.some(e=>e.date===from)));
+  if(!used&&from in streakDB)undoStreakDays([from]);
+  updateHdrStreak();
 }
 
 async function delProgEntryEdit(bookId,idx){
@@ -7006,10 +7088,16 @@ function buildLogCard(b){
       <span id="logchev-${b.id}" style="font-size:.85rem;color:var(--ink-faint);flex-shrink:0;margin-left:.25rem">▾</span>
     </div>
     <div style="padding:0 1rem .85rem;display:flex;gap:.55rem" onclick="event.stopPropagation()">
-      <button onclick="logQuick('${b.id}','Read / listened today')" style="flex:1;padding:.62rem .5rem;${doneToday?'background:var(--parchment-mid);color:var(--ink-faint);':'background:var(--gold-lt);color:var(--ink);'}border:none;border-radius:var(--r-sm);font-family:'Playfair Display',serif;font-size:.93rem;font-weight:700;cursor:pointer;letter-spacing:.02em">${doneToday?'✓ Listened / Read Today':'🎧 Listened / Read Today'}</button>
+      <button id="logquick-${b.id}" onclick="logQuick('${b.id}','Read / listened today')" style="flex:1;padding:.62rem .5rem;${doneToday?'background:var(--parchment-mid);color:var(--ink-faint);':'background:var(--gold-lt);color:var(--ink);'}border:none;border-radius:var(--r-sm);font-family:'Playfair Display',serif;font-size:.93rem;font-weight:700;cursor:pointer;letter-spacing:.02em">${doneToday?'✓ Listened / Read Today':'🎧 Listened / Read Today'}</button>
       <button onclick="openReadingSession('${b.id}')" style="padding:.62rem .85rem;background:var(--parchment-mid);color:var(--ink);border:none;border-radius:var(--r-sm);font-size:.90rem;cursor:pointer;flex-shrink:0" title="Start a timed reading session">⏱</button>
     </div>
     <div id="logexpand-${b.id}" style="display:none;border-top:1px solid var(--line);padding:.75rem 1rem .9rem" onclick="event.stopPropagation()">
+      <div class="log-when" id="logwhen-${b.id}" role="group" aria-label="When you read">
+        <button type="button" data-when="today" aria-pressed="true" onclick="setLogWhen('${b.id}','today')">Today</button>
+        <button type="button" data-when="yesterday" aria-pressed="false" onclick="setLogWhen('${b.id}','yesterday')">Yesterday</button>
+        <button type="button" data-when="other" aria-pressed="false" onclick="setLogWhen('${b.id}','other')">Other day</button>
+        <input type="date" id="ls-date-${b.id}" value="${today}" max="${today}" aria-label="The day you read" style="display:none" onchange="logWhenChanged('${b.id}')">
+      </div>
       <div style="display:flex;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap">
         ${showPages?`
         <div style="flex:1;min-width:96px">
@@ -7029,20 +7117,39 @@ function buildLogCard(b){
       ${showPct?`<button type="button" class="log-apos" data-book="${b.id}">⏱ Enter the time from your player</button>`:''}
       <div id="ls-pagewarn-${b.id}" style="display:none;align-items:center;gap:.35rem;color:var(--burgundy);font-size:.80rem;margin-bottom:.4rem">⚠ Page number exceeds total — double-check before saving</div>
       <textarea id="ls-journal-${b.id}" placeholder="What are you thinking about this book…" rows="4" style="${iStyle};resize:none;margin-bottom:.7rem;line-height:1.6;min-height:80px"></textarea>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.55rem">
         <div style="display:flex;gap:.12rem">${stars}</div>
         <div style="display:flex;gap:.5rem;align-items:center">
           <button onclick="openEditModal('${b.id}')" style="padding:.35rem .8rem;border:1px solid var(--parchment-dark);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--ink-light);cursor:pointer;white-space:nowrap">✏︎ Edit</button>
           <button onclick="logSessionFinish('${b.id}',this)" style="padding:.35rem .8rem;border:1px solid var(--sage);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--sage);cursor:pointer;white-space:nowrap">🏁 Finished this book</button>
         </div>
       </div>
-      <button onclick="logSessionSave('${b.id}')" style="width:100%;padding:.68rem;background:var(--burgundy);color:var(--parchment);border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;cursor:pointer;letter-spacing:.03em">Save Session</button>
+      <button id="logsave-${b.id}" onclick="logSessionSave('${b.id}')" style="width:100%;padding:.68rem;background:var(--burgundy);color:var(--parchment);border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;cursor:pointer;letter-spacing:.03em">Save Session</button>
     </div>
-    <input type="hidden" id="ls-date-${b.id}" value="${today}">
     <input type="hidden" id="ls-note-${b.id}" value="">
     <input type="checkbox" id="ls-done-${b.id}" style="display:none">
     <input type="checkbox" id="ls-nocount-${b.id}" style="display:none">
   </div>`;
+}
+
+// Which day a Today card is logging. Everything saved from the card (pages,
+// note, "read", finished) goes on that day; the buttons say so when it isn't today.
+function setLogWhen(id,when){
+  const el=document.getElementById('ls-date-'+id),today=localDateStr();
+  if(!el)return;
+  el.max=today;
+  if(when!=='other')el.value=when==='yesterday'?ddAddDays(today,-1):today;
+  el.style.display=when==='other'?'':'none';
+  document.querySelectorAll('#logwhen-'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.when===when)));
+  logWhenChanged(id);
+  if(when==='other'){try{el.showPicker();}catch{el.focus();}}
+}
+function logWhenChanged(id){
+  const el=document.getElementById('ls-date-'+id),today=localDateStr();
+  if(!el.value||el.value>today)el.value=today;
+  const day=el.value===today?'':el.value===ddAddDays(today,-1)?'Yesterday':fmtShortDate(el.value);
+  document.getElementById('logsave-'+id).textContent=day?`Save for ${day}`:'Save Session';
+  document.getElementById('logquick-'+id).textContent=day?`🎧 Listened / Read ${day}`:(loggedToday(id)?'✓ Listened / Read Today':'🎧 Listened / Read Today');
 }
 
 function toggleLogCard(id){
@@ -7168,7 +7275,8 @@ function logQuick(id, note){
   const nc=document.getElementById('ls-nocount-'+id);
   if(nc)nc.checked=true;
   const ni=document.getElementById('ls-note-'+id);
-  if(ni)ni.value=note;
+  const day=document.getElementById('ls-date-'+id)?.value;
+  if(ni)ni.value=day&&day!==localDateStr()?'Read / listened':note;
   const rating=_logRatings[id]||0;
   if(rating){const b=books.find(x=>x.id===id);if(b){b.rating=rating;saveBooks(b);}}
   logProgressAndJournalInline(id,'ls',true); // suppress internal toast

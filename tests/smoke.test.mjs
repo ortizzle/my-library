@@ -4133,6 +4133,125 @@ test('an entry that vanished from under the editor (synced away) is reported, no
   await ctx.close();
 });
 
+// ── Logging and correcting the day ───────────────────────────────────────
+
+const seedLate = page => page.evaluate(() => {
+  const today = localDateStr(), d = n => ddAddDays(today, -n);
+  books = [{ id: 'b1', title: 'Dune', author: 'Frank Herbert', status: 'reading', itemType: 'book', addedAt: 1, updatedAt: 1 }];
+  progressDB = { b1: [{ date: d(2), type: 'pages', cur: 46, total: 525, note: '', at: 1 }] };
+  journalDB = {}; streakDB = { [d(2)]: 1 };
+  save(SK.books, books); save(SK.prog, progressDB); save(SK.journal, journalDB); save(SK.streak, streakDB);
+  showView('log');
+  return { today, yesterday: d(1), before: d(2), older: d(3) };
+});
+
+test('Yesterday on a Today card puts the pages, the note and the streak on yesterday', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedLate(page);
+  await page.evaluate(() => toggleLogCard('b1'));
+  assert.equal(await page.textContent('#logsave-b1'), 'Save Session');
+  await page.click('#logwhen-b1 button:text-is("Yesterday")');
+  assert.equal(await page.textContent('#logsave-b1'), 'Save for Yesterday');
+  await page.fill('#ls-page-b1', '156');
+  await page.fill('#ls-journal-b1', 'So much like Aladdin.');
+  await page.click('#logsave-b1');
+  const r = await page.evaluate(() => ({ p: progressDB.b1.filter(e => e.type === 'pages').at(-1), all: progressDB.b1.map(e => e.date), j: journalDB.b1, s: Object.keys(streakDB).sort() }));
+  assert.equal(r.p.date, d.yesterday); assert.equal(r.p.cur, 156);
+  assert.equal(r.j[0].date, d.yesterday);
+  assert.equal(r.j[0].time, undefined, 'no misleading clock time');
+  assert.deepEqual(r.s, [d.before, d.yesterday]);
+  assert.equal(await page.inputValue('#ls-date-b1'), d.today, 'the next one starts on today again');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Other day takes a date, never a future one, and finishing uses the chosen day', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedLate(page);
+  await page.evaluate(() => toggleLogCard('b1'));
+  await page.click('#logwhen-b1 button:text-is("Other day")');
+  await page.fill('#ls-date-b1', '2999-01-01');
+  assert.equal(await page.inputValue('#ls-date-b1'), d.today);
+  await page.click('#logwhen-b1 button:text-is("Yesterday")');
+  await page.evaluate(() => logSessionFinish('b1', null));
+  assert.equal(await page.evaluate(() => books[0].date), d.yesterday);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('moving a session to another day takes its note and the streak, and sync cannot undo it', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedLate(page);
+  const pushed = await withGist(page, { v: 2, books: [{ id: 'b1', title: 'Dune', updatedAt: 1, addedAt: 1 }] });
+  await page.evaluate(async () => {
+    document.getElementById('ls-page-b1').value = 212;
+    document.getElementById('ls-journal-b1').value = 'Aladdin and Indiana Jones.';
+    logSessionSave('b1');
+    await gistPush();                       // the wrong day is already synced
+  });
+  await page.unroute('**://api.github.com/gists/**');
+  const pushed2 = await withGist(page, pushed[0]);
+  const r = await page.evaluate(async ([y, older]) => {
+    openEditModal('b1'); switchModalTab('reading');
+    const input = document.querySelector('#progHistoryEdit input[type=date]');
+    // A picker that reports a day on the way past, one with a session of its own.
+    for (const v of [ddAddDays(y, -1), y]) { input.value = v; input.dispatchEvent(new Event('change')); }
+    const shown = document.getElementById('journalEntries').textContent;
+    await gistPush();
+    return { p: progressDB.b1.map(e => [e.date, e.cur]), j: journalDB.b1, s: Object.keys(streakDB).sort(), shown };
+  }, [d.yesterday, d.older]);
+  assert.deepEqual(r.p, [[d.before, 46], [d.yesterday, 212]]);
+  assert.deepEqual(r.j.map(e => [e.date, e.text]), [[d.yesterday, 'Aladdin and Indiana Jones.']]);
+  assert.deepEqual(r.s, [d.before, d.yesterday], 'today is no longer credited, yesterday is');
+  assert.match(r.shown, /Aladdin/);
+  assert.equal(pushed2[0].prog.b1.length, 2, 'no second copy on the old day');
+  assert.equal(pushed2[0].journal.b1.length, 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('pages and audio logged in one save move together, with the note', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedLate(page);
+  await page.evaluate(() => toggleLogCard('b1'));
+  await page.fill('#ls-page-b1', '212');      // fills in Audio % too
+  await page.fill('#ls-journal-b1', 'Both at once.');
+  await page.click('#logsave-b1');
+  const r = await page.evaluate(y => {
+    openEditModal('b1'); switchModalTab('reading');
+    const i = document.querySelector('#progHistoryEdit input[type=date]'); i.value = y; i.dispatchEvent(new Event('change'));
+    return { p: progressDB.b1.map(e => [e.date, e.type]), j: journalDB.b1.map(e => e.date) };
+  }, d.yesterday);
+  assert.deepEqual(r.p.slice(1).map(x => x[0]), [d.yesterday, d.yesterday]);
+  assert.deepEqual(r.p.slice(1).map(x => x[1]).sort(), ['audio', 'pages']);
+  assert.deepEqual(r.j, [d.yesterday]);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a note stays put when another session is still on its day, and can be moved by editing it', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedLate(page);
+  await page.evaluate(t => {
+    progressDB.b1.push({ date: t, type: 'nocount', cur: 0, total: 0, note: 'Read today', at: 1e6 }, { date: t, type: 'pages', cur: 212, total: 525, note: '', at: 2e6 });
+    journalDB.b1 = [{ date: t, time: '8:44 AM', text: 'A note.' }];
+    streakDB[t] = 1;
+    save(SK.prog, progressDB); save(SK.journal, journalDB); save(SK.streak, streakDB);
+    openEditModal('b1'); switchModalTab('reading');
+  }, d.today);
+  await page.evaluate(y => { const i = document.querySelector('#progHistoryEdit input[type=date]'); i.value = y; i.dispatchEvent(new Event('change')); }, d.yesterday);
+  assert.equal(await page.evaluate(() => journalDB.b1[0].date), d.today);
+  await page.locator('#journalEntries .entry-edit').click();
+  await page.fill('#eeDate', d.yesterday);
+  await page.click('#eeSave');
+  const n = await page.evaluate(() => journalDB.b1);
+  assert.equal(n.length, 1);
+  assert.equal(n[0].date, d.yesterday);
+  assert.ok(await page.evaluate(t => t in streakDB, d.today), 'today still has a session, so it still counts');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 // ── The reading calendar on Stats ────────────────────────────────────────
 
 async function seedCalendar(page) {
