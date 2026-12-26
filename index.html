@@ -6598,8 +6598,12 @@ function undoStreakDays(days){
   save(SK.entryDel,entryDeletedDB);save(SK.streak,streakDB);
 }
 
+// A day with a logged reading session counts even without a credit in streakDB:
+// dates corrected before Dec 26, 2026 never got one.
 function computeStreak(){
-  const days=new Set([...Object.keys(streakDB),...books.map(b=>b.date).filter(Boolean)]);
+  const now=localDateStr(),days=new Set([...Object.keys(streakDB),...books.map(b=>b.date).filter(Boolean)]);
+  for(const list of Object.values(progressDB))
+    if(Array.isArray(list))for(const e of list)if(e&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.date<=now)days.add(e.date);
   const sorted=[...days].sort();let cur=0,longest=0,prev=null;
   for(const d of sorted){
     if(!prev){cur=1;}else{const diff=(new Date(d)-new Date(prev))/86400000;cur=diff===1?cur+1:1;}
@@ -10668,7 +10672,7 @@ function saveReadingSession(){
   if(!prog.some(e=>e.date===today&&e.type==='nocount'))
     prog.push({date:today,type:'nocount',cur:0,total:0,note:'Reading session'});
   save(SK.prog,progressDB);
-  // computeStreak reads streakDB, not progressDB — without this a finished
+  // Credit the day in streakDB too — without this a finished
   // timed session showed "Session saved!" and left the streak untouched.
   logDay(today);
   closeReadingSession();

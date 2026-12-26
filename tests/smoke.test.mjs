@@ -4165,6 +4165,24 @@ test('Yesterday on a Today card puts the pages, the note and the streak on yeste
   await ctx.close();
 });
 
+test('a past day with a session counts toward the streak even if it was never credited', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedLate(page);
+  const r = await page.evaluate(() => {
+    const t = localDateStr(), d = n => ddAddDays(t, -n);
+    streakDB = { [d(3)]: 1, [t]: 1 };   // d(2) and d(1) were corrected by hand, never credited
+    progressDB.b1.push({ date: d(1), type: 'pages', cur: 90, total: 525 }, { date: d(-2), type: 'pages', cur: 91, total: 525 }, { date: '', type: 'nocount' });
+    updateHdrStreak();
+    const s = computeStreak();
+    return { cur: s.cur, longest: s.longest, total: s.total, hdr: document.getElementById('hdrStreak').textContent, stored: Object.keys(streakDB).length };
+  });
+  assert.deepEqual([r.cur, r.longest, r.total], [4, 4, 4], 'the gap is filled; future and blank dates are ignored');
+  assert.match(r.hdr, /4/);
+  assert.equal(r.stored, 2, 'nothing stored was rewritten');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('Other day takes a date, never a future one, and finishing uses the chosen day', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   const d = await seedLate(page);
