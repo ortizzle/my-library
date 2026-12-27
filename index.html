@@ -1112,13 +1112,25 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .hint{font-size:.79rem;color:var(--ink-faint);font-style:italic;margin-top:.28rem;line-height:1.46}
 
 /* LOANED */
-.loaned-panel{background:#fff5f5;border:1px solid #f0baba;border-radius:var(--r);padding:.9rem 1.02rem;margin-bottom:1.02rem}
-.loaned-panel h3{font-family:'Playfair Display',serif;font-size:.94rem;color:var(--burgundy);margin-bottom:.65rem;display:flex;align-items:center;gap:.34rem}
-.loaned-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;padding:.38rem 0;border-bottom:1px dotted #f0baba;font-size:.85rem;flex-wrap:wrap}
-.loaned-row:last-child{border-bottom:none}
-.loaned-book{font-family:'Playfair Display',serif;font-weight:600;font-size:.87rem}
-.loaned-to{font-size:.81rem;color:var(--burgundy);font-style:italic}
-.loaned-meta{font-size:.78rem;color:var(--ink-faint)}
+/* Loaned out: a library checkout card per borrower */
+.loan-cards{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start;padding-bottom:5.5rem}
+.loan-cards>*{min-width:0}
+.lcard{background:#f8f0da;border:1px solid #e0d3b0;border-radius:var(--r-sm);box-shadow:0 1px 3px var(--shadow),0 6px 16px var(--shadow);overflow:hidden}
+.lcard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;padding:.8rem 1rem .6rem;border-bottom:3px double #b8483f}
+.lcard-k{display:block;font-family:'IM Fell English SC',serif;font-size:.78rem;letter-spacing:.1em;color:#6f6345}
+.lcard-name{font:700 1.1rem/1.25 'Courier New',Courier,monospace;color:var(--ink);overflow-wrap:anywhere}
+.lcard-n{flex:none;font-family:'Lora',serif;font-size:.85rem;color:#6f6345}
+.lcard-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.7rem 1rem;min-height:92px}
+.lcard-row+.lcard-row{border-top:1px solid #b9cbd8}
+.lcard-cover{width:40px;height:58px;border-radius:3px;object-fit:cover;display:block;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.lcard-book{display:block;width:100%;min-height:48px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.lcard-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:'Playfair Display',serif;font-weight:600;font-size:.98rem;line-height:1.25}
+.lcard-when{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;margin-top:.35rem;font-family:'Lora',serif;font-size:.8rem;color:#6f6345}
+.lcard-stamp{display:inline-block;padding:.08rem .35rem;border:1.5px solid currentColor;border-radius:3px;color:#a8342b;font:700 .78rem/1.3 'Courier New',Courier,monospace;letter-spacing:.04em;white-space:nowrap;transform:rotate(-2deg)}
+.lcard-row:nth-child(odd) .lcard-stamp{transform:rotate(1.5deg)}
+.lcard-note{display:block;margin-top:.25rem;font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:#6f6345;overflow-wrap:anywhere}
+.lcard-back{min-height:48px;padding:0 .8rem;border:1.5px solid var(--sage);border-radius:var(--r-sm);background:none;color:var(--sage);font-family:'Lora',serif;font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lcard-back:active{background:var(--sage);color:#fff}
 
 /* TOAST */
 .toast-wrap{position:fixed;bottom:5.8rem;right:1.28rem;z-index:200;display:flex;flex-direction:column;gap:.38rem;pointer-events:none}
@@ -1283,10 +1295,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 <div class="view" id="view-loaned">
   <div class="sec-head">
     <h2 class="sec-title">Loaned Out</h2>
-    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-      <span style="font-size:.83rem;color:var(--ink-faint);font-style:italic">Books currently with someone else</span>
-      <button class="btn btn-secondary" onclick="showView('lists')">‹ Lists</button>
-    </div>
+    <button class="btn btn-secondary" onclick="showView('lists')">‹ Lists</button>
   </div>
   <div id="loanedContent"></div>
 </div>
@@ -5146,8 +5155,15 @@ function addLoan(){
 
 function markLoanReturned(bookId,loanIdx){
   const b=books.find(x=>x.id===bookId);if(!b||!b.loans)return;
-  b.loans[loanIdx].returnedDate=localDateStr();
-  saveBooks(b);renderLoanEntries(bookId);renderLibrary();renderLoaned();toast('Marked returned.','ok');
+  const loan=b.loans[loanIdx];if(!loan)return;
+  const show=()=>{saveBooks(b);if(editId===bookId)renderLoanEntries(bookId);renderLibrary();renderLoaned();renderLists();};
+  loan.returnedDate=localDateStr();show();
+  toastUndo(`${ddShort(b.title)} is back`,()=>{
+    // A sync may have replaced the records meanwhile: find this loan again.
+    const now=books.find(x=>x.id===bookId),l=now&&(now.loans||[]).find(x=>x.to===loan.to&&x.date===loan.date&&x.returnedDate);
+    if(!l)return;
+    l.returnedDate='';saveBooks(now);if(editId===bookId)renderLoanEntries(bookId);renderLibrary();renderLoaned();renderLists();
+  });
 }
 
 async function deleteLoan(bookId,loanIdx){
@@ -6560,20 +6576,45 @@ async function setReadingGoal(year){
 // ══════════════════════════════════════════
 // LOANED OUT
 // ══════════════════════════════════════════
+// Books out, grouped by who has them: whoever has waited longest first, and
+// each person's oldest loan first. The same name typed differently is one person.
+function loansByBorrower(list){
+  const by=new Map(),day=l=>l.date||'9999';
+  for(const b of list)(b.loans||[]).forEach((l,idx)=>{
+    if(l.returnedDate)return;
+    const name=String(l.to||'').trim().replace(/\s+/g,' '),k=name.toLowerCase();
+    if(!by.has(k))by.set(k,{name:name||'Someone',loans:[]});
+    by.get(k).loans.push({b,l,idx});
+  });
+  const out=[...by.values()];
+  for(const g of out)g.loans.sort((x,y)=>day(x.l).localeCompare(day(y.l))||String(x.b.title).localeCompare(String(y.b.title)));
+  return out.sort((x,y)=>day(x.loans[0].l).localeCompare(day(y.loans[0].l))||x.name.localeCompare(y.name));
+}
+function loanStamp(date){
+  const d=new Date(date+'T12:00:00');
+  return `${d.toLocaleDateString('en-US',{month:'short'}).toUpperCase()} ${d.getDate()} ${d.getFullYear()}`;
+}
+function openLoan(id){openEditModal(id);switchModalTab('location');}
 function renderLoaned(){
-  const active=[];
-  books.forEach(b=>(b.loans||[]).forEach((l,idx)=>{if(!l.returnedDate)active.push({b,l,idx});}));
-  const el=document.getElementById('loanedContent');
-  if(!active.length){el.innerHTML=`<div class="empty"><span class="icon">📤</span><h3>Nothing loaned out</h3><p>Log a loan when editing any book.</p></div>`;return;}
-  el.innerHTML=`<div class="loaned-panel"><h3>📤 ${active.length} book${active.length!==1?'s':''} currently out</h3>
-    ${active.map(({b,l,idx})=>`<div class="loaned-row">
-      <div><div class="loaned-book">${esc(b.title)}</div><div class="loaned-to">with ${esc(l.to)}</div><div class="loaned-meta">${l.date?'Since '+fmtDate(l.date):''}${l.note?' · '+esc(l.note):''}</div></div>
-      <div style="display:flex;gap:.32rem;flex-shrink:0;flex-wrap:wrap">
-        <button class="btn btn-secondary btn-sm" onclick="openEditModal('${b.id}')">Edit</button>
-        <button class="btn btn-sage btn-sm" onclick="markLoanReturned('${b.id}',${idx})">✓ Returned</button>
-      </div>
-    </div>`).join('')}
-  </div>`;
+  const el=document.getElementById('loanedContent'),people=loansByBorrower(books),today=localDateStr();
+  if(!people.length){el.innerHTML=`<div class="empty"><span class="icon">📤</span><h3>Nothing loaned out</h3><p>Log a loan when editing any book.</p></div>`;return;}
+  const row=({b,l,idx})=>{
+    const url=coversDB[b.id],title=ddShort(b.title);
+    const days=l.date?Math.round((new Date(today+'T12:00:00')-new Date(l.date+'T12:00:00'))/864e5):-1;
+    return `<div class="lcard-row">
+      ${url?`<img class="lcard-cover" src="${esc(url)}" alt="">`:`<div class="lcard-cover" style="background:${bookGradient(b.title,b.author)}"></div>`}
+      <button type="button" class="lcard-book" onclick="openLoan('${b.id}')" aria-label="${esc(title)}: edit this loan">
+        <span class="lcard-title">${esc(title)}</span>
+        <span class="lcard-when">${l.date?`<span class="lcard-stamp">${loanStamp(l.date)}</span>`:'No date'}${days>=0?`<span>${days?plural(days,'day'):'today'}</span>`:''}</span>
+        ${l.note?`<span class="lcard-note">${esc(l.note)}</span>`:''}
+      </button>
+      <button type="button" class="lcard-back" onclick="markLoanReturned('${b.id}',${idx})" aria-label="${esc(title)} was returned">✓ Returned</button>
+    </div>`;
+  };
+  el.innerHTML=`<div class="loan-cards">${people.map(g=>`<section class="lcard">
+    <div class="lcard-head"><div><span class="lcard-k">Borrower</span><h3 class="lcard-name">${esc(g.name)}</h3></div><span class="lcard-n">${plural(g.loans.length,'book')}</span></div>
+    <div>${g.loans.map(row).join('')}</div>
+  </section>`).join('')}</div>`;
 }
 
 // ══════════════════════════════════════════

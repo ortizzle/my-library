@@ -4133,6 +4133,39 @@ test('an entry that vanished from under the editor (synced away) is reported, no
   await ctx.close();
 });
 
+// ── Loaned Out ───────────────────────────────────────────────────────────
+
+test('Loaned Out: a checkout card per borrower, every row alike, and Returned can be undone', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.evaluate(() => {
+    const L = (to, date, over = {}) => ({ to, date, note: '', returnedDate: '', ...over });
+    const B = (id, title, loans) => ({ id, title, author: 'A', status: 'read', addedAt: 1, updatedAt: 1, loans });
+    books = [B('b1', 'James', [L('Pat Doe', '2026-08-19')]),
+             B('b2', 'Killers of the Flower Moon: The Osage Murders and the Birth of the FBI', [L('Sam', '2026-02-01', { returnedDate: '2026-03-01' }), L('Lee Roe', '2026-08-01')]),
+             B('b3', 'An Uncommonly Long Title Without Any Subtitle That Wraps And Wraps Again', [L(' pat  doe', '', { note: '<b>signed</b> copy' })])];
+    save(SK.books, books); showView('loaned');
+  });
+  const names = () => page.$$eval('.lcard-name', els => els.map(e => e.textContent));
+  assert.deepEqual(await names(), ['Lee Roe', 'Pat Doe'], 'longest out first; one card per person');
+  assert.deepEqual(await page.$$eval('.lcard-title', els => els.map(e => e.textContent)).then(t => t.slice(0, 2)), ['Killers of the Flower Moon', 'James']);
+  assert.equal(await page.textContent('.lcard-stamp >> nth=0'), 'AUG 1 2026');
+  assert.equal(await page.textContent('.lcard-note'), '<b>signed</b> copy', 'notes are text, not markup');
+  const box = await page.$$eval('.lcard-back', els => els.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.width)]; }));
+  assert.equal(new Set(box.map(String)).size, 1, 'the buttons line up: ' + JSON.stringify(box));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('.lcard', { hasText: 'Lee Roe' }).locator('.lcard-back').click();
+  assert.deepEqual(await names(), ['Pat Doe']);
+  assert.ok(await page.evaluate(() => books[1].loans[1].returnedDate));
+  await page.click('.toast button');
+  assert.deepEqual(await names(), ['Lee Roe', 'Pat Doe']);
+  assert.equal(await page.evaluate(() => books[1].loans[0].returnedDate), '2026-03-01', 'the earlier loan is untouched');
+  await page.locator('.lcard-book').first().click();
+  assert.equal(await page.isVisible('#loanEntriesList'), true, 'the title opens the loan to edit');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 // ── Logging and correcting the day ───────────────────────────────────────
 
 const seedLate = page => page.evaluate(() => {
