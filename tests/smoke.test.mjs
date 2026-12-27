@@ -1587,11 +1587,11 @@ test('Today’s Reading links to a review when words are due, and stays quiet ot
 test('the Lists card opens the page and starts a review', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));
-  assert.match(await page.textContent('#vocabCard'), /Add your first word/);
+  assert.match(await page.textContent('#vocabCard'), /No words saved yet.*Add/);
   await seedVocab(page, [{ word: 'terse', definition: 'Brief.' }]);
   await page.evaluate(() => renderLists());
   assert.match(await page.textContent('#vocabCardReview'), /Review 1 word/);
-  await page.click('#vocabCard .list-card-head');
+  await page.click('#vocabCard .ls-row');
   assert.equal(await page.evaluate(() => location.hash), '#vocab');
   assert.equal(await page.getAttribute('.nav-tab[data-view="lists"]', 'aria-current'), 'page', 'Lists stays lit');
   await ctx.close();
@@ -2053,7 +2053,8 @@ test('words in a book and on the Lists card open their page too', async () => {
   assert.equal(await page.isVisible('#vocabView'), true);
   await page.click('#vocabViewBody .vv-foot .btn-primary');
   await page.evaluate(() => { closeBookEdit(); showView('lists'); });
-  await page.click('#vocabCard .voc-row');
+  await page.click('#vocabCard .ls-row');
+  await page.click('#vocabList .voc-row');
   assert.equal(await page.isVisible('#vocabView'), true);
   await ctx.close();
 });
@@ -3639,6 +3640,86 @@ test('What to read next: Claude ranks the shelf and wishlist by the reader’s r
   await ctx.close();
 });
 
+test('Lists: a menu whose empty lines cannot be tapped, and a page per list with Back', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.evaluate(() => { books = []; showView('lists'); });
+  await page.locator('#ls-tbr').waitFor();
+  assert.equal(await page.locator('#view-lists button.ls-row').count(), 0, 'nothing to open');
+  assert.deepEqual(await page.locator('#view-lists .be-add').evaluateAll(a => a.map(x => x.getAttribute('aria-label'))), ['Add to To be read', 'Add to Wishlist', 'Add to Vocabulary']);
+  await page.evaluate(() => {
+    const mk = (id, title, x) => ({ id, title, author: 'A. Writer', status: 'unread', lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('t', 'Queued <b>x</b>', { lists: ['tbr'] }), mk('u', 'On the shelf'), mk('r', 'Under way', { status: 'reading' }),
+      mk('w', 'Wanted', { status: 'wishlist', notes: 'A friend said so' }), mk('f1', 'This year', { status: 'read', rating: 5, date: localDateStr() }),
+      mk('f2', 'Long ago', { status: 'read', rating: 3, date: '', yearOnly: 2019 }), mk('f3', 'Undated', { status: 'read' }),
+      mk('l', 'Lent', { loans: [{ id: 'x', to: 'Sam', date: '2026-01-02', returnedDate: '' }] })];
+    progressDB = { r: [{ date: localDateStr(), type: 'pages', cur: 50, total: 200, note: '' }] };
+    save(SK.books, books); save(SK.prog, progressDB); renderLists();
+  });
+  assert.match(await page.textContent('#ls-tbr'), /Queued <b>x<\/b>1/, 'titles are text, not markup');
+  assert.match(await page.textContent('#ls-reading'), /Under way · 25%/);
+  assert.match(await page.textContent('#ls-loaned'), /Sam has Lent/);
+  assert.equal(await page.locator('#ls-dnf button').count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'fits 360px');
+  await page.click('#ls-finished button');
+  await page.locator('#listRows .ls-h').first().waitFor();
+  assert.deepEqual(await page.locator('#listRows .ls-h').allTextContents(), [`${new Date().getFullYear()} · 1`, '2019 · 1', 'No date · 1'], 'every year, not only this one');
+  assert.equal(await page.getAttribute('.nav-tab[data-view="lists"]', 'aria-current'), 'page');
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#lists');
+  // To be read: pick from the shelf, then start one, with Undo.
+  await page.click('#ls-tbr button');
+  await page.click('#listAdd');
+  assert.deepEqual(await page.locator('#listRows .ls-t b').allTextContents(), ['Lent', 'On the shelf']);
+  await page.click('[aria-label="Add to your list: On the shelf"]');
+  assert.deepEqual(await page.locator('#listRows .ls-t b').allTextContents(), ['Lent']);
+  await page.click('#listBack');
+  await page.click('[aria-label="Start reading: On the shelf"]');
+  const u = () => page.evaluate(() => { const b = JSON.parse(localStorage.getItem(SK.books)).find(x => x.id === 'u'); return [b.status, b.lists, b.startDate || '']; });
+  assert.deepEqual(await u(), ['reading', [], await page.evaluate(() => localDateStr())]);
+  await page.click('.toast button');
+  assert.deepEqual(await u(), ['unread', ['tbr'], '']);
+  assert.equal(await page.locator('#listRows .ls-book').count(), 2, 'back on the page');
+  // The old Wishlist address still works; Got it moves a book to the library.
+  await page.evaluate(() => showView('wishlist'));
+  await page.waitForFunction(() => location.hash === '#list-wishlist');
+  assert.match(await page.textContent('#listRows'), /A friend said so/);
+  await page.click('[aria-label="Move to your library: Wanted"]');
+  assert.equal(await page.evaluate(() => books.find(b => b.id === 'w').status), 'unread');
+  assert.match(await page.textContent('#listRows'), /Nothing yet/);
+  // Log goes to the book on Today.
+  await page.evaluate(() => showView('list-reading'));
+  await page.click('[aria-label="Log reading: Under way"]');
+  await page.locator('#logexpand-r').waitFor({ state: 'visible' });
+  await page.evaluate(() => { location.hash = 'list-constructor'; });
+  await page.locator('#view-lists.active').waitFor();
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a long list can be searched and sorted; a book added to the Wishlist shows at once', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => {
+    books = Array.from({ length: 13 }, (_, i) => ({ id: 'w' + i, title: 'Title ' + String.fromCharCode(77 - i), author: i === 4 ? 'Zed' : 'Ann', status: 'wishlist', lists: [], addedAt: 100 - i, updatedAt: 1 }));
+    save(SK.books, books); showView('list-wishlist');
+  });
+  const titles = () => page.locator('#listRows .ls-t b').allTextContents();
+  await page.locator('#listRows .ls-book').first().waitFor();
+  assert.equal((await titles())[0], 'Title M');
+  await page.click('#listSort button >> nth=1');
+  assert.equal((await titles())[0], 'Title A');
+  await page.fill('#listSearch', 'zed');
+  assert.deepEqual(await titles(), ['Title I']);
+  await page.fill('#listSearch', '');
+  await page.click('#listAdd');
+  await page.click('#addByHand');
+  await page.fill('#bTitle', 'Aardvark'); await page.fill('#bAuthor', 'New');
+  await page.click('#addSave');
+  assert.equal((await titles())[0], 'Aardvark');
+  assert.deepEqual(errors.filter(e => !/Failed to load resource|ERR_/.test(e)), []);
+  await ctx.close();
+});
+
 test('What to read next explains itself without a key or enough history', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));
@@ -4108,7 +4189,7 @@ test('a note is edited from a book’s Notes tab, and the same button is in the 
   assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Your notes', 'and stays where it was');
   // The book editor's own journal list.
   await page.click('#bhEdit');
-  await page.click('.be-menu [data-row="notes"] button');
+  await page.click('#bookEdit .be-menu [data-row="notes"] button');
   assert.ok(await page.locator('#journalEntries .entry-edit').count() >= 2);
   await page.locator('#journalEntries .journal-entry', { hasText: 'beautifully' }).locator('.entry-edit').click();
   await page.fill('#eeText', 'Slow start, then it really opens up.');
@@ -4144,7 +4225,7 @@ const seedEditor = page => page.evaluate(() => {
   showView('library');
   return { today: t, d1: d(1), d2: d(2), d3: d(3), d6: d(6) };
 });
-const menuRow = (page, k) => page.locator(`.be-menu [data-row="${k}"]`);
+const menuRow = (page, k) => page.locator(`#bookEdit .be-menu [data-row="${k}"]`);
 const beHead = page => page.textContent('#beHead');
 
 test('the editor is a menu: lines with something open it, empty lines only offer Add', async () => {
@@ -4169,7 +4250,7 @@ test('the editor is a menu: lines with something open it, empty lines only offer
     await menuRow(page, k).locator('button').click();
     assert.ok(await page.evaluate(() => { const v = document.getElementById('bookEdit'); return v.scrollWidth <= v.clientWidth; }), k + ' fits');
     await page.goBack();
-    await page.waitForSelector('.be-menu');
+    await page.waitForSelector('#bookEdit .be-menu');
   }
   await page.goBack();
   await page.waitForFunction(() => !bookEditOpen());
@@ -4295,7 +4376,7 @@ test('copies read plainly and are edited in place; details and removal work too'
   await page.fill('#copyNote-physical', '<b>Mom</b>');
   await page.click('#beDone');
   assert.match(await page.textContent('.be-card[data-fmt="physical"]'), /Borrowed · <b>Mom<\/b>/, 'text, not markup');
-  await page.click('#beBack'); await page.waitForSelector('.be-menu');
+  await page.click('#beBack'); await page.waitForSelector('#bookEdit .be-menu');
   await menuRow(page, 'details').locator('button').click();
   await page.click('#beDetails');
   await page.fill('#beTitle', '');

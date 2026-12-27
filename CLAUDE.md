@@ -47,6 +47,12 @@ Finishing or leaving a form saves, always with Undo: book fields through
 only the questions that fit the status (`handleStatusChange`). `saveBook()` saves
 only answers to questions that were showing.
 
+## Lists
+
+`#view-lists` is a menu (`renderLists`, one `listLine` per list); each list opens
+`#list-<key>` (`LISTS`, `renderList`), so Back works through the hash. Same rule as
+the editor: an empty line isn't tappable. Loans and Vocabulary keep their own pages.
+
 ## Breakdowns
 
 A finished book's **Breakdown** tab is Claude's first-person read of the book
