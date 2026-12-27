@@ -145,10 +145,10 @@ test('editing a book bumps updatedAt', async () => {
   const before = (await storedBooks(page))[0];
 
   await page.evaluate(async id => {
-    openEditModal(id);
-    document.getElementById('bAuthor').value = 'F. Herbert';
+    openBookEdit(id, 'details'); beEdit('details');
+    document.getElementById('beAuthor').value = 'F. Herbert';
     await new Promise(r => setTimeout(r, 20));
-    saveBook();
+    document.getElementById('beDone').click();
   }, before.id);
 
   const after = (await storedBooks(page))[0];
@@ -164,10 +164,10 @@ test('editing a book deleted underneath you does not silently discard the edit',
 
   // Open the editor, then simulate the book vanishing in a sync pull.
   const result = await page.evaluate(i => {
-    openEditModal(i);
+    openBookEdit(i, 'details'); beEdit('details');
     books = books.filter(b => b.id !== i);   // what a pull used to do
-    document.getElementById('bTitle').value = 'Edited Title';
-    saveBook();
+    document.getElementById('beTitle').value = 'Edited Title';
+    document.getElementById('beDone').click();
     return books.length;
   }, id);
 
@@ -637,8 +637,8 @@ test('a deleted journal entry is not pushed back from the gist', async () => {
                                         journal: { b1: [entry] } });
 
   await page.evaluate(async () => {
-    openEditModal('b1');
-    deleteJournalEntry('b1', 0);
+    openBookEdit('b1', 'notes');
+    document.querySelector('#journalEntries .journal-entry-del').click();
     await gistPush();
   });
 
@@ -657,9 +657,9 @@ test('a deleted progress entry is not pushed back from the gist', async () => {
                                         prog: { b1: [entry] } });
 
   await page.evaluate(async () => {
-    openEditModal('b1');
-    renderProgHistoryEdit('b1', true);
-    await delProgEntryEdit('b1', 0);
+    openBookEdit('b1', 'progress');
+    document.querySelector('.be-sess').click();
+    document.querySelector('.be-form .be-del').click();
     await gistPush();
   });
 
@@ -749,9 +749,9 @@ test('a delete removes the entry that was on screen even if a sync re-sorted the
   await seed(page, { journal: [a, b] });
 
   const left = await page.evaluate(() => {
-    openEditModal('b1');                 // renders newest first: "newer" is idx 1
+    openBookEdit('b1', 'notes');         // renders newest first
     journalDB.b1.reverse();              // a pull reorders the live array underneath
-    deleteJournalEntry('b1', 1);         // the user taps ✕ on "newer"
+    document.querySelector('#journalEntries .journal-entry-del').click(); // the user taps ✕ on "newer"
     return journalDB.b1.map(e => e.text);
   });
 
@@ -768,7 +768,7 @@ async function openCapture(page) {
   await page.evaluate(() => {
     books = [{ id: 'b1', title: 'A Tale of Two Cities', author: 'Charles Dickens', status: 'reading', addedAt: 1, updatedAt: 1 }];
     journalDB = {}; save('trr_v1_books', books); save('trr_v1_journal', journalDB);
-    openEditModal('b1');
+    openBookEdit('b1', 'notes');
     document.getElementById('hlOpenBtn').click();
   });
   assert.equal(await page.isVisible('#hlModal'), true);
@@ -939,7 +939,7 @@ test('a highlight shows in the book, the library panel, the Journal tab and Keep
   });
   // Save through the real capture flow (no key: typed by hand) so the library
   // cards have to pick it up from the redraw, not from a fresh render.
-  await page.evaluate(() => { openEditModal('b1'); document.getElementById('hlOpenBtn').click(); });
+  await page.evaluate(() => { openBookEdit('b1', 'notes'); document.getElementById('hlOpenBtn').click(); });
   await choosePhoto(page);
   await page.click('#hlRead');
   await page.fill('#hlText', 'Recalled to life.');
@@ -948,7 +948,7 @@ test('a highlight shows in the book, the library panel, the Journal tab and Keep
 
   const where = await page.evaluate(() => {
     const has = sel => { const el = document.querySelector(sel); return !!el && /Recalled to life/.test(el.innerHTML) && /hl-quote/.test(el.innerHTML); };
-    const modal = has('#journalEntries'); closeM('bookModal');
+    const modal = has('#journalEntries'); closeBookEdit();
     showView('library'); const panel = has('#booksGrid');
     showView('journal'); renderJournalView(); const tab = has('#view-journal');
     renderKeepsake();
@@ -980,7 +980,7 @@ test('deleting a highlight sticks under sync', async () => {
   const hl = { date: '2026-10-06', time: '9:00 PM', type: 'highlight', text: 'Recalled to life.', at: 1000 };
   await seed(page, { journal: [hl] });
   const pushed = await withGist(page, { v: 2, books: [{ id: 'b1', title: 'Dune', updatedAt: 1, addedAt: 1 }], journal: { b1: [hl] } });
-  await page.evaluate(async () => { openEditModal('b1'); deleteJournalEntry('b1', 0); await gistPush(); });
+  await page.evaluate(async () => { openBookEdit('b1', 'notes'); document.querySelector('.journal-entry-del').click(); await gistPush(); });
   assert.deepEqual(pushed[0].journal.b1, []);
   await ctx.close();
 });
@@ -990,7 +990,7 @@ test('Escape closes the capture screen without saving', async () => {
   await openCapture(page);
   await page.keyboard.press('Escape');
   assert.equal(await page.isVisible('#hlModal'), false);
-  assert.equal(await page.isVisible('#bookModal'), true, 'the book stays open underneath');
+  assert.equal(await page.isVisible('#bookEdit'), true, 'the book stays open underneath');
   await ctx.close();
 });
 
@@ -1647,7 +1647,7 @@ test('a book’s editor lists its words and can add one', async () => {
   await addBook(page, 'Piranesi', 'Susanna Clarke');
   const id = await page.evaluate(() => books[0].id);
   await seedVocab(page, [{ word: 'vestibule', definition: 'An entrance hall.', bookId: id }, { word: 'elsewhere', definition: 'x' }]);
-  await page.evaluate(i => { openEditModal(i); switchModalTab('reading'); }, id);
+  await page.evaluate(i => { openBookEdit(i, 'words'); }, id);
   const listed = await page.$$eval('#vocabBookList .voc-word', els => els.map(e => e.textContent));
   assert.deepEqual(listed, ['vestibule']);
   await page.click('#vocabBookAdd');
@@ -1657,7 +1657,7 @@ test('a book’s editor lists its words and can add one', async () => {
   await page.fill('#vocabDef', 'The rise and fall of the sea.');
   await page.click('#vocabSaveBtn');
   assert.deepEqual(await page.$$eval('#vocabBookList .voc-word', els => els.map(e => e.textContent)), ['tide', 'vestibule']);
-  assert.equal(await page.isVisible('#bookModal'), true, 'back in the book');
+  assert.equal(await page.isVisible('#bookEdit'), true, 'back in the book');
   await ctx.close();
 });
 
@@ -1725,7 +1725,7 @@ async function seedHighlight(page, extra = {}) {
 test('a word picked from a saved highlight arrives with its sentence, page and book', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedHighlight(page);
-  await page.evaluate(() => { openEditModal('b1'); switchModalTab('reading'); });
+  await page.evaluate(() => openBookEdit('b1', 'notes'));
   assert.equal(await page.locator('#journalEntries .hl-words').count(), 1, 'on highlights only, not notes');
   await page.click('#journalEntries .hl-words');
   assert.equal(await page.isVisible('#wordPick'), true);
@@ -1748,7 +1748,7 @@ test('a word picked from a saved highlight arrives with its sentence, page and b
   await page.click('#vocabViewBody .vv-foot .btn-primary');
   await page.click('#wordPickCancel');
   assert.equal(await page.isVisible('#wordPick'), false);
-  assert.equal(await page.isVisible('#bookModal'), true, 'back in the book');
+  assert.equal(await page.isVisible('#bookEdit'), true, 'back in the book');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -1871,7 +1871,7 @@ test('passages with markup are picked from as text', async () => {
   await page.evaluate(() => {
     journalDB.b1[0].text = 'A <img src=x onerror="window.__pwned=1"> tag.';
     save('trr_v1_journal', journalDB);
-    openEditModal('b1'); switchModalTab('reading');
+    openBookEdit('b1', 'notes');
   });
   await page.click('#journalEntries .hl-words');
   await page.waitForTimeout(100);
@@ -2048,11 +2048,11 @@ test('words in a book and on the Lists card open their page too', async () => {
   await addBook(page, 'Switzy');
   const id = await page.evaluate(() => books[0].id);
   await seedVocab(page, [{ word: 'slough', definition: 'Shed.', bookId: id }]);
-  await page.evaluate(i => { openEditModal(i); switchModalTab('reading'); }, id);
+  await page.evaluate(i => { openBookEdit(i, 'words'); }, id);
   await page.click('#vocabBookList .voc-book-row');
   assert.equal(await page.isVisible('#vocabView'), true);
   await page.click('#vocabViewBody .vv-foot .btn-primary');
-  await page.evaluate(() => { closeM('bookModal'); showView('lists'); });
+  await page.evaluate(() => { closeBookEdit(); showView('lists'); });
   await page.click('#vocabCard .voc-row');
   assert.equal(await page.isVisible('#vocabView'), true);
   await ctx.close();
@@ -2352,17 +2352,13 @@ test('markup from the model is shown as text, not run', async () => {
   await ctx.close();
 });
 
-test('the map button is only for finished books, on the card and in the editor', async () => {
+test('the map button is only for finished books, on the card', async () => {
   const { ctx, page } = await openApp(browser, base);
   await seedFinished(page, { status: 'reading' });
   await page.evaluate(() => showView('library'));
   assert.equal(await page.locator('#booksGrid .mm-cardbtn').count(), 0);
-  await page.evaluate(() => openEditModal('b1'));
-  assert.ok(!(await page.locator('#mmOpenBtn').isVisible()));
-  await page.evaluate(() => { closeM('bookModal'); books[0].status = 'read'; save(SK.books, books); renderLibrary(); });
+  await page.evaluate(() => { books[0].status = 'read'; save(SK.books, books); renderLibrary(); });
   assert.equal(await page.locator('#booksGrid .mm-cardbtn').count(), 1);
-  await page.evaluate(() => openEditModal('b1'));
-  assert.equal(await page.textContent('#mmOpenBtn'), '🧠 Make a mind map');
   await ctx.close();
 });
 
@@ -3089,17 +3085,19 @@ test('finishing a book on Today goes straight to its final review', async () => 
   });
   await page.evaluate(() => toggleLogCard('f1'));
   await page.locator('#logcard-f1 >> text=Finished this book').click();
-  await page.waitForFunction(() => document.getElementById('bookModal').classList.contains('open') || getComputedStyle(document.getElementById('bookModal')).display !== 'none');
   await page.locator('.final-review-tip').waitFor();
   assert.equal(await page.evaluate(() => books[0].status), 'read');
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'bNotes');
-  assert.ok(await page.locator('.modal-tab-panel[data-panel="reading"]').isVisible(), 'the My Reading tab is showing');
-  await page.fill('#bNotes', 'A classic for a reason.');
-  await page.evaluate(() => saveBook());
-  await page.waitForFunction(() => books[0].notes === 'A classic for a reason.');
-  // The highlight doesn't linger on the next open.
-  await page.evaluate(() => openEditModal('f1'));
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'beReview');
+  await page.fill('#beReview', 'A classic for a reason.');
+  await page.click('.be-star >> nth=3');
+  assert.equal(await page.inputValue('#beReview'), 'A classic for a reason.', 'rating doesn’t disturb the typing');
+  await page.click('#beBack');                      // leaving saves it
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.deepEqual(await page.evaluate(() => [books[0].notes, books[0].rating]), ['A classic for a reason.', 4]);
+  // The prompt doesn't linger on the next open.
+  await page.evaluate(() => openBookEdit('f1', 'review'));
   assert.equal(await page.locator('.final-review-tip').count(), 0);
+  assert.match(await page.textContent('.be-prose'), /A classic/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -3782,8 +3780,8 @@ test('a highlight past the last logged page moves progress up to it — never ba
   assert.deepEqual((await run('reading', '999')).prog.map(e => e.type), ['pages', 'nocount'], 'past the last page is taken as a typo');
   assert.equal((await run('reading', 'p. 150')).prog[1].cur, 150, '"p. 150" reads as 150');
   // The progress history marks where it came from.
-  await page.evaluate(() => { openEditModal('f'); renderProgHistoryEdit('f', true); });
-  assert.equal(await page.textContent('#progHistoryEdit .ph-src'), '✦');
+  await page.evaluate(() => { openBookEdit('f', 'progress'); });
+  assert.match(await page.textContent('.be-sess[data-src="highlight"]'), /from a highlight/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -3938,16 +3936,16 @@ test('a finished book opens its home page: a slim bar, and Report / Breakdown / 
   // Edit opens the editor on top; closing it refreshes the page.
   await page.click('#bookHome .bh-tab:text-is("Report")');
   await page.click('#bhEdit');
-  assert.equal(await page.isVisible('#bookModal'), true);
-  assert.equal(await page.evaluate(() => document.getElementById('bookModal').style.zIndex), '8320');
-  await page.evaluate(() => { books[0].rating = 5; closeM('bookModal'); });
+  assert.equal(await page.isVisible('#bookEdit'), true);
+  await page.click('.be-star >> nth=4');
+  await page.click('#beClose');
+  await page.waitForFunction(() => !bookEditOpen());
   assert.match(await page.textContent('#bookHome .rp-stars'), /★★★★★/);
-  assert.equal(await page.evaluate(() => document.getElementById('bookModal').style.zIndex), '');
   await page.click('#bookHome .bh-back');
   assert.equal(await page.isVisible('#bookHome'), false);
   // A book not finished still opens the editor.
   await page.evaluate(() => openBook('u1'));
-  assert.equal(await page.isVisible('#bookModal'), true);
+  assert.equal(await page.isVisible('#bookEdit'), true);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -4110,7 +4108,7 @@ test('a note is edited from a book’s Notes tab, and the same button is in the 
   assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Your notes', 'and stays where it was');
   // The book editor's own journal list.
   await page.click('#bhEdit');
-  await page.click('#bookModal .modal-tab[data-tab="reading"]');
+  await page.click('.be-menu [data-row="notes"] button');
   assert.ok(await page.locator('#journalEntries .entry-edit').count() >= 2);
   await page.locator('#journalEntries .journal-entry', { hasText: 'beautifully' }).locator('.entry-edit').click();
   await page.fill('#eeText', 'Slow start, then it really opens up.');
@@ -4130,6 +4128,223 @@ test('an entry that vanished from under the editor (synced away) is reported, no
   assert.match(await page.textContent('.toast-wrap'), /changed on another device/);
   assert.equal(await page.evaluate(() => journalDB.b1.length), 1, 'nothing was added back');
   assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+// ── The book editor's menu ───────────────────────────────────────────────
+
+const seedEditor = page => page.evaluate(() => {
+  const t = localDateStr(), d = n => ddAddDays(t, -n);
+  books = [{ id: 'b1', title: 'Dune: Deluxe Edition', author: 'Frank Herbert', status: 'reading', itemType: 'book', startDate: d(6), addedAt: 1, updatedAt: 1, loans: [], lists: [] },
+           { id: 'e1', title: 'Empty One', author: 'Nobody', status: 'unread', itemType: 'book', addedAt: 2, updatedAt: 2 }];
+  progressDB = { b1: [{ date: d(3), type: 'pages', cur: 40, total: 500, note: '', at: 1 }, { date: d(1), type: 'pages', cur: 100, total: 500, note: '', at: 1 }] };
+  journalDB = { b1: [{ date: d(1), time: '8:00 AM', text: 'A note.', at: 1 }] };
+  streakDB = { [d(3)]: 1, [d(1)]: 1 };
+  save(SK.books, books); save(SK.prog, progressDB); save(SK.journal, journalDB); save(SK.streak, streakDB);
+  showView('library');
+  return { today: t, d1: d(1), d2: d(2), d3: d(3), d6: d(6) };
+});
+const menuRow = (page, k) => page.locator(`.be-menu [data-row="${k}"]`);
+const beHead = page => page.textContent('#beHead');
+
+test('the editor is a menu: lines with something open it, empty lines only offer Add', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await seedEditor(page);
+  await page.evaluate(() => openBookEdit('b1'));
+  assert.match(await menuRow(page, 'progress').textContent(), /Page 100 of 500 · 2 sessions/);
+  assert.match(await menuRow(page, 'notes').textContent(), /1 note/);
+  for (const k of ['review', 'words', 'copies']) {
+    assert.equal(await menuRow(page, k).locator('button.be-row').count(), 0, `${k} is empty, so it isn’t tappable`);
+    assert.equal(await menuRow(page, k).locator('.be-add').count(), 1);
+  }
+  await menuRow(page, 'words').locator('.be-row-v').click();
+  assert.match(await beHead(page), /Dune/, 'tapping an empty line does nothing');
+  await menuRow(page, 'words').locator('.be-add').click();
+  await page.fill('#vocabWord', 'spice'); await page.fill('#vocabDef', 'Melange.');
+  await page.click('#vocabSaveBtn');
+  assert.equal(await menuRow(page, 'words').locator('button.be-row').count(), 1, 'with a word in it, it opens');
+  // Every screen fits a narrow phone, and the phone's Back goes up one step.
+  for (const k of ['status', 'progress', 'notes', 'words', 'details']) {
+    await menuRow(page, k).locator('button').click();
+    assert.ok(await page.evaluate(() => { const v = document.getElementById('bookEdit'); return v.scrollWidth <= v.clientWidth; }), k + ' fits');
+    await page.goBack();
+    await page.waitForSelector('.be-menu');
+  }
+  await page.goBack();
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.equal(await page.evaluate(() => location.hash), '#library', 'and leaves you where you were');
+  await page.evaluate(() => openBookEdit('e1'));
+  assert.equal(await menuRow(page, 'progress').locator('button').count(), 0, 'nothing to log on an unread book');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('status, rating and dates save at once and can be undone', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedEditor(page);
+  await page.evaluate(() => openBookEdit('b1'));
+  await page.click('.be-star >> nth=3');
+  assert.equal((await storedBooks(page))[0].rating, 4);
+  await page.click('.toast button');
+  assert.equal((await storedBooks(page))[0].rating || 0, 0);
+  await menuRow(page, 'status').locator('button').click();
+  await page.click('.be-pick [data-v="read"]');
+  assert.deepEqual(await page.evaluate(() => [books[0].status, books[0].date, progressDB.b1.at(-1).cur]), ['read', d.today, 500], 'finished just as on Today');
+  await page.click('.toast button');
+  assert.deepEqual(await page.evaluate(() => [books[0].status, progressDB.b1.length]), ['reading', 2]);
+  assert.equal(await page.getAttribute('.be-pick [data-v="reading"]', 'aria-pressed'), 'true');
+  await page.click('.be-pick [data-v="dnf"]');
+  assert.deepEqual(await page.evaluate(() => books[0].lists), ['dnf_list']);
+  await page.locator('.be-card', { hasText: 'Dates' }).click();
+  await page.fill('#beEnd', '2020-01-01');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.toast-wrap'), /finish before it started/);
+  await page.fill('#beEnd', d.d1);
+  await page.click('#beDone');
+  assert.equal(await page.evaluate(() => books[0].date), d.d1);
+  await page.click('.be-pick [data-v="reading"]');
+  assert.deepEqual(await page.evaluate(() => books[0].lists), [], 'no longer on the DNF shelf');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('sessions: moving, adding, removing and the page total all undo cleanly, streak and sync included', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedEditor(page);
+  const state = () => page.evaluate(() => ({ p: progressDB.b1.map(e => [e.date, e.cur, e.total]), j: journalDB.b1.map(e => [e.date, e.time || '']), s: Object.keys(streakDB).sort() }));
+  const before = await state();
+  await page.evaluate(() => openBookEdit('b1', 'progress'));
+  assert.match(await page.locator('.be-sess').first().textContent(), /60 pages read · 1 note/);
+  const undo = async () => { await page.click('.toast button'); assert.deepEqual(await state(), before); };
+
+  await page.locator('.be-sess').first().click();
+  await page.fill('#beDay', d.d2); await page.fill('#beNum', '110');
+  await page.click('#beDone');
+  assert.deepEqual(await state(), { p: [[d.d3, 40, 500], [d.d2, 110, 500]], j: [[d.d2, '']], s: [d.d3, d.d2] });
+  await undo();
+
+  await page.click('#beSessionAdd');
+  await page.fill('#beNum', '600'); await page.click('#beDone');
+  assert.match(await page.textContent('.toast-wrap'), /500 pages/);
+  await page.fill('#beNum', '130'); await page.click('#beDone');
+  assert.deepEqual((await state()).p.at(-1), [d.today, 130, 500]);
+  assert.ok((await state()).s.includes(d.today));
+  await undo();
+
+  await page.locator('.be-card', { hasText: 'Pages in your edition' }).click();
+  await page.fill('#beTotal', '412'); await page.click('#beDone');
+  assert.deepEqual((await state()).p.map(x => x[2]), [412, 412]);
+  await undo();
+
+  await page.locator('.be-sess').first().click();
+  await page.click('.be-form .be-del');
+  assert.equal((await state()).p.length, 1);
+  await undo();
+  // The undone versions are gone for good, and the restored ones survive a merge.
+  const kept = await page.evaluate(() => dropDeletedEntries(JSON.parse(JSON.stringify(progressDB)), entryDeletedDB, 'p').b1.map(e => e.cur));
+  assert.deepEqual(kept, [40, 100]);
+  // An untouched new session is dropped on the way out.
+  await page.click('#beSessionAdd');
+  await page.click('#beBack');
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.deepEqual(await state(), before);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('notes: a late one goes on its own day, and leaving saves what was typed', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const d = await seedEditor(page);
+  await page.evaluate(() => openBookEdit('b1', 'notes'));
+  await page.click('#beNoteAdd');
+  await page.fill('#journalNewEntry', 'Forgot this on Tuesday.');
+  await page.fill('#beNoteDate', d.d2);
+  await page.goBack();
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.deepEqual(await page.evaluate(() => journalDB.b1.map(e => [e.date, e.text])), [[d.d2, 'Forgot this on Tuesday.'], [d.d1, 'A note.']]);
+  assert.ok(await page.evaluate(x => x in streakDB, d.d2));
+  // Back with something open on top closes only that.
+  await page.evaluate(() => openBookEdit('b1', 'notes'));
+  await page.locator('#journalEntries .entry-edit').first().click();
+  await page.goBack();
+  await page.waitForFunction(() => !document.getElementById('entryEdit'));
+  assert.equal(await page.isVisible('#bookEdit'), true);
+  await page.locator('#journalEntries .journal-entry-del').first().click();
+  assert.equal(await page.evaluate(() => journalDB.b1.length), 1);
+  await page.click('.toast button');
+  assert.equal(await page.evaluate(() => journalDB.b1.length), 2);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('copies read plainly and are edited in place; details and removal work too', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditor(page);
+  await page.evaluate(() => openBookEdit('e1'));
+  await menuRow(page, 'copies').locator('.be-add').click();
+  await page.click('.be-chip[data-fmt="physical"]');
+  await page.click('.be-form .be-chip[data-v="own"]');
+  await page.click('.be-form .be-chip[data-v="Signed"]');
+  await page.fill('#beRoom', 'Office');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.be-card[data-fmt="physical"]'), /Print.*I own it · Signed.*Office/);
+  assert.deepEqual(await page.evaluate(() => [books[1].formats, books[1].srcPhysical, books[1].location.room, rooms.includes('Office')]), [['physical'], 'Signed', 'Office', true]);
+  await page.click('.be-card[data-fmt="physical"]');
+  await page.click('.be-form .be-chip[data-v="borrowed"]');
+  await page.fill('#copyNote-physical', '<b>Mom</b>');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.be-card[data-fmt="physical"]'), /Borrowed · <b>Mom<\/b>/, 'text, not markup');
+  await page.click('#beBack'); await page.waitForSelector('.be-menu');
+  await menuRow(page, 'details').locator('button').click();
+  await page.click('#beDetails');
+  await page.fill('#beTitle', '');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.toast-wrap'), /required/);
+  await page.fill('#beTitle', 'Renamed');
+  await page.click('#beDone');
+  assert.equal(await page.evaluate(() => books[1].title), 'Renamed');
+  await page.click('#beDelete');
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.deepEqual(await page.evaluate(() => books.map(b => b.id)), ['b1']);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Look up again refreshes a book from the catalogue, with Undo; a loan is added from its copies', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditor(page);
+  await page.route('**://openlibrary.org/search.json**', r => r.fulfill({ json: { docs: [
+    { title: 'Dune <b>x</b>', author_name: ['Someone'] }, { title: 'Dune', author_name: ['Frank P. Herbert'], isbn: ['9780441172719'], cover_i: 7, first_publish_year: 1965 }] } }));
+  await page.route('**://openlibrary.org/api/books**', r => r.fulfill({ json: { 'ISBN:9780441172719': { title: 'Dune', subjects: [{ name: 'Science fiction' }] } } }));
+  await page.evaluate(() => openBookEdit('b1', 'details'));
+  await page.click('#beLook');
+  assert.equal(await page.inputValue('#beLookQ'), 'Dune Frank Herbert');
+  await page.click('#beLookGo');
+  await page.locator('.be-hit').nth(1).waitFor();
+  assert.match(await page.locator('.be-hit').first().textContent(), /<b>x<\/b>/, 'results are text, not markup');
+  await page.locator('.be-hit').nth(1).click();
+  await page.waitForFunction(() => books[0].isbn === '9780441172719');
+  assert.deepEqual(await page.evaluate(() => [books[0].title, books[0].author, books[0].genre, /id\/7-M/.test(coversDB.b1)]), ['Dune', 'Frank P. Herbert', 'Science Fiction', true]);
+  await page.click('.toast button');
+  assert.deepEqual(await page.evaluate(() => [books[0].title, books[0].author, coversDB.b1 || '']), ['Dune: Deluxe Edition', 'Frank Herbert', '']);
+
+  await page.evaluate(() => { books[0].copies = { physical: { how: 'own', note: '' } }; openBookEdit('b1', 'copies'); });
+  await page.click('#beLoanAdd');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.toast-wrap'), /Who has it/);
+  await page.fill('#beTo', 'Sam');
+  await page.click('#beDone');
+  assert.deepEqual(await page.evaluate(() => books[0].loans.map(l => [l.to, l.date === localDateStr(), l.returnedDate])), [['Sam', true, '']]);
+  await page.click('#beBack');
+  await page.waitForFunction(() => !bookEditOpen());
+  await page.evaluate(() => showView('loaned'));
+  assert.equal(await page.textContent('.lcard-name'), 'Sam');
+  // The old form still adds books, and only adds.
+  await page.evaluate(() => { showView('library'); openAddModal(); });
+  for (const s of ['#bTitle', '#bStatus', '#bNotes', '#copyPick']) assert.equal(await page.isVisible(s), true, s);
+  // Console noise from the blocked cover image isn't ours.
+  assert.deepEqual(errors.filter(e => !/Failed to load resource|ERR_/.test(e)), []);
   await ctx.close();
 });
 
@@ -4161,12 +4376,21 @@ test('Loaned Out: a checkout card per borrower, every row alike, and Returned ca
   assert.deepEqual(await names(), ['Lee Roe', 'Pat Doe']);
   assert.equal(await page.evaluate(() => books[1].loans[0].returnedDate), '2026-03-01', 'the earlier loan is untouched');
   await page.locator('.lcard-book').first().click();
-  assert.equal(await page.isVisible('#loanEntriesList'), true, 'the title opens the loan to edit');
-  assert.deepEqual(await page.$$eval('#loanEntriesList .lcard-stamp', els => els.map(e => e.textContent)),
-                   ['AUG 1 2026', 'FEB 1 2026', 'MAR 1 2026'], 'newest loan first, then the old one out and back');
-  assert.equal(await page.locator('#loanEntriesList .lcard-back').count(), 1, 'only the open loan can be returned');
-  await page.click('#loanEntriesList .lcard-back');
-  assert.equal(await page.locator('#loanEntriesList .lcard-stamp.back').count(), 2);
+  assert.equal(await page.isVisible('#bookEdit .lcard'), true, 'the title opens the book’s loans');
+  assert.deepEqual(await page.$$eval('#bookEdit .lcard-stamp', els => els.map(e => e.textContent)),
+                   ['AUG 1 2026', 'FEB 1 2026', 'MAR 1 2026'], 'the open loan first, then the old one out and back');
+  // A name and a date can be corrected.
+  await page.locator('#bookEdit .lh-open').first().click();
+  await page.fill('#beTo', 'Leigh Roe');
+  await page.fill('#beBackDate', '2026-07-01');
+  await page.click('#beDone');
+  assert.match(await page.textContent('.toast-wrap'), /before it went out/);
+  await page.fill('#beBackDate', '');
+  await page.click('#beDone');
+  assert.equal(await page.evaluate(() => books[1].loans[1].to), 'Leigh Roe');
+  assert.equal(await page.locator('#bookEdit .lcard-back').count(), 1, 'only the open loan can be returned');
+  await page.click('#bookEdit .lcard-back');
+  assert.equal(await page.locator('#bookEdit .lcard-stamp.back').count(), 2);
   assert.ok(await page.evaluate(() => books[1].loans[1].returnedDate), 'the right loan was closed');
   assert.deepEqual(errors, []);
   await ctx.close();
@@ -4249,18 +4473,18 @@ test('moving a session to another day takes its note and the streak, and sync ca
   await page.unroute('**://api.github.com/gists/**');
   const pushed2 = await withGist(page, pushed[0]);
   const r = await page.evaluate(async ([y, older]) => {
-    openEditModal('b1'); switchModalTab('reading');
-    const input = document.querySelector('#progHistoryEdit input[type=date]');
-    // A picker that reports a day on the way past, one with a session of its own.
-    for (const v of [ddAddDays(y, -1), y]) { input.value = v; input.dispatchEvent(new Event('change')); }
-    const shown = document.getElementById('journalEntries').textContent;
+    openBookEdit('b1', 'progress');
+    document.querySelector('.be-sess').click();
+    document.getElementById('beDay').value = y;
+    document.getElementById('beDone').click();
+    const shown = document.querySelector('.toast-wrap').textContent;
     await gistPush();
     return { p: progressDB.b1.map(e => [e.date, e.cur]), j: journalDB.b1, s: Object.keys(streakDB).sort(), shown };
   }, [d.yesterday, d.older]);
   assert.deepEqual(r.p, [[d.before, 46], [d.yesterday, 212]]);
   assert.deepEqual(r.j.map(e => [e.date, e.text]), [[d.yesterday, 'Aladdin and Indiana Jones.']]);
   assert.deepEqual(r.s, [d.before, d.yesterday], 'today is no longer credited, yesterday is');
-  assert.match(r.shown, /Aladdin/);
+  assert.match(r.shown, /with its note/);
   assert.equal(pushed2[0].prog.b1.length, 2, 'no second copy on the old day');
   assert.equal(pushed2[0].journal.b1.length, 1);
   assert.deepEqual(errors, []);
@@ -4275,8 +4499,8 @@ test('pages and audio logged in one save move together, with the note', async ()
   await page.fill('#ls-journal-b1', 'Both at once.');
   await page.click('#logsave-b1');
   const r = await page.evaluate(y => {
-    openEditModal('b1'); switchModalTab('reading');
-    const i = document.querySelector('#progHistoryEdit input[type=date]'); i.value = y; i.dispatchEvent(new Event('change'));
+    openBookEdit('b1', 'progress'); document.querySelector('.be-sess').click();
+    document.getElementById('beDay').value = y; document.getElementById('beDone').click();
     return { p: progressDB.b1.map(e => [e.date, e.type]), j: journalDB.b1.map(e => e.date) };
   }, d.yesterday);
   assert.deepEqual(r.p.slice(1).map(x => x[0]), [d.yesterday, d.yesterday]);
@@ -4294,10 +4518,12 @@ test('a note stays put when another session is still on its day, and can be move
     journalDB.b1 = [{ date: t, time: '8:44 AM', text: 'A note.' }];
     streakDB[t] = 1;
     save(SK.prog, progressDB); save(SK.journal, journalDB); save(SK.streak, streakDB);
-    openEditModal('b1'); switchModalTab('reading');
+    openBookEdit('b1', 'progress'); document.querySelector('.be-sess').click();
   }, d.today);
-  await page.evaluate(y => { const i = document.querySelector('#progHistoryEdit input[type=date]'); i.value = y; i.dispatchEvent(new Event('change')); }, d.yesterday);
+  await page.fill('#beDay', d.yesterday);
+  await page.click('#beDone');
   assert.equal(await page.evaluate(() => journalDB.b1[0].date), d.today);
+  await page.evaluate(() => openBookEdit('b1', 'notes'));
   await page.locator('#journalEntries .entry-edit').click();
   await page.fill('#eeDate', d.yesterday);
   await page.click('#eeSave');
@@ -4469,11 +4695,11 @@ test('closing a practice part before finishing it stops the run there', async ()
 
 // ── How I have this book: own / borrowed per format ──────────────────────
 
-test('the editor records each format as owned or borrowed, and location follows an owned print copy', async () => {
+test('adding a book records each format as owned or borrowed, and location follows an owned print copy', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
-  await addBook(page, 'Fruit Fly', 'Josh Silver');
-  const id = await page.evaluate(() => books[0].id);
-  await page.evaluate(i => { openEditModal(i); switchModalTab('location'); }, id);
+  await page.evaluate(() => { showView('library'); openAddModal(); });
+  await page.fill('#bTitle', 'Fruit Fly');
+  await page.fill('#bAuthor', 'Josh Silver');
   assert.deepEqual(await page.locator('#copyPick .copy-fmt').allTextContents(), ['📗Print', '📱eBook', '🎧Audio']);
   assert.equal(await page.locator('#copyRows .copy-row').count(), 0, 'nothing asked until a format is picked');
   assert.equal(await page.isVisible('#locationSection'), false, 'no print copy yet: no shelf to record');
@@ -4497,6 +4723,7 @@ test('the editor records each format as owned or borrowed, and location follows 
   assert.deepEqual(b.copies, { physical: { how: 'own', note: 'Hardcover, signed' }, audio: { how: 'borrowed', note: 'Libby' } });
   assert.deepEqual(b.formats, ['physical', 'audio', 'borrowed'], 'the flat list still follows, for filters and older backups');
   assert.equal(b.srcBorrowed, 'Libby');
+  const id = b.id;
   await page.evaluate(() => { showView('library'); renderLibrary(); });
   const badges = await page.locator(`#bc-${id} .b-fmt`).allTextContents();
   assert.deepEqual(badges, ['📗', '🎧🏛']);
@@ -4516,10 +4743,11 @@ test('old “Library Loan” books are read sensibly, and the unclear ones are l
   assert.deepEqual(await page.locator('#copyReviewList .next-text b').allTextContents(), ['Unclear One']);
   assert.match(await page.textContent('#copyReviewList'), /Print \(own\); eBook \(borrowed\)/);
   await page.click('#copyReviewList .copy-review-row');
-  assert.equal(await page.isVisible('#bookModal'), true);
-  assert.equal(await page.evaluate(() => document.querySelector('.modal-tab.active').dataset.tab), 'location');
-  await page.evaluate(() => saveBook());
-  await page.evaluate(() => showView('settings'));
-  assert.equal(await page.isVisible('#copyReviewCard'), false, 'saved with copies, it drops off the list');
+  assert.match(await page.textContent('#beHead'), /Copies and loans/);
+  await page.click('#beCopiesOk');
+  assert.equal(await page.locator('#beCopiesOk').count(), 0);
+  await page.click('#beBack');
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.equal(await page.isVisible('#copyReviewCard'), false, 'once confirmed, it drops off the list');
   await ctx.close();
 });

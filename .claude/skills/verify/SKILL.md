@@ -20,8 +20,8 @@ pre-installed browser: `chromium.launch({ executablePath: '/opt/pw-browsers/chro
 
 - **Add book:** Library tab → "＋ Add Book" → fill `#bTitle`/`#bAuthor` → Save.
   Card appears in `#booksGrid`; data lands in `localStorage.trr_v1_books`.
-- **Progress logging:** edit modal → "My Reading" tab → status `reading` →
-  `#progCurPage`/`#progTotalPage`; entries land in `localStorage.trr_v1_prog`.
+- **Editing a book:** `openBookEdit(id)` or tap Edit → menu (`.be-menu [data-row]`) →
+  a section → a card → `#beDone`. Changes land in `localStorage.trr_v1_*`, with Undo.
   Inline panel: card → "📖 Progress" → `#lp-page-<bookId>` → 💾 Save.
 - **Service worker:** load → wait ~2s → reload (now controlled) →
   `ctx.setOffline(true)` → reload should still render. Page is network-first,

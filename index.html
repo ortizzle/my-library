@@ -261,7 +261,6 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .yn-word{display:block;width:100%;min-height:48px;padding:.55rem .75rem;border:1px solid var(--parchment-dark);border-radius:10px;background:var(--parchment);text-align:left;cursor:pointer;font-family:'Lora',serif;color:var(--ink)}
 .yn-word b{display:block;font-family:'Playfair Display',serif;font-size:1rem}
 .yn-word span{display:block;font-size:.88rem;color:var(--ink-light);line-height:1.4;margin-top:.1rem}
-.ph-src{font-size:.85rem;color:var(--gold);font-family:'Playfair Display',serif;white-space:nowrap;min-width:1.1rem;text-align:center}
 .log-pace{font-size:.8rem;color:var(--ink-light);font-style:italic;margin-top:.15rem;line-height:1.35}
 .log-when{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
 .log-when button{flex:1;min-height:48px;padding:0 .4rem;border:1px solid var(--parchment-dark);border-radius:24px;background:none;color:var(--ink-light);font-family:'Lora',serif;font-size:.9rem;cursor:pointer;white-space:nowrap}
@@ -427,10 +426,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .journal-add textarea:focus{border-color:var(--burgundy)}
 
 /* LOAN HISTORY */
-.loan-history-wrap{margin-top:.52rem;padding-top:.52rem;border-top:1px dashed var(--parchment-dark)}
-.loan-history-wrap>h4{font-family:'Playfair Display',serif;font-size:.89rem;color:var(--ink-light);margin-bottom:.42rem;display:flex;align-items:center;justify-content:space-between}
-.loan-add-form{background:var(--parchment);border:1px dashed var(--parchment-dark);border-radius:6px;padding:.62rem .78rem;margin-bottom:.42rem}
-.loan-add-form h5{font-family:'Playfair Display',serif;font-size:.85rem;margin-bottom:.48rem;color:var(--ink-light)}
 
 /* MIND MAPS */
 #mindmapView{position:fixed;inset:0;z-index:8350;background:var(--parchment);display:flex;flex-direction:column}
@@ -501,7 +496,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .dd-btn.ghost{background:transparent;color:var(--burgundy);border:1.5px solid var(--burgundy)}
 .dd-ta{width:100%;min-height:96px;border-radius:12px;border:1.5px solid var(--parchment-dark);padding:.6rem .8rem;font:inherit;font-size:1rem;background:#fff;box-sizing:border-box}
 .dd-foot{font-size:.85rem;color:var(--ink-faint);margin:.7rem 0 0}
-.fg.final-review textarea,.fg.final-review textarea:focus{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(184,144,47,.18);min-height:8rem}
 .final-review-tip{font-family:'Playfair Display',serif;font-weight:700;color:var(--burgundy);margin-bottom:.35rem}
 .mm-pills{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1rem 1rem .4rem}
 .mm-pills .mm-tlbtn{margin:0}
@@ -624,7 +618,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .mm-tl li::before{content:counter(beat);position:absolute;left:-2.05rem;top:0;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #fffaf2}
 .mm-tl b{display:block;font-family:'Playfair Display',serif;font-size:1.02rem}
 .mm-tl span{display:block;line-height:1.5;font-size:.94rem;color:var(--ink-light);margin-top:.1rem}
-.mm-open{width:100%;min-height:48px;justify-content:center;margin-bottom:.88rem;font-size:1rem}
 
 /* VOCABULARY */
 .voc-btn{min-height:48px}
@@ -985,15 +978,9 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .modal-body{flex:1;overflow-y:auto;padding:0 1.6rem 1rem}
 .modal-hdr{padding:1.4rem 1.6rem .9rem;flex-shrink:0}
 .modal-foot{flex-shrink:0;margin-top:0;padding:0.8rem 1.6rem 1.2rem}
-.modal-tabs{display:flex;border-bottom:2px solid var(--parchment-dark);flex-shrink:0;padding:0 1.6rem;background:var(--cream);overflow-x:auto;scrollbar-width:none}
-.modal-tabs::-webkit-scrollbar{display:none}
-.modal-tab{padding:.52rem 1rem;font-family:'IM Fell English SC',serif;font-size:.79rem;letter-spacing:.06em;color:var(--ink-faint);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .15s;white-space:nowrap;user-select:none}
-.modal-tab:hover{color:var(--ink)}.modal-tab.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
-.modal-tab-panel{display:none;padding-top:.9rem}.modal-tab-panel.active{display:block}
+.modal-tab-panel{padding-top:.9rem}
 /* Add mode: hide tabs, stack all panels */
-#bookModal .modal.add-mode .modal-tabs{display:none}
-#bookModal .modal.add-mode .modal-tab-panel{display:block}
-#bookModal .modal.add-mode .modal-tab-panel+.modal-tab-panel{border-top:2px dashed var(--parchment-dark);padding-top:.9rem;margin-top:.4rem}
+#bookModal .modal-tab-panel+.modal-tab-panel{border-top:2px dashed var(--parchment-dark);padding-top:.9rem;margin-top:.4rem}
 /* Title search results */
 .title-search-results{background:var(--cream);border:1px solid var(--parchment-dark);border-radius:6px;overflow:hidden;margin-bottom:.6rem;box-shadow:0 4px 12px var(--shadow)}
 @keyframes su{from{transform:translateY(15px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -1105,6 +1092,70 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .hint{font-size:.79rem;color:var(--ink-faint);font-style:italic;margin-top:.28rem;line-height:1.46}
 
 /* LOANED */
+/* The book editor: a menu of what is known, then one screen per thing */
+#bookEdit{position:fixed;inset:0;z-index:8320;background:var(--parchment);overflow-y:auto;overscroll-behavior:contain;color:var(--ink);font-family:'Lora',serif;font-size:1rem;line-height:1.5}
+#bookEdit>*{max-width:640px;margin-inline:auto}
+#bookEdit h2,#bookEdit h3{font-family:'Playfair Display',serif}#bookEdit h2:focus{outline:none}
+#bookEdit button{font-family:'Lora',serif;cursor:pointer}
+#bookEdit :is(button,a):focus-visible{outline:3px solid var(--gold-lt);outline-offset:-3px}
+.be-top{display:grid;grid-template-columns:78px minmax(0,1fr) 48px;gap:1rem;align-items:center;padding:1.25rem .5rem 1.25rem 1rem;background:#0f1a2e;color:var(--parchment)}
+.be-top h2{font-size:1.45rem;line-height:1.15;font-weight:700;overflow-wrap:anywhere}.be-top p{margin-top:.25rem;color:#cfd3dc}
+.be-cover{width:78px;height:117px;object-fit:cover;border-radius:4px;box-shadow:0 5px 14px rgba(0,0,0,.45);padding:.5rem .4rem;color:#fff;font:700 .78rem/1.15 'Playfair Display',serif;overflow:hidden}
+img.be-cover{padding:0}.be-cover-lg{display:block;width:120px;height:180px;margin:0 auto;box-shadow:0 6px 18px var(--shadow-deep)}
+.be-x{align-self:start;width:48px;height:48px;border:0;background:none;color:inherit;font-size:1.2rem}
+.be-menu{list-style:none;background:var(--cream);padding-bottom:env(safe-area-inset-bottom,0)}
+.be-menu li{border-bottom:1px solid var(--line)}
+.be-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:.6rem;align-items:center;width:100%;min-height:66px;padding:.6rem 1rem;border:0;background:none;color:var(--ink);text-align:left;font-size:1rem}
+.be-row>b{font:600 1.05rem/1.2 'Playfair Display',serif}
+button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:active{background:var(--parchment-mid)}
+.be-row-v{color:var(--ink-light);line-height:1.35;overflow-wrap:anywhere}.be-none .be-row-v{color:#626b80;font-style:italic}
+.be-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.be-add{min-height:48px;padding:0 .9rem;margin-right:-.4rem;border:1px solid var(--parchment-dark);border-radius:24px;background:var(--parchment);color:var(--burgundy);font-size:.95rem;font-weight:600;white-space:nowrap}
+.be-rate{grid-template-columns:104px minmax(0,1fr);padding-right:.4rem}
+.be-stars{display:flex}.be-star{width:46px;height:48px;padding:0;border:0;background:none;color:#cdc7b8;font-size:1.75rem;line-height:1}.be-star.on{color:#b8860b}
+.be-bar-t{display:block;height:6px;margin-top:.4rem;border-radius:3px;background:var(--parchment-dark);overflow:hidden}.be-bar-t i{display:block;height:100%;background:var(--gold-lt)}
+.be-bar{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;min-height:62px;padding:.4rem 1rem .4rem .2rem;background:#0f1a2e;color:var(--parchment)}
+.be-bar h2{font-size:1.28rem;font-weight:700;line-height:1.2}.be-bar p{font-size:.88rem;color:#cfd3dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.be-back{height:48px;border:0;background:none;color:inherit;font-size:1.9rem;line-height:1}
+.be-body{padding:1.1rem 1rem 7rem}.be-body>*+*{margin-top:1rem}
+.be-h{font-size:1.12rem;font-weight:600;margin-top:1.8rem!important}
+.be-hint{font-size:.94rem;color:#626b80}
+.be-wide{display:flex;justify-content:center;width:100%;min-height:50px;font-size:1rem}
+.be-pick{border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}
+.be-pick button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 1rem;border:0;background:none;color:var(--ink);font-size:1rem}
+.be-pick button+button{border-top:1px solid var(--line)}.be-pick [aria-pressed=true]{background:var(--burgundy);color:#fff}.be-pick [aria-pressed=true]::after{content:'✓'}
+.be-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.be-chip{min-height:48px;padding:0 1rem;border:1px solid #b9b3a3;border-radius:24px;background:var(--cream);color:var(--ink);font-size:1rem}
+.be-chip[aria-pressed=true]{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.be-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:start;width:100%;min-height:64px;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);text-align:left}
+.be-card-t{display:grid;gap:.2rem}.be-card-k{display:block;font-size:.9rem;color:#626b80}.be-card-v{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.be-fact+.be-fact{margin-top:.55rem}.be-prose{white-space:pre-wrap;line-height:1.65}
+.be-pen{color:var(--burgundy);font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9fb0cc}
+.be-form{padding:1rem;border:2px solid var(--burgundy);border-radius:12px;background:#fff}.be-form>*+*{margin-top:.9rem}.be-stack{display:grid;gap:.9rem}.be-form-h{font-size:1.1rem}
+.be-field{display:block}.be-field>span{display:block;margin-bottom:.25rem;font-size:.94rem;color:var(--ink-light)}
+.be-form :is(input,textarea,select){display:block;width:100%;min-height:50px;padding:.6rem .75rem;border:1px solid #b9b3a3;border-radius:10px;background:var(--cream);color:var(--ink);font:1rem/1.5 'Lora',serif}
+.be-form textarea{resize:vertical}.be-form :is(input,textarea,select):focus{outline:3px solid var(--gold-lt);outline-offset:0}
+.be-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.75rem;align-items:end}
+.be-foot{display:flex;align-items:center;gap:1rem}.be-done{margin-left:auto;min-height:50px;padding:0 1.5rem;font-size:1rem}
+.be-del{min-height:48px;padding:0;border:0;background:none;color:#a8342b;font-size:.98rem;text-decoration:underline;text-underline-offset:3px}
+.be-now p{font:700 1.75rem/1.15 'Playfair Display',serif}.be-now .be-bar-t{height:8px;margin-top:.6rem}
+.be-list{border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}.be-list>.be-form{border-radius:11px}
+.be-sess{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.1rem .9rem;align-items:baseline;width:100%;min-height:52px;padding:.7rem 1rem;border:0;background:none;color:var(--ink);text-align:left;font-size:1rem}
+.be-sess.first:not(:first-child){border-top:1px solid var(--line)}.be-day{font-weight:600}.be-sub{grid-column:1/-1;font-size:.92rem;color:#626b80}
+.be-check{padding:1rem;border:1px solid var(--gold);border-radius:12px;background:#fef6d8}.be-check .btn{min-height:48px;margin-top:.7rem;font-size:1rem}
+.be-hit{display:grid;grid-template-columns:40px minmax(0,1fr);gap:.8rem;align-items:center;width:100%;min-height:72px;padding:.5rem .75rem;border:0;background:none;color:var(--ink);text-align:left;font-size:.95rem}
+.be-hit+.be-hit{border-top:1px solid var(--line)}.be-hit :is(img,.be-hit-no){width:40px;height:58px;object-fit:cover;border-radius:3px;background:var(--parchment-dark)}.be-hit b{display:block;font:600 1rem/1.25 'Playfair Display',serif}
+#bookEdit .journal-entry{padding:.5rem .4rem .85rem 1rem;border-radius:12px;border-color:var(--line);margin-bottom:.7rem}
+#bookEdit .journal-entry-date{font:.92rem 'Lora',serif;letter-spacing:0;color:#626b80}
+#bookEdit .journal-entry-text{font-size:1.02rem;line-height:1.6;font-style:normal;color:var(--ink);padding-right:.6rem;overflow-wrap:anywhere}
+#bookEdit .entry-edit{font-size:.95rem;min-height:48px}
+#bookEdit .journal-entry-del{width:44px;height:48px;color:#626b80;font-size:1rem}
+#bookEdit .voc-book-row{flex-direction:column;align-items:flex-start;gap:.1rem;padding:.75rem 1rem;border-radius:12px;margin-bottom:.6rem}
+#bookEdit .voc-book-row .voc-word{font-size:1.1rem}#bookEdit .voc-book-row span:last-child{font-size:1rem;line-height:1.5;white-space:normal;text-align:left}
+#bookEdit .lcard .be-form{border-radius:0;background:#fffaf0}
+.lh-open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:baseline;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left}
+.lh-open .lh-dates,.lh-open .lcard-note{grid-column:1/-1}.lh-row .lcard-back{margin-top:.7rem;font-size:1rem}
+@media(max-width:380px){.be-row,.be-rate{grid-template-columns:88px minmax(0,1fr) auto}.be-rate{grid-template-columns:88px minmax(0,1fr)}.be-star{width:42px}}
 /* Loaned out: a library checkout card per borrower */
 .loan-cards{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start;padding-bottom:5.5rem}
 .loan-cards>*{min-width:0}
@@ -1129,11 +1180,9 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .lh-row+.lh-row{border-top:1px solid #b9cbd8}
 .lh-dates{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.35rem;font-family:'Lora',serif;font-size:.8rem;color:#6f6345}
 .lh-when .lcard-k{margin-bottom:.15rem}
-.lh-acts{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
-.lh-remove{margin-left:auto;min-height:48px;padding:0 .4rem;border:0;background:none;color:#6f6345;font-family:'Lora',serif;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* TOAST */
-.toast-wrap{position:fixed;bottom:5.8rem;right:1.28rem;z-index:200;display:flex;flex-direction:column;gap:.38rem;pointer-events:none}
+.toast-wrap{position:fixed;bottom:5.8rem;right:1.28rem;z-index:9600;display:flex;flex-direction:column;gap:.38rem;pointer-events:none}
 .toast{background:var(--ink);color:var(--parchment);padding:.48rem .9rem;border-radius:var(--r-sm);font-family:'Lora',serif;font-size:.82rem;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:ti .24s ease,toa .24s ease 2.5s forwards;max-width:268px;line-height:1.4;pointer-events:auto}
 .toast.ok{border-left:3px solid var(--gold)}.toast.err{border-left:3px solid var(--burg-lt)}
 @keyframes ti{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -1157,15 +1206,12 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
   input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:1rem!important}
   .brand h1{font-size:1.24rem!important}.brand-sub{display:none}
   .streak-pill{font-size:.86rem;padding:0 .7rem}
-  .modal-tab{padding:.52rem .42rem;font-size:.74rem}
-  .modal-tabs{padding:0 .8rem}
   .journal-section h4{flex-wrap:wrap;gap:.1rem .5rem}
   /* Editors: narrower side margins, so a 13-digit ISBN and the lookup
      buttons fit on one line. */
   .modal-body{padding:0 1rem 1rem}
   .modal-hdr{padding:1.1rem 1rem .7rem}
   .modal-foot{padding:.7rem 1rem 1rem}
-  .modal-tabs{padding:0 .5rem}
   .isbn-bar{padding:.6rem .6rem}
   .lk-row input{padding-left:.55rem!important;padding-right:.4rem!important}
   .lk-btn{padding:0 .7rem}
@@ -1446,21 +1492,14 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 <div class="modal modal-wide">
 
   <div class="modal-hdr">
-    <h2 class="modal-title" id="modalTitle">Add a Book</h2>
+    <h2 class="modal-title" id="modalTitle">Add to Library</h2>
     <button class="modal-close" onclick="closeM('bookModal')">✕</button>
-  </div>
-
-  <!-- TAB BAR -->
-  <div class="modal-tabs">
-    <button class="modal-tab active" data-tab="details" onclick="switchModalTab('details')">📖 Book Details</button>
-    <button class="modal-tab" data-tab="reading" onclick="switchModalTab('reading')">📊 My Reading</button>
-    <button class="modal-tab" data-tab="location" onclick="switchModalTab('location')">📍 Location</button>
   </div>
 
   <div class="modal-body">
 
     <!-- ── TAB 1: BOOK DETAILS ── -->
-    <div class="modal-tab-panel active" data-panel="details">
+    <div class="modal-tab-panel" data-panel="details">
       <div class="fg">
         <label>Item Type</label>
         <div style="display:flex;gap:.35rem">
@@ -1590,29 +1629,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
             <input type="number" id="progAudioPct" placeholder="e.g. 45" min="0" max="100" style="max-width:120px">
           </div>
         </div>
-        <div id="progHistoryEdit" style="margin-top:.65rem"></div>
-      </div>
-      <div id="journalSection" style="display:none">
-        <div class="journal-section">
-          <h4>Reading Journal <span style="font-size:.79rem;font-family:'Lora',serif;font-weight:400;font-style:italic;color:var(--ink-faint)">(timestamped session notes)</span></h4>
-          <div id="journalEntries"></div>
-          <div class="journal-add">
-            <textarea id="journalNewEntry" placeholder="Add a journal note for today's reading session…"></textarea>
-            <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" id="hlOpenBtn">📷 From a page</button>
-              <button class="btn btn-teal btn-sm" onclick="addJournalEntry()">＋ Add Note</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="mmOpenWrap" style="display:none">
-        <button type="button" class="btn btn-primary mm-open" id="mmOpenBtn">🧠 Make a mind map</button>
-      </div>
-      <div id="vocabSection" style="display:none">
-        <div class="journal-section">
-          <h4>Vocabulary <button type="button" class="btn btn-secondary btn-sm" id="vocabBookAdd">＋ Add a word</button></h4>
-          <div id="vocabBookList"></div>
-        </div>
       </div>
     </div><!-- /reading -->
 
@@ -1632,30 +1648,11 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
           <input type="text" id="bLocationShelf" placeholder="Shelf / section (optional)" style="flex:1;min-width:140px;padding:.38rem .72rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.87rem">
         </div>
       </div>
-      <div id="loanHistorySection" style="display:none">
-        <div class="loan-history-wrap">
-          <h4>📤 Loan History <button class="btn btn-xs btn-primary" onclick="showAddLoanForm()">＋ Add Loan</button></h4>
-          <div id="loanAddForm" class="loan-add-form" style="display:none">
-            <h5>New Loan</h5>
-            <div class="row2">
-              <div class="fg"><label>Loaned to</label><input type="text" id="newLoanTo" placeholder="Name"></div>
-              <div class="fg"><label>Date out</label><input type="date" id="newLoanDate"></div>
-            </div>
-            <div class="fg"><label>Note</label><input type="text" id="newLoanNote" placeholder="Reminder…"></div>
-            <div style="display:flex;gap:.4rem;margin-top:.33rem">
-              <button class="btn btn-primary btn-sm" onclick="addLoan()">Add</button>
-              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('loanAddForm').style.display='none'">Cancel</button>
-            </div>
-          </div>
-          <div id="loanEntriesList"></div>
-        </div>
-      </div>
     </div><!-- /location -->
 
   </div><!-- /modal-body -->
 
-  <div class="modal-foot" style="justify-content:space-between">
-    <button class="btn btn-secondary" id="deleteBookBtn" style="color:var(--burgundy);display:none" onclick="deleteBookFromModal()">🗑 Delete</button>
+  <div class="modal-foot">
     <div style="display:flex;gap:.55rem">
       <button class="btn btn-secondary" onclick="closeM('bookModal')">Cancel</button>
       <button class="btn btn-primary" onclick="saveBook()">Save Book</button>
@@ -2490,7 +2487,7 @@ let _mmAutoTimer=null,_mmAutoRunning=false,_mmAutoStop='';
 // ══════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════
-let editId=null,curRating=0,curDiscId=null,discQs=[];
+let curRating=0,curDiscId=null,discQs=[];
 let editCopies={},activeLists=new Set();
 let curItemType='book';
 let filters={status:'all',list:null,fmt:null,type:null,genre:null,room:null};
@@ -2687,7 +2684,7 @@ function wishlistCard(b){
   const coverHtml=coverUrl
     ?`<img class="cover-thumb" src="${esc(coverUrl)}" alt="" onerror="this.style.display='none'">`
     :`<div class="cover-ph" style="background:${grad};align-items:flex-end;padding:8px 7px"><span style="font-family:'Playfair Display',serif;font-size:8px;line-height:1.35;color:rgba(255,255,255,.82)">${esc(b.title)}</span></div>`;
-  return `<div class="book-card bc-wishlist card-has-cover" style="cursor:pointer" onclick="openEditModal('${b.id}')">
+  return `<div class="book-card bc-wishlist card-has-cover" style="cursor:pointer" onclick="openBookEdit('${b.id}')">
     ${coverHtml}
     <div class="badge-row"><span class="badge b-wishlist">🌿 Wishlist</span></div>
     <div class="book-title">${esc(b.title)}</div>
@@ -2696,7 +2693,7 @@ function wishlistCard(b){
     ${b.notes?`<div class="book-review">${esc(b.notes)}</div>`:''}
     <div style="margin-top:auto;padding-top:.55rem;display:flex;gap:.4rem;flex-wrap:wrap" onclick="event.stopPropagation()">
       <button class="btn btn-sage btn-sm" onclick="moveToLibrary('${b.id}')">📚 Move to Library</button>
-      <button class="btn btn-secondary btn-sm" onclick="openEditModal('${b.id}')">✏︎ Edit</button>
+      <button class="btn btn-secondary btn-sm" onclick="openBookEdit('${b.id}')">✏︎ Edit</button>
     </div>
   </div>`;
 }
@@ -2869,90 +2866,17 @@ function setItemType(type){
 }
 
 function openAddModal(){
-  editId=null;curRating=0;editCopies={};copyOther=new Set();activeLists=new Set();pendingCoverUrl='';
-  clearFinalReview();
-  document.getElementById('modalTitle').textContent='Add to Library';
-  document.getElementById('loanHistorySection').style.display='none';
-  document.getElementById('journalSection').style.display='none';
-  document.getElementById('vocabSection').style.display='none';
-  document.getElementById('mmOpenWrap').style.display='none';
-  document.getElementById('deleteBookBtn').style.display='none';
-  document.querySelector('#bookModal .modal').classList.add('add-mode');
-  setItemType('book');clearForm();updateRoomsDatalist();switchModalTab('details');
+  curRating=0;editCopies={};copyOther=new Set();activeLists=new Set();pendingCoverUrl='';
+  setItemType('book');clearForm();updateRoomsDatalist();
+  document.querySelector('#bookModal .modal-body').scrollTop=0;
   document.getElementById('bookModal').style.display='flex';
   setTimeout(()=>document.getElementById('titleSearchInput').focus(),60);
 }
 
-function openEditModal(id){
-  const b=books.find(x=>x.id===id);if(!b)return;
-  clearFinalReview();
-  editId=id;curRating=b.rating||0;
-  editCopies=JSON.parse(JSON.stringify(bookCopies(b)));copyOther=new Set();activeLists=new Set(b.lists||[]);
-  pendingCoverUrl=coversDB[id]||'';
-  curItemType=b.itemType||'book';
-  document.getElementById('modalTitle').textContent='Edit';
-  document.getElementById('deleteBookBtn').style.display='inline-flex';
-  document.querySelector('#bookModal .modal').classList.remove('add-mode');
-  setItemType(curItemType);switchModalTab('details');
-
-  document.getElementById('isbnInput').value=b.isbn||'';
-  setIsbnStatus('ISBN lookup available if you want to refresh details.','');
-  showDupNotice(null);
-  document.getElementById('bTitle').value=b.title;
-  document.getElementById('bAuthor').value=b.author;
-  document.getElementById('bGenre').value=b.genre||'';
-  document.getElementById('bStatus').value=b.status;
-  document.getElementById('bDate').value=b.date||'';
-  document.getElementById('bStartDate').value=b.startDate||'';
-  document.getElementById('bYearOnly').value=b.yearOnly||'';
-  document.getElementById('chkYearOnly').checked=!!b.yearOnly;
-  document.getElementById('bNotes').value=b.notes||'';
-  document.getElementById('bPublication').value=b.publication||'';
-  document.getElementById('bWordCount').value=b.wordCount||'';
-  document.getElementById('bArticleUrl').value=b.articleUrl||'';
-  document.getElementById('coverUrlInput').value=coversDB[id]||'';
-  coversDB[id]?setCoverPreview(coversDB[id]):setCoverPreview(null);
-  document.getElementById('bLocationRoom').value=b.location?.room||'';
-  document.getElementById('bLocationShelf').value=b.location?.shelf||'';
-  updateRoomsDatalist();
-
-  const prog=progressDB[id]||[];
-  const lastPage=prog.slice().reverse().find(e=>e.type==='pages');
-  const lastAudio=prog.slice().reverse().find(e=>e.type==='audio');
-  const stickyPageTotal=Math.max(0,...prog.filter(e=>e.type==='pages'&&e.total).map(e=>e.total));
-  // Populate pages
-  if(lastPage||stickyPageTotal){
-    document.getElementById('progCurPage').value=lastPage?lastPage.cur:'';
-    document.getElementById('progTotalPage').value=stickyPageTotal||'';
-  }
-  // Populate audio percent (legacy minute entries convert to a percent)
-  document.getElementById('progAudioPct').value=audioPctOf(lastAudio)??'';
-  // Set active tab to whichever was logged most recently
-  const lastEntry=prog[prog.length-1];
-  if(lastEntry?.type==='audio') setProgType('audio',null);
-  else setProgType('pages',null);
-
-  toggleYearOnly();updateFmtChips();updateListChips();updateRatingDisplay(curRating);handleStatusChange();
-  // If book has a finish date, always show it regardless of current status
-  if(b.date&&document.getElementById('dateFinishedWrap')){
-    document.getElementById('dateFinishedWrap').style.display='block';
-    document.getElementById('datesSection').style.display='grid';
-    const lbl=document.getElementById('dateFinishedLabel');
-    if(lbl&&b.status==='reading') lbl.textContent='Date Finished';
-  }
-  // (shown by updateFmtChips when there's an owned print copy or loans on record)
-  document.getElementById('journalSection').style.display='block';
-  document.getElementById('vocabSection').style.display='block';
-  document.getElementById('loanAddForm').style.display='none';
-  document.getElementById('newLoanDate').value=localDateStr();
-  renderLoanEntries(id);renderJournalEntries(id);renderProgHistoryEdit(id);renderBookVocab(id);refreshMindmapButton(b);
-  document.getElementById('bookModal').style.display='flex';
-}
 
 function clearForm(){
   ['bTitle','bAuthor','bNotes','isbnInput','titleSearchInput','progCurPage','progTotalPage','progAudioPct','bStartDate','bDate','bYearOnly','coverUrlInput','bPublication','bWordCount','bArticleUrl','bLocationRoom','bLocationShelf'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   const tsr=document.getElementById('titleSearchResults');if(tsr)tsr.style.display='none';
-  const phe=document.getElementById('progHistoryEdit');if(phe)phe.innerHTML='';
   updateRoomsDatalist();
   document.getElementById('bGenre').value='';document.getElementById('bStatus').value='unread';
   document.getElementById('chkYearOnly').checked=false;
@@ -2963,15 +2887,8 @@ function clearForm(){
 
 function closeM(id){
   document.getElementById(id).style.display='none';
-  if(id==='bookModal'){document.getElementById(id).style.zIndex='';if(bookHomeOpen())renderBookHome();}
 }
 function ovc(e,id){if(e.target===e.currentTarget)closeM(id);}
-function switchModalTab(n){
-  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===n));
-  document.querySelectorAll('.modal-tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===n));
-  // Reset scroll position of the modal body
-  const body=document.querySelector('#bookModal .modal-body');if(body)body.scrollTop=0;
-}
 
 function handleStatusChange(){
   const s=document.getElementById('bStatus').value;
@@ -3084,11 +3001,8 @@ function updateFmtChips(){
   }));
   // Shelf location and lending out are about a print copy you own.
   const printOwned=!!(editCopies.physical&&editCopies.physical.how!=='borrowed'); // unanswered saves as owned
-  const b=editId&&books.find(x=>x.id===editId);
   const hasLoc=!!(document.getElementById('bLocationRoom').value||document.getElementById('bLocationShelf').value);
   document.getElementById('locationSection').style.display=printOwned||hasLoc?'':'none';
-  const loans=document.getElementById('loanHistorySection');
-  if(loans)loans.style.display=editId&&(printOwned||(b&&(b.loans||[]).length))?'block':'none';
 }
 function toggleListChip(el){
   const l=el.dataset.list;
@@ -3412,7 +3326,7 @@ let _hl=null; // {bookId, bitmap, scale, dispW, dispH, box, cropUrl}
 
 function initHighlights(){
   const $=id=>document.getElementById(id);
-  $('hlOpenBtn').addEventListener('click',()=>{if(editId)openHighlight(editId);});
+
   $('hlClose').addEventListener('click',()=>closeHighlight());
   $('hlTakeBtn').addEventListener('click',()=>$('hlCamera').click());
   $('hlChooseBtn').addEventListener('click',()=>$('hlFile').click());
@@ -3742,8 +3656,8 @@ function storeHighlight(){
   _hlMoved=advancePageFrom(id,page,'highlight',entry.date);
   const marked=!_hlMoved&&markReadToday(id,'highlight',entry.date);
   logDay(entry.date);updateHdrStreak();
-  if(editId===id)renderJournalEntries(id);
-  if(_hlMoved||marked){renderLogSession();if(editId===id)renderProgHistoryEdit(id);}
+  if(_hlMoved||marked)renderLogSession();
+  refreshBookEdit(id);
   renderLibrary(); // the cards bake in recent entries; the Library tab doesn't redraw them
   return true;
 }
@@ -4122,7 +4036,7 @@ function plural(n,w){return `${n} ${w}${n===1?'':'s'}`;}
 // Re-render whatever vocabulary is on screen (after a sync pull or import).
 function refreshVocabViews(){
   if(document.getElementById('view-vocab').classList.contains('active'))renderVocab();
-  if(editId&&document.getElementById('bookModal').style.display!=='none')renderBookVocab(editId);
+  if(_be)refreshBookEdit(_be.id);
 }
 function vocabChanged(){
   refreshVocabViews();
@@ -4139,7 +4053,6 @@ function initVocab(){
   $('vocabBackBtn').addEventListener('click',()=>showView('lists'));
   $('vocabAddBtn').addEventListener('click',()=>openVocabWord(null,null));
   $('vocabSearch').addEventListener('input',renderVocabList);
-  $('vocabBookAdd').addEventListener('click',()=>{if(editId)openVocabWord(null,editId);});
   $('vocabModalClose').addEventListener('click',cancelVocabWord);
   $('vocabCancelBtn').addEventListener('click',cancelVocabWord);
   $('vocabModal').addEventListener('click',e=>{if(e.target.id==='vocabModal')cancelVocabWord();});
@@ -4606,9 +4519,9 @@ async function fillPronunciations(btn,auto=false){
   vocabChanged();
 }
 
-// Words in the book editor's Reading tab.
+// The words of one book, in its editor.
 function renderBookVocab(bookId){
-  const box=document.getElementById('vocabBookList');
+  const box=document.getElementById('vocabBookList');if(!box)return;
   const list=vocabDB.filter(w=>w.bookId===bookId).sort((a,b)=>a.word.localeCompare(b.word));
   if(!list.length){box.replaceChildren(vEl('p','journal-entry-text','No words saved from this book yet.'));return;}
   box.replaceChildren(...list.map(w=>{
@@ -4948,52 +4861,33 @@ function showVocabSummary(){
   document.getElementById('vqBody').replaceChildren(box);
 }
 
-function addJournalEntry(){
-  const text=document.getElementById('journalNewEntry').value.trim();
-  if(!text){toast('Write something first.','err');return;}
-  if(!editId)return;
-  const now=new Date();
-  const time=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
-  if(!journalDB[editId])journalDB[editId]=[];
-  journalDB[editId].push({date:localDateStr(now),time,text});
-  save(SK.journal,journalDB);
-  document.getElementById('journalNewEntry').value='';
-  renderJournalEntries(editId);
-  renderLibrary();
-  logDay(localDateStr(now));
-  updateHdrStreak();
-  toast('Journal note saved!','ok');
-}
 
-// The lists the delete buttons were rendered from. A sync pull can re-sort the
-// live arrays while a list is on screen, so a delete looks up the entry the
-// user actually saw rather than trusting a position that may have moved.
-const _shownEntries={};
-function takeShownEntry(kind,bookId,idx){
-  const shown=(_shownEntries[kind+'|'+bookId]||[])[idx];
-  const db=kind==='j'?journalDB:progressDB;
-  const list=db[bookId]||[];
-  const at=shown?list.findIndex(e=>entryKey(e)===entryKey(shown)):-1;
-  return at<0?null:list.splice(at,1)[0];
+// By what the entry says, not where it stood: a sync can re-sort the list while
+// it is on screen.
+function takeEntry(kind,db,bookId,key){
+  const list=db[bookId]||[],i=list.findIndex(e=>entryKey(e)===key);
+  if(i<0)return false;
+  tombstoneEntries(kind,bookId,list.splice(i,1));
+  return true;
 }
-
-function deleteJournalEntry(bookId,idx){
-  const gone=takeShownEntry('j',bookId,idx);
-  if(gone){tombstoneEntries('j',bookId,[gone]);save(SK.journal,journalDB);renderLibrary();}
-  renderJournalEntries(bookId);
+function deleteJournalEntry(bookId,key){
+  withEntryUndo(bookId,()=>{
+    if(!takeEntry('j',journalDB,bookId,key)){toast('That entry has changed — open it again.','err');return null;}
+    save(SK.journal,journalDB);
+    return 'Entry removed';
+  });
+  refreshEntryViews(bookId);
 }
 
 function renderJournalEntries(bookId){
   const entries=journalDB[bookId]||[];
-  _shownEntries['j|'+bookId]=entries.slice();
-  const el=document.getElementById('journalEntries');
+  const el=document.getElementById('journalEntries');if(!el)return;
   if(!entries.length){el.innerHTML=`<p style="font-size:.83rem;color:var(--ink-faint);font-style:italic;padding:.25rem 0">No journal entries yet.</p>`;return;}
-  el.innerHTML=[...entries].reverse().map((e,ri)=>{
-    const idx=entries.length-1-ri;
+  el.innerHTML=[...entries].reverse().map(e=>{
     return `<div class="journal-entry">
       <div class="journal-entry-head">
         <span class="journal-entry-date">${fmtDate(e.date)}${e.time?` · ${e.time}`:''}${journalTag(e)}</span>
-        <span class="je-acts">${entryEditHtml(bookId,e)}<button class="journal-entry-del" onclick="deleteJournalEntry('${bookId}',${idx})">✕</button></span>
+        <span class="je-acts">${entryEditHtml(bookId,e)}<button type="button" class="journal-entry-del" data-book="${esc(bookId)}" data-key="${esc(entryKey(e))}" aria-label="Delete this entry">✕</button></span>
       </div>
       <div class="journal-entry-text">${journalBodyHtml(e)}</div>
       ${hlWordsButton(bookId,e)}
@@ -5069,8 +4963,7 @@ function refreshEntryViews(bookId){
     for(const id of open)toggleJournalSection(id);
   }
   if(bookHomeOpen())renderBookHome();
-  const bm=document.getElementById('bookModal');
-  if(bm&&bm.style.display!=='none'&&editId===bookId)renderJournalEntries(bookId);
+  refreshBookEdit(bookId);
   renderLibrary();
 }
 
@@ -5132,62 +5025,717 @@ function openEntryEditor(bookId,key){
 document.addEventListener('click',ev=>{
   const btn=ev.target&&ev.target.closest&&ev.target.closest('.entry-edit');
   if(btn)openEntryEditor(btn.dataset.book,btn.dataset.key);
+  const del=ev.target&&ev.target.closest&&ev.target.closest('.journal-entry-del');
+  if(del)deleteJournalEntry(del.dataset.book,del.dataset.key);
 });
 
 // ══════════════════════════════════════════
 // LOAN LOG
 // ══════════════════════════════════════════
-function showAddLoanForm(){document.getElementById('loanAddForm').style.display='block';document.getElementById('newLoanTo').focus();}
 
-function addLoan(){
-  const to=document.getElementById('newLoanTo').value.trim();
-  const date=document.getElementById('newLoanDate').value;
-  const note=document.getElementById('newLoanNote').value.trim();
-  if(!to){toast('Enter a name.','err');return;}
-  const b=books.find(x=>x.id===editId);if(!b)return;
-  if(!b.loans)b.loans=[];
-  b.loans.push({to,date,note,returnedDate:''});
-  saveBooks(b);renderLoanEntries(editId);
-  document.getElementById('newLoanTo').value='';document.getElementById('newLoanNote').value='';
-  document.getElementById('loanAddForm').style.display='none';
-  toast('Loan logged!','ok');
-}
 
 function markLoanReturned(bookId,loanIdx){
   const b=books.find(x=>x.id===bookId);if(!b||!b.loans)return;
   const loan=b.loans[loanIdx];if(!loan)return;
-  const show=()=>{saveBooks(b);if(editId===bookId)renderLoanEntries(bookId);renderLibrary();renderLoaned();renderLists();};
+  const show=()=>{saveBooks(b);refreshBookEdit(bookId);renderLibrary();renderLoaned();renderLists();};
   loan.returnedDate=localDateStr();show();
   toastUndo(`${ddShort(b.title)} is back`,()=>{
     // A sync may have replaced the records meanwhile: find this loan again.
     const now=books.find(x=>x.id===bookId),l=now&&(now.loans||[]).find(x=>x.to===loan.to&&x.date===loan.date&&x.returnedDate);
     if(!l)return;
-    l.returnedDate='';saveBooks(now);if(editId===bookId)renderLoanEntries(bookId);renderLibrary();renderLoaned();renderLists();
+    l.returnedDate='';saveBooks(now);refreshBookEdit(bookId);renderLibrary();renderLoaned();renderLists();
   });
 }
 
-async function deleteLoan(bookId,loanIdx){
-  const b=books.find(x=>x.id===bookId);if(!b||!b.loans)return;
-  if(!await appAsk({title:'Remove this loan record?',ok:'Remove',danger:true}))return;
-  b.loans.splice(loanIdx,1);saveBooks(b);renderLoanEntries(bookId);
+
+
+// ══════════════════════════════════════════
+// THE BOOK EDITOR
+// ══════════════════════════════════════════
+// A short menu of what is known about a book. A line with something behind it
+// opens a screen that reads first and edits on a tap; an empty line isn't
+// tappable and offers Add instead. Nothing waits for a Save button: finishing a
+// form (or leaving it) saves, and every change can be undone.
+let _be=null; // {id, base, section, form, commit, depth, dirty, prevOverflow}
+const BE_TITLES={status:'Status',progress:'Progress',notes:'Notes',review:'Review',words:'Words',copies:'Copies and loans',details:'Book details'};
+const BE_STATUS=[['unread','Unread'],['reading','Reading'],['read','Finished'],['dnf','Did not finish'],['wishlist','Wishlist']];
+const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+
+// What changing the status also changes. Pure.
+function statusPatch(b,status,today){
+  const lists=new Set(b.lists||[]),p={status};
+  if(status==='reading'){lists.delete('tbr');if(!b.startDate)p.startDate=today;}
+  if(status==='dnf'){lists.add('dnf_list');if(!b.date)p.date=today;}
+  else lists.delete('dnf_list');
+  p.lists=[...lists];
+  return p;
+}
+// The copies, plus the flat fields that filters and older backups still read. Pure.
+function copyFields(from){
+  const copies={};
+  for(const [k] of COPY_FORMATS)if(from[k])copies[k]={how:from[k].how||'own',note:String(from[k].note||'').trim()};
+  const note=k=>copies[k]?copies[k].note:'';
+  return {copies,formats:formatsFromCopies(copies),srcPhysical:note('physical'),srcEbook:note('ebook'),srcAudio:note('audio'),
+    srcBorrowed:COPY_FORMATS.filter(([k])=>copies[k]&&copies[k].how==='borrowed').map(([k])=>copies[k].note).filter(Boolean).join('; ')};
+}
+function rememberRoom(room){if(room&&!rooms.includes(room)){rooms.push(room);rooms.sort();save(SK.rooms,rooms);}}
+
+// ── Opening, closing, and the phone's Back button ──
+// section: open straight at one screen; Back then returns to where you were.
+function openBookEdit(id,section='',form=''){
+  if(!books.some(b=>b.id===id))return;
+  if(document.getElementById('bookModal').style.display!=='none')closeM('bookModal');
+  if(_be&&!beCommit(true))return;
+  const prev=_be?_be.prevOverflow:document.body.style.overflow,had=_be?_be.depth:0;
+  _be={id,base:section,section,form,commit:null,depth:Math.max(1,had),dirty:_be?_be.dirty:false,prevOverflow:prev};
+  if(!had)history.pushState({be:1},'');
+  let v=document.getElementById('bookEdit');
+  if(!v){v=vEl('div');v.id='bookEdit';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-labelledby','beHead');document.body.append(v);}
+  v.style.display='block';document.body.style.overflow='hidden';
+  beGo();
+}
+function bookEditOpen(){return !!_be;}
+function beBook(){return _be&&books.find(b=>b.id===_be.id)||null;}
+function beGo(){
+  renderBookEdit();
+  const v=document.getElementById('bookEdit');v.scrollTop=0;
+  if(_be&&!_be.form){const h=document.getElementById('beHead');if(h)h.focus({preventScroll:true});}
+}
+function beSection(section,form=''){
+  if(!_be||!beCommit(true))return;
+  _be.section=section;_be.form=form;_be.depth++;
+  history.pushState({be:_be.depth},'');
+  beGo();
+}
+function beBack(){if(_be)history.back();}
+function closeBookEdit(){
+  if(!_be)return;
+  const dirty=_be.dirty;
+  document.body.style.overflow=_be.prevOverflow;
+  _be=null;
+  const v=document.getElementById('bookEdit');v.style.display='none';v.replaceChildren();
+  if(dirty)refreshBehindEditor();
+  else if(bookHomeOpen())renderBookHome();
+}
+function refreshBehindEditor(){
+  renderLibrary();renderWishlist();updateHdrStreak();
+  if(bookHomeOpen())renderBookHome();
+  const v=document.querySelector('.view.active'),n=v?v.id.replace('view-',''):'';
+  const f={lists:renderLists,log:()=>{if(![...document.querySelectorAll('#logContent textarea')].some(t=>t.value.trim()))renderLogSession();},loaned:renderLoaned,settings:renderCopyReview,stats:()=>{renderStats();renderYear();}}[n];
+  if(f)f();
+}
+// Something opened over the editor takes Back first.
+function beCovered(){
+  return ['appAsk','entryEdit','vocabModal','vocabView','wordPick','hlModal','lens','mindmapView'].some(i=>{const e=document.getElementById(i);return e&&getComputedStyle(e).display!=='none';});
+}
+window.addEventListener('popstate',()=>{
+  if(!_be)return;
+  const want=history.state&&history.state.be||0;
+  if(want>=_be.depth)return;
+  const stay=()=>history.pushState({be:_be.depth},'');
+  if(want===_be.depth-1&&beCovered()){stay();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));return;}
+  if(!beCommit(true)){if(_be)stay();return;}
+  if(want>0){_be.depth=want;_be.section=want===1?_be.base:_be.section;beGo();}
+  else closeBookEdit();
+});
+
+// Redraw after a change from elsewhere: a sync, the camera, a saved word. A
+// form being filled in is left alone; only the lists beside it move.
+function refreshBookEdit(id){
+  if(!_be||_be.id!==id)return;
+  if(!beBook()){beGone();return;}
+  if(_be.form){renderJournalEntries(id);renderBookVocab(id);return;}
+  renderBookEdit();
+}
+function beShow(id){if(_be){if(_be.id===id)refreshBookEdit(id);}else refreshBehindEditor();}
+function beGone(){
+  toast('That book was removed on another device — your edit was not saved.','err');
+  if(_be)_be.dirty=true;
+  closeBookEdit();
 }
 
-function renderLoanEntries(bookId){
-  const b=books.find(x=>x.id===bookId);
-  const loans=b?.loans||[];
-  const el=document.getElementById('loanEntriesList');
-  if(!loans.length){el.innerHTML=`<p style="font-size:.81rem;color:var(--ink-faint);font-style:italic;padding:.28rem 0">No loan history yet.</p>`;return;}
-  // The book's own checkout card: newest loan first, stamped out and back in.
-  const stamp=(k,d,back)=>`<span class="lh-when"><span class="lcard-k">${k}</span>${d?`<span class="lcard-stamp${back?' back':''}">${loanStamp(d)}</span>`:'<span>No date</span>'}</span>`;
-  el.innerHTML=`<div class="lcard">${loans.map((l,idx)=>`<div class="lh-row">
-      <div class="lcard-name">${esc(l.to)}</div>
-      <div class="lh-dates">${stamp('Out',l.date)}${l.returnedDate?stamp('Returned',l.returnedDate,true):''}</div>
-      ${l.note?`<div class="lcard-note">${esc(l.note)}</div>`:''}
-      <div class="lh-acts">
-        ${l.returnedDate?'':`<button type="button" class="lcard-back" onclick="markLoanReturned('${bookId}',${idx})">✓ Returned</button>`}
-        <button type="button" class="lh-remove" onclick="deleteLoan('${bookId}',${idx})">Remove</button>
-      </div>
-    </div>`).reverse().join('')}</div>`;
+// ── Saving ──
+let _beToast=null; // one Undo at a time
+function beUndo(msg,fn){if(_beToast)_beToast.remove();_beToast=toastUndo(msg,fn,6000);}
+const beSame=(a,b)=>JSON.stringify(a??'')===JSON.stringify(b??'');
+
+// Fields of the book itself. Undo puts back only what is still as we left it.
+function beChange(patch,msg,cover){
+  const b=beBook();if(!b){beGone();return;}
+  const id=b.id,now=clone(patch),was={},oldCover=coversDB[id]||'';
+  for(const k of Object.keys(patch))if(!beSame(b[k],patch[k]))was[k]=clone(b[k]);
+  const setCover=u=>{if(u)coversDB[id]=u;else delete coversDB[id];save(SK.covers,coversDB);};
+  const newCover=cover!==undefined&&cover!==oldCover;
+  if(!Object.keys(was).length&&!newCover)return;
+  for(const k of Object.keys(was))b[k]=clone(patch[k]);
+  if(newCover)setCover(cover);
+  _be.dirty=true;saveBooks(b);
+  beUndo(msg,()=>{
+    const x=books.find(y=>y.id===id);if(!x)return;
+    for(const k of Object.keys(was)){if(!beSame(x[k],now[k]))continue;if(was[k]===undefined)delete x[k];else x[k]=was[k];}
+    if(newCover&&(coversDB[id]||'')===cover)setCover(oldCover);
+    saveBooks(x);beShow(id);
+  });
+}
+
+// Sessions, notes and streak days. fn makes the change and returns the message,
+// or null when nothing changed. Undo takes back exactly what fn did, so anything
+// a sync brings in meanwhile stays.
+function withEntryUndo(id,fn){
+  const dbs=[['p',progressDB,SK.prog],['j',journalDB,SK.journal]];
+  const before=dbs.map(([,db])=>clone(db[id]||[])),days=Object.keys(streakDB);
+  const msg=fn();if(msg==null)return;
+  if(_be)_be.dirty=true;
+  const diff=dbs.map(([,db],i)=>{
+    const a=new Set(before[i].map(entryKey)),z=new Set((db[id]||[]).map(entryKey));
+    return {gone:before[i].filter(e=>!z.has(entryKey(e))),added:new Set([...z].filter(k=>!a.has(k)))};
+  });
+  const newDays=Object.keys(streakDB).filter(d=>!days.includes(d)),lostDays=days.filter(d=>!(d in streakDB));
+  beUndo(msg,()=>{
+    dbs.forEach(([kind,db,key],i)=>{
+      const {gone,added}=diff[i],cur=db[id]||[];
+      if(!gone.length&&!added.size)return;
+      tombstoneEntries(kind,id,cur.filter(e=>added.has(entryKey(e))));
+      const at=Date.now()+1; // newer than the tombstones the change left
+      const kept=cur.filter(e=>!added.has(entryKey(e))),have=new Set(kept.map(entryKey));
+      db[id]=sortByDay([...kept,...gone.filter(e=>!have.has(entryKey(e))).map(e=>({...e,at}))]);
+      save(key,db);
+    });
+    undoStreakDays(newDays.filter(d=>d in streakDB));
+    for(const d of lostDays)if(!(d in streakDB))logDay(d);
+    updateHdrStreak();beShow(id);
+  });
+}
+
+// Finish the open form. leaving: an untouched new entry is dropped, not refused.
+function beCommit(leaving=false){
+  if(!_be||!_be.commit)return true;
+  if(!beBook()){beGone();return false;}
+  if(_be.commit(leaving)===false)return false;
+  if(_be){_be.commit=null;_be.form='';}
+  return !!_be;
+}
+function beEdit(form){
+  if(!beCommit(true))return;
+  _be.form=form;renderBookEdit();
+  const f=document.querySelector('#bookEdit .be-form');
+  if(!f)return;
+  f.scrollIntoView({block:'nearest'});
+  const t=f.querySelector('[data-focus]');if(t){t.focus();if(t.setSelectionRange&&t.type!=='number')t.setSelectionRange(t.value.length,t.value.length);}
+}
+const beRefuse=(msg,el)=>{toast(msg,'err');if(el)el.focus();return false;};
+
+// ── Pieces ──
+function beBtn(cls,text,fn,id){const b=vEl('button',cls,text);b.type='button';if(id)b.id=id;b.addEventListener('click',fn);return b;}
+function beInput(id,value,o={}){
+  const e=document.createElement(o.area?'textarea':'input');e.id=id;
+  if(!o.area)e.type=o.type||'text';else e.rows=o.area;
+  for(const k of ['placeholder','inputMode','max','min'])if(o[k]!==undefined)e[k]=o[k];
+  if(o.list)e.setAttribute('list',o.list);
+  if(o.focus)e.dataset.focus='1';
+  e.value=value??'';return e;
+}
+const beDate=(id,value)=>beInput(id,value,{type:'date',max:localDateStr()});
+function beField(label,el){const l=vEl('label','be-field');l.append(vEl('span',null,label),el);return l;}
+function bePair(...kids){const d=vEl('div','be-pair');d.append(...kids);return d;}
+function beForm(kids,commit,del){
+  const f=vEl('div','be-form'),foot=vEl('div','be-foot');
+  if(del)foot.append(beBtn('be-del',del.label||'Delete',()=>{_be.commit=null;_be.form='';del.fn();if(_be)renderBookEdit();}));
+  foot.append(beBtn('btn btn-primary be-done','Done',()=>{if(beCommit())renderBookEdit();},'beDone'));
+  f.append(...kids.filter(Boolean),foot);
+  _be.commit=commit;
+  return f;
+}
+// Something to read, with its Edit in the same place every time.
+function beCard(label,kids,form,id){
+  const c=vEl('button','be-card');c.type='button';if(id)c.id=id;
+  const t=vEl('span','be-card-t');
+  if(label)t.append(vEl('span','be-card-k',label));
+  t.append(...kids);
+  c.append(t,vEl('span','be-pen','Edit'));
+  c.addEventListener('click',()=>beEdit(form));
+  return c;
+}
+const beVal=(t,cls)=>vEl('span','be-card-v'+(cls?' '+cls:''),t);
+function beChips(opts,on,pick,label){
+  const g=vEl('div','be-chips');g.setAttribute('role','group');if(label)g.setAttribute('aria-label',label);
+  for(const [k,t] of opts){
+    const b=beBtn('be-chip',t,()=>pick(k));b.dataset.v=k;b.setAttribute('aria-pressed',String(on(k)));g.append(b);
+  }
+  return g;
+}
+function beStars(b){
+  const w=vEl('div','be-stars');w.setAttribute('role','group');w.setAttribute('aria-label','Rating');
+  for(let i=1;i<=5;i++){
+    const s=beBtn('be-star'+(i<=(b.rating||0)?' on':''),'★',()=>{
+      const cur=(beBook()||{}).rating||0,v=cur===i?0:i;
+      beChange({rating:v},v?`Rated ${plural(v,'star')}`:'Rating cleared');refreshBookEdit(b.id);
+      paint();
+    });
+    s.setAttribute('aria-label',plural(i,'star'));w.append(s);
+  }
+  // The review form stays as typed while the stars beside it change.
+  const paint=()=>{const r=(beBook()||{}).rating||0;[...w.children].forEach((s,i)=>{s.classList.toggle('on',i<r);s.setAttribute('aria-pressed',String(i+1===r));});};
+  paint();return w;
+}
+
+// ── What each line of the menu says ──
+function sessionLabel(e){
+  if(e.type==='pages')return `Page ${e.cur}`;
+  if(e.type==='audio')return e.total===100?`${Math.round(e.cur)}%`:minsToHM(e.cur)||'0m';
+  return 'Read';
+}
+function progressNow(id){
+  const e=bestProgress(id);if(!e)return null;
+  const pct=Math.min(100,Math.round(e.cur/e.total*100));
+  return {pct,text:e.type==='pages'?`Page ${e.cur} of ${e.total}`:e.total===100?`${pct}% finished`:`${minsToHM(e.cur)} of ${minsToHM(e.total)}`};
+}
+function bookDatesText(b){
+  if(b.yearOnly)return `Read in ${b.yearOnly}`;
+  return [b.startDate?`Started ${fmtDate(b.startDate)}`:'',b.date?`${b.status==='dnf'?'Stopped':'Finished'} ${fmtDate(b.date)}`:''].filter(Boolean).join(' · ');
+}
+function bookMenu(b){
+  const id=b.id,rows=[];
+  const names={tbr:'TBR',fav:'Favorites'},on=(b.lists||[]).map(l=>names[l]).filter(Boolean);
+  const st=(BE_STATUS.find(s=>s[0]===b.status)||[,'Not set'])[1];
+  const when=b.yearOnly?String(b.yearOnly):b.status==='reading'?(b.startDate?`since ${fmtDate(b.startDate)}`:''):b.status==='read'||b.status==='dnf'?fmtDate(b.date):'';
+  rows.push({k:'status',value:[[st,when].filter(Boolean).join(', '),...on].join(' · ')},{rating:true});
+
+  const prog=progressDB[id]||[],now=progressNow(id),started=['reading','read','dnf'].includes(b.status);
+  if(prog.length)rows.push({k:'progress',value:`${now?now.text+' · ':''}${plural(prog.length,'session')}`,pct:now&&now.pct});
+  else if(b.itemType!=='article')rows.push({k:'progress',empty:started?'No sessions yet':'Not started',add:started?()=>beSection('progress','new'):null});
+
+  const j=journalDB[id]||[],hl=j.filter(isHighlight).length,nt=j.length-hl;
+  rows.push(j.length?{k:'notes',value:[nt?plural(nt,'note'):'',hl?plural(hl,'highlight'):''].filter(Boolean).join(', ')}
+    :{k:'notes',empty:'None yet',add:()=>beSection('notes','new')});
+  rows.push(b.notes?{k:'review',value:b.notes,clip:true}:{k:'review',empty:'Not written',add:()=>beSection('review','review')});
+  const w=vocabDB.filter(x=>x.bookId===id).length;
+  rows.push(w?{k:'words',value:`${plural(w,'word')} saved`}:{k:'words',empty:'None yet',add:()=>openVocabWord(null,id)});
+
+  const c=bookCopies(b),have=COPY_FORMATS.filter(([k])=>c[k]).map(([,,l])=>l).join(', '),out=activeLoan(b);
+  if(have||out||(b.loans||[]).length||(b.location&&(b.location.room||b.location.shelf)))
+    rows.push({k:'copies',value:[out?`Out with ${out.to}`:'',have,!out&&b.location&&b.location.room||''].filter(Boolean).join(' · ')||'Loan history'});
+  else if(b.itemType!=='article')rows.push({k:'copies',empty:'Not recorded',add:()=>beSection('copies')});
+  rows.push({k:'details',value:b.genre||'Title, author, cover'});
+  return rows;
+}
+
+// ── Drawing ──
+function renderBookEdit(){
+  const v=document.getElementById('bookEdit');if(!v||!_be)return;
+  const b=beBook();if(!b){beGone();return;}
+  _be.commit=null;
+  const y=v.scrollTop;
+  if(_be.section){
+    const head=vEl('header','be-bar'),back=beBtn('be-back','‹',beBack,'beBack'),t=vEl('div'),h=vEl('h2',null,BE_TITLES[_be.section]);
+    back.setAttribute('aria-label','Back');h.id='beHead';h.tabIndex=-1;
+    t.append(h,vEl('p',null,ddShort(b.title)));head.append(back,t);
+    const body=vEl('div','be-body');body.dataset.section=_be.section;
+    v.replaceChildren(head,body);
+    body.append(...BE_SECTIONS[_be.section](b).filter(Boolean));
+    if(_be.section==='notes')renderJournalEntries(b.id);
+    if(_be.section==='words')renderBookVocab(b.id);
+  }else v.replaceChildren(...bookMenuEls(b));
+  v.scrollTop=y;
+}
+function bookMenuEls(b){
+  const top=vEl('header','be-top'),url=coversDB[b.id];
+  let cover;
+  if(url){cover=vEl('img','be-cover');cover.src=url;cover.alt='';}
+  else{cover=vEl('div','be-cover',ddShort(b.title));cover.style.background=bookGradient(b.title,b.author);}
+  const t=vEl('div'),h=vEl('h2',null,b.title||'Untitled');h.id='beHead';h.tabIndex=-1;
+  t.append(h,vEl('p',null,b.author||''));
+  const x=beBtn('be-x','✕',beBack,'beClose');x.setAttribute('aria-label','Close');
+  top.append(cover,t,x);
+  const list=vEl('ul','be-menu');
+  for(const r of bookMenu(b)){
+    const li=vEl('li');
+    if(r.rating){li.className='be-row be-rate';li.append(vEl('b',null,'Rating'),beStars(b));list.append(li);continue;}
+    li.dataset.row=r.k;
+    if(r.empty){
+      li.className='be-row be-none';
+      li.append(vEl('b',null,BE_TITLES[r.k]),vEl('span','be-row-v',r.empty));
+      if(r.add){const a=beBtn('be-add','＋ Add',r.add);a.setAttribute('aria-label',`Add: ${BE_TITLES[r.k]}`);li.append(a);}
+    }else{
+      const bt=beBtn('be-row','',()=>beSection(r.k)),val=vEl('span','be-row-v');
+      val.append(vEl('span',r.clip?'be-clip':null,r.value));
+      if(r.pct!=null)val.append(beBar(r.pct));
+      bt.append(vEl('b',null,BE_TITLES[r.k]),val);li.append(bt);
+    }
+    list.append(li);
+  }
+  return [top,list];
+}
+function beBar(pct){const w=vEl('span','be-bar-t'),i=vEl('i');i.style.width=pct+'%';w.append(i);return w;}
+
+const BE_SECTIONS={
+  status(b){
+    const pick=vEl('div','be-pick');pick.setAttribute('role','group');pick.setAttribute('aria-label','Status');
+    for(const [k,t] of BE_STATUS){
+      const o=beBtn('',t,()=>{
+        const x=beBook();if(!x){beGone();return;}
+        if(x.status===k||!beCommit(true))return;
+        // The same finish as on Today, so the sessions end on the last page.
+        if(k==='read'&&x.status==='reading'){_be.dirty=true;markDone(x.id);}
+        else beChange(statusPatch(x,k,localDateStr()),`Now: ${t.toLowerCase()}`);
+        if(k==='read'&&!x.date&&!x.yearOnly)_be.form='dates'; // only you know when
+        renderBookEdit();
+      });
+      o.dataset.v=k;o.setAttribute('aria-pressed',String(b.status===k));pick.append(o);
+    }
+    const kids=[pick],text=bookDatesText(b);
+    if(text||['reading','read','dnf'].includes(b.status)){
+      if(_be.form==='dates'){
+        const s=beDate('beStart',b.startDate),f=beDate('beEnd',b.date),yr=beInput('beYear',b.yearOnly||'',{type:'number',inputMode:'numeric',placeholder:'e.g. 2021'});
+        const askEnd=b.status!=='reading'||!!b.date,askYear=b.status==='read'||!!b.yearOnly;
+        kids.push(beForm([bePair(beField('Started',s),...(askEnd?[beField(b.status==='dnf'?'Stopped':'Finished',f)]:[])),
+          askYear&&beField('Or just the year, if that’s all you know',yr)],()=>{
+          const today=localDateStr(),y=yr.value?+yr.value:null;
+          for(const d of [s,f])if(d.value>today)return beRefuse('That day hasn’t happened yet.',d);
+          if(askEnd&&s.value&&f.value&&f.value<s.value)return beRefuse('It can’t finish before it started.',f);
+          if(y!==null&&(y<1900||y>+today.slice(0,4)))return beRefuse('Check the year.',yr);
+          beChange({startDate:s.value,...(askEnd?{date:f.value}:{}),...(askYear?{yearOnly:y}:{})},'Dates saved');
+        }));
+      }else kids.push(beCard('Dates',[beVal(text||'No dates yet')],'dates'));
+    }
+    const has=l=>(b.lists||[]).includes(l);
+    const lists=[...(['unread','wishlist'].includes(b.status)||has('tbr')?[['tbr','TBR']]:[]),['fav','Favorites'],...(has('dnf_list')&&b.status!=='dnf'?[['dnf_list','DNF Shelf']]:[])];
+    kids.push(vEl('h3','be-h','Lists'),beChips(lists,has,l=>{
+      const x=beBook();if(!x){beGone();return;}
+      if(!beCommit(true))return;
+      const cur=x.lists||[],off=cur.includes(l);
+      beChange({lists:off?cur.filter(y=>y!==l):[...cur,l]},off?'Taken off the list':'Added to the list');
+      renderBookEdit();
+    },'Lists'));
+    return kids;
+  },
+
+  progress(b){
+    const id=b.id,list=progressDB[id]||[],now=progressNow(id),kids=[];
+    const pages=list.filter(e=>e.type==='pages'),total=Math.max(0,...pages.map(e=>+e.total||0));
+    if(now){const d=vEl('div','be-now');d.append(vEl('p',null,now.text),beBar(now.pct));kids.push(d);}
+    if(_be.form==='new')kids.push(newSessionForm(id,list,total));
+    else kids.push(beBtn('btn btn-primary be-wide','＋ Add a session',()=>beEdit('new'),'beSessionAdd'));
+    if(list.length){
+      const box=vEl('div','be-list'),rows=[...list].map((e,i)=>({e,i})).sort((a,z)=>String(z.e.date).localeCompare(String(a.e.date))||z.i-a.i);
+      let day=null;
+      for(const {e,i} of rows){
+        const key=entryKey(e),first=e.date!==day;day=e.date;
+        if(_be.form==='p|'+key){box.append(sessionForm(id,e,key));continue;}
+        const prev=[...list.slice(0,i)].reverse().find(x=>x.type===e.type&&(x.total===100)===(e.total===100)),gain=prev&&e.type!=='nocount'?e.cur-prev.cur:0;
+        const notes=first?(journalDB[id]||[]).filter(n=>n.date===e.date).length:0;
+        const bits=[gain>0?(e.type==='pages'?`${plural(gain,'page')} read`:e.total===100?`${Math.round(gain)}% more`:`${minsToHM(gain)} more`):'',
+          e.note&&e.note!=='Read today'?e.note:'',e.src?(e.src==='word'?'from a word':'from a highlight'):'',notes?plural(notes,'note'):''].filter(Boolean);
+        const r=beBtn('be-sess','',()=>beEdit('p|'+key));
+        if(e.src)r.dataset.src=e.src;
+        r.append(vEl('span','be-day',first?(e.date===localDateStr()?'Today':fmtShortDate(e.date)):''),vEl('span','be-num',sessionLabel(e)),vEl('span','be-pen','Edit'));
+        if(first)r.classList.add('first');else r.setAttribute('aria-label',`${fmtShortDate(e.date)}, ${sessionLabel(e)}, edit`);
+        if(bits.length)r.append(vEl('span','be-sub',bits.join(' · ')));
+        box.append(r);
+      }
+      kids.push(vEl('h3','be-h','Sessions'),box);
+    }
+    if(pages.length){
+      if(_be.form==='total'){
+        const t=beInput('beTotal',total||'',{type:'number',inputMode:'numeric',min:1,focus:1});
+        kids.push(beForm([beField('Pages in your edition',t)],()=>{
+          const n=Math.round(+t.value);
+          if(!(n>0))return beRefuse('Enter the number of pages.',t);
+          const top=Math.max(0,...pages.filter(e=>!e.total||e.cur<e.total).map(e=>+e.cur||0));
+          if(n<top)return beRefuse(`You’ve logged page ${top}, so it has at least that many.`,t);
+          withEntryUndo(id,()=>setPageTotal(id,n)?`Now ${plural(n,'page')} long`:null);
+        }));
+      }else kids.push(beCard('Pages in your edition',[beVal(total?String(total):'Not set')],'total'));
+    }
+    return kids;
+  },
+
+  notes(b){
+    const kids=[];
+    if(_be.form==='new'){
+      const t=beInput('journalNewEntry','',{area:5,focus:1,placeholder:'A thought or a quote…'}),d=beDate('beNoteDate',localDateStr());
+      kids.push(beForm([beField('Your note',t),beField('Day',d)],leaving=>{
+        const text=t.value.trim();
+        if(!text)return leaving?true:beRefuse('Write something first.',t);
+        if(!d.value||d.value>localDateStr())return beRefuse(d.value?'That day hasn’t happened yet.':'Pick a day for this note.',d);
+        withEntryUndo(b.id,()=>{addNote(b.id,text,d.value);return d.value===localDateStr()?'Note added':`Note added to ${fmtShortDate(d.value)}`;});
+      }));
+    }else kids.push(bePair(beBtn('btn btn-secondary be-wide','📷 From a page',()=>openHighlight(b.id),'hlOpenBtn'),beBtn('btn btn-primary be-wide','＋ Add a note',()=>beEdit('new'),'beNoteAdd')));
+    const list=vEl('div');list.id='journalEntries';kids.push(list);
+    return kids;
+  },
+
+  review(b){
+    const kids=[beStars(b)];
+    if(_be.form.startsWith('review')){
+      const t=beInput('beReview',b.notes||'',{area:9,focus:1,placeholder:'Your overall take. It shows on the book’s card.'});
+      const f=beForm([_be.form==='review-final'&&vEl('p','final-review-tip','🎉 Finished! Your final review — what will you want to remember?'),t],
+        ()=>{beChange({notes:t.value.trim()},'Review saved');});
+      t.setAttribute('aria-label','Your review');
+      kids.push(f);
+    }else if(b.notes)kids.push(beCard('',[beVal(b.notes,'be-prose')],'review'));
+    else kids.push(beBtn('btn btn-primary be-wide','＋ Write a review',()=>beEdit('review')));
+    return kids;
+  },
+
+  words(b){
+    const list=vEl('div');list.id='vocabBookList';
+    return [beBtn('btn btn-primary be-wide','＋ Add a word',()=>openVocabWord(null,b.id),'vocabBookAdd'),list];
+  },
+
+  copies(b){
+    const c=bookCopies(b),kids=[],loc=b.location||{};
+    if(copiesNeedReview(b)&&!_be.form){
+      const n=vEl('div','be-check');
+      n.append(vEl('p',null,'Saved as a library loan before the app asked which copy was borrowed. Is this right?'),
+        beBtn('btn btn-primary','Yes, that’s right',()=>{beChange(copyFields(c),'Confirmed');renderBookEdit();},'beCopiesOk'));
+      kids.push(n);
+    }
+    const place=[loc.room,loc.shelf].filter(Boolean).join(', '),printOwned=!!c.physical&&c.physical.how!=='borrowed';
+    for(const [k,ico,label] of COPY_FORMATS){
+      if(_be.form==='copy:'+k){kids.push(copyForm(b,k,label));continue;}
+      if(!c[k])continue;
+      const card=beCard(`${ico} ${label}`,[beVal((c[k].how==='borrowed'?'Borrowed':'I own it')+(c[k].note?` · ${c[k].note}`:'')),
+        ...(k==='physical'&&place?[beVal(`📍 ${place}`)]:[])],'copy:'+k);
+      card.dataset.fmt=k;kids.push(card);
+    }
+    if(place&&!printOwned){
+      if(_be.form==='place')kids.push(beForm(placeFields(loc),()=>savePlace('Place saved')));
+      else kids.push(beCard('Where it lives',[beVal(`📍 ${place}`)],'place'));
+    }
+    const missing=COPY_FORMATS.filter(([k])=>!c[k]&&_be.form!=='copy:'+k);
+    if(missing.length){
+      if(missing.length===3)kids.push(vEl('p','be-hint','Which do you have?'));
+      const add=vEl('div','be-chips');
+      for(const [k,,label] of missing){const x=beBtn('be-chip',`＋ ${label}`,()=>beEdit('copy:'+k));x.dataset.fmt=k;add.append(x);}
+      kids.push(add);
+    }
+    const loans=b.loans||[];
+    if(loans.length||printOwned){
+      const h=vEl('h3','be-h','Loans');h.id='beLoans';kids.push(h);
+      if(_be.form==='loan:new')kids.push(loanForm(b,null));
+      else kids.push(beBtn('btn btn-secondary be-wide','＋ Add a loan',()=>beEdit('loan:new'),'beLoanAdd'));
+      if(loans.length)kids.push(loanCard(b));
+    }
+    return kids;
+  },
+
+  details(b){
+    const kids=[],art=b.itemType==='article';
+    if(_be.form==='details')kids.push(detailsForm(b));
+    else{
+      const dl=[['Title',b.title],['Author',b.author],['Genre',b.genre],['ISBN',b.isbn],['Published in',b.publication],['Words',b.wordCount],['Kind',art?'Article':'']].filter(x=>x[1]);
+      const t=dl.map(([k,v])=>{const s=vEl('span','be-fact');s.append(vEl('span','be-card-k',k),beVal(String(v)));return s;});
+      const url=coversDB[b.id];
+      if(url){const i=vEl('img','be-cover be-cover-lg');i.src=url;i.alt='Cover';kids.push(i);}
+      kids.push(beCard('',t,'details','beDetails'));
+      if(art&&/^https?:\/\//i.test(b.articleUrl||'')){const a=vEl('a','btn btn-secondary be-wide','Open the article ↗');a.href=b.articleUrl;a.target='_blank';a.rel='noopener';kids.push(a);}
+    }
+    if(!art){
+      if(_be.form==='look')kids.push(lookupForm(b));
+      else kids.push(beBtn('btn btn-secondary be-wide','Look up again',()=>beEdit('look'),'beLook'),vEl('p','be-hint','Refreshes the title, author and cover from the book catalogues.'));
+    }
+    kids.push(beBtn('be-del','Remove this book',()=>{if(beCommit(true)){renderBookEdit();deleteBook(b.id);}},'beDelete'));
+    return kids;
+  }
+};
+
+// ── Forms ──
+function sessionForm(id,e,key){
+  const day=beDate('beDay',e.date),pg=e.type==='pages',pct=e.type==='audio'&&e.total===100,mins=e.type==='audio'&&!pct;
+  const n=beInput('beNum',e.cur,{type:'number',inputMode:'decimal',min:0});
+  const moves=(journalDB[id]||[]).some(x=>x.date===e.date)&&(progressDB[id]||[]).filter(x=>x.date===e.date).length===1;
+  return beForm([bePair(beField('Day',day),...(e.type==='nocount'?[]:[beField(pg?'Page you reached':pct?'Percent finished':'Minutes in',n)])),
+    moves&&vEl('p','be-hint','Change the day and that day’s notes move with it.')],()=>{
+    if(!day.value||day.value>localDateStr())return beRefuse(day.value?'That day hasn’t happened yet.':'Pick a day for this session.',day);
+    const f={date:day.value};
+    if(e.type!=='nocount'){
+      const v=+n.value;
+      if(n.value===''||!(v>=0))return beRefuse(pg?'Enter the page you reached.':'Enter how far you got.',n);
+      if(e.total&&v>e.total&&v!==e.cur)return beRefuse(pg?`Your edition has ${e.total} pages.`:mins?`It’s ${e.total} minutes long.`:'100% is the most it can be.',n);
+      f.cur=v;
+    }
+    withEntryUndo(id,()=>{
+      const r=editProgEntry(id,key,f);
+      if(r.status==='gone'){toast('That session changed on another device — open it again.','err');return null;}
+      if(r.status==='same')return null;
+      return r.moved?`Moved to ${fmtShortDate(f.date)}${r.notes?` with ${r.notes===1?'its note':`its ${r.notes} notes`}`:''}`:'Session saved';
+    });
+  },{fn:()=>withEntryUndo(id,()=>deleteProgEntry(id,key)?'Session removed':null)});
+}
+function newSessionForm(id,list,total){
+  const last=[...list].reverse().find(e=>e.type==='pages'||e.type==='audio');
+  let type=last&&last.type==='audio'?'audio':'pages';
+  const day=beDate('beDay',localDateStr()),n=beInput('beNum','',{type:'number',inputMode:'decimal',min:0,focus:1}),t=beInput('beNewTotal','',{type:'number',inputMode:'numeric',min:1});
+  const nf=beField('',n),tf=beField('Pages in your edition',t);
+  const paint=()=>{
+    nf.firstChild.textContent=type==='pages'?'Page you reached':'Percent finished';
+    tf.style.display=type==='pages'&&!total?'':'none';
+    [...chips.children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===type)));
+  };
+  const chips=beChips([['pages','By page'],['audio','By percent (audio)']],k=>k===type,k=>{type=k;paint();},'How far you got');
+  paint();
+  return beForm([chips,bePair(beField('Day',day),nf),tf],leaving=>{
+    if(n.value==='')return leaving?true:beRefuse(type==='pages'?'Enter the page you reached.':'Enter how far you got.',n);
+    if(!day.value||day.value>localDateStr())return beRefuse(day.value?'That day hasn’t happened yet.':'Pick a day for this session.',day);
+    const v=+n.value,tot=type==='audio'?100:total||Math.round(+t.value)||0;
+    if(!(v>=0)||(tot&&v>tot))return beRefuse(type==='audio'?'Enter a number up to 100.':`Your edition has ${tot} pages.`,n);
+    const e={date:day.value,type,cur:v,total:tot,note:'',at:Date.now()};
+    if((progressDB[id]||[]).some(x=>entryKey(x)===entryKey(e)))return beRefuse('That session is already logged.',n);
+    withEntryUndo(id,()=>{
+      progressDB[id]=sortByDay([...(progressDB[id]||[]),e]);save(SK.prog,progressDB);
+      logDay(e.date);updateHdrStreak();
+      return e.date===localDateStr()?'Session added':`Session added to ${fmtShortDate(e.date)}`;
+    });
+  });
+}
+// The edition's length sits on every page session. A session at the old last
+// page meant the end of the book, so it moves to the new one.
+function setPageTotal(id,total){
+  const list=progressDB[id]||[],old=[],at=Date.now();
+  progressDB[id]=list.map(e=>{
+    if(e.type!=='pages'||e.total===total)return e;
+    old.push(e);
+    return {...e,total,cur:e.total&&e.cur===e.total?total:e.cur,at};
+  });
+  if(!old.length)return false;
+  tombstoneEntries('p',id,old);save(SK.prog,progressDB);
+  return true;
+}
+function addNote(id,text,date){
+  const now=new Date(),e={date,text};
+  if(date===localDateStr(now))e.time=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+  journalDB[id]=sortByDay([...(journalDB[id]||[]),e]);
+  save(SK.journal,journalDB);logDay(date);updateHdrStreak();
+}
+function placeFields(loc){
+  updateRoomsDatalist();
+  return [bePair(beField('Room',beInput('beRoom',loc.room||'',{placeholder:'e.g. Office',list:'roomsList'})),beField('Shelf',beInput('beShelf',loc.shelf||'',{placeholder:'Optional'})))];
+}
+function readPlace(){return {room:document.getElementById('beRoom').value.trim(),shelf:document.getElementById('beShelf').value.trim()};}
+function savePlace(msg){const location=readPlace();rememberRoom(location.room);beChange({location},msg);}
+
+function copyForm(b,k,label){
+  const cur=bookCopies(b)[k],isNew=!cur;
+  let how=cur?cur.how||'own':'';
+  const note=beInput('copyNote-'+k,cur?cur.note:'',{}),nf=beField('',note),sug=vEl('div'),where=vEl('div');
+  if(k==='physical')where.append(...placeFields(b.location||{}));
+  const paint=()=>{
+    [...seg.children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===how)));
+    nf.style.display=sug.style.display=how?'':'none';where.style.display=how==='own'?'':'none';
+    nf.firstChild.textContent=how==='borrowed'?'Borrowed from':k==='physical'?'Edition':'Where it is';
+    sug.replaceChildren(...(how?[beChips(COPY_NOTES[k][how].map(o=>[o,o]),o=>o===note.value.trim(),o=>{note.value=note.value.trim()===o?'':o;paint();},'Quick picks')]:[]));
+  };
+  const seg=beChips([['own','I own it'],['borrowed','Borrowed']],x=>x===how,x=>{
+    if(how&&how!==x&&COPY_NOTES[k][how].includes(note.value.trim()))note.value='';
+    how=x;paint();
+  },label);
+  note.addEventListener('input',()=>[...sug.querySelectorAll('.be-chip')].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===note.value.trim()))));
+  paint();
+  const f=beForm([vEl('h3','be-form-h',label),seg,sug,nf,where],leaving=>{
+    if(isNew&&!how)return leaving?true:beRefuse('Do you own it, or is it borrowed?');
+    const patch=copyFields({...bookCopies(beBook()),[k]:{how,note:note.value}});
+    if(k==='physical'&&how==='own'){patch.location=readPlace();rememberRoom(patch.location.room);}
+    beChange(patch,`${label} saved`);
+  },isNew?null:{label:'I don’t have this',fn:()=>{const c={...bookCopies(beBook()||{})};delete c[k];beChange(copyFields(c),`${label} removed`);}});
+  f.dataset.fmt=k;return f;
+}
+
+const loanId=l=>JSON.stringify([l.to,l.date||'',l.returnedDate||'',l.note||'']);
+function loanCard(b){
+  const card=vEl('div','lcard'),rows=(b.loans||[]).map((l,i)=>({l,i})).sort((x,y)=>(!!x.l.returnedDate-!!y.l.returnedDate)||String(y.l.date||'').localeCompare(String(x.l.date||'')));
+  const stamp=(k,d,back)=>{const w=vEl('span','lh-when');w.append(vEl('span','lcard-k',k),d?vEl('span','lcard-stamp'+(back?' back':''),loanStamp(d)):vEl('span',null,'No date'));return w;};
+  for(const {l,i} of rows){
+    if(_be.form==='loan:'+loanId(l)){card.append(loanForm(b,l));continue;}
+    const r=vEl('div','lh-row'),t=beBtn('lh-open','',()=>beEdit('loan:'+loanId(l))),d=vEl('span','lh-dates');
+    d.append(stamp('Out',l.date));if(l.returnedDate)d.append(stamp('Returned',l.returnedDate,true));
+    t.append(vEl('span','lcard-name',l.to||'Someone'),vEl('span','be-pen','Edit'),d);
+    if(l.note)t.append(vEl('span','lcard-note',l.note));
+    r.append(t);
+    if(!l.returnedDate)r.append(beBtn('lcard-back be-wide','✓ Returned',()=>{if(beCommit(true)&&_be){_be.dirty=true;markLoanReturned(b.id,i);}}));
+    card.append(r);
+  }
+  return card;
+}
+function loanForm(b,l){
+  const names=[...new Set(books.flatMap(x=>(x.loans||[]).map(y=>String(y.to||'').trim())).filter(Boolean))].sort(),dl=document.createElement('datalist');dl.id='beNames';
+  dl.append(...names.map(n=>{const o=document.createElement('option');o.value=n;return o;}));
+  const to=beInput('beTo',l?l.to:'',{list:'beNames',placeholder:'Name',...(l?{}:{focus:1})}),out=beDate('beOut',l?l.date:localDateStr()),back=beDate('beBackDate',l?l.returnedDate:''),note=beInput('beLoanNote',l?l.note:'',{placeholder:'Optional'});
+  const put=(loans,msg)=>beChange({loans},msg);
+  return beForm([dl,beField('Loaned to',to),bePair(beField('Went out',out),...(l?[beField('Came back',back)]:[])),beField('Note',note)],leaving=>{
+    const next={...(l||{}),to:to.value.trim(),date:out.value,note:note.value.trim(),returnedDate:l?back.value:''};
+    if(!next.to)return !l&&leaving?true:beRefuse('Who has it?',to);
+    for(const d of [out,back])if(d.value>localDateStr())return beRefuse('That day hasn’t happened yet.',d);
+    if(next.date&&next.returnedDate&&next.returnedDate<next.date)return beRefuse('It can’t come back before it went out.',back);
+    const loans=clone(beBook().loans||[]);
+    if(!l){loans.push(next);put(loans,`Loaned to ${next.to}`);return true;}
+    const i=loans.findIndex(x=>loanId(x)===loanId(l));
+    if(i<0){toast('That loan changed on another device — open it again.','err');return true;}
+    loans[i]=next;put(loans,'Loan saved');
+  },l&&{fn:()=>{const x=beBook();if(x)put((x.loans||[]).filter(y=>loanId(y)!==loanId(l)),'Loan removed');}});
+}
+
+function detailsForm(b){
+  let kind=b.itemType==='article'?'article':'book';
+  const title=beInput('beTitle',b.title),author=beInput('beAuthor',b.author),genre=document.createElement('select');
+  genre.id='beGenre';genre.innerHTML=document.getElementById('bGenre').innerHTML;
+  if(b.genre&&![...genre.options].some(o=>o.value===b.genre))genre.append(new Option(b.genre,b.genre));
+  genre.value=b.genre||'';
+  const isbn=beInput('beIsbn',b.isbn||'',{inputMode:'numeric'}),cover=beInput('beCoverUrl',coversDB[b.id]||'',{type:'url',placeholder:'https://…'});
+  const pub=beInput('bePub',b.publication||'',{placeholder:'e.g. The Atlantic'}),wc=beInput('beWords',b.wordCount||'',{type:'number',inputMode:'numeric',min:0}),link=beInput('beLink',b.articleUrl||'',{type:'url',placeholder:'https://…'});
+  const forBook=vEl('div','be-stack'),forArt=vEl('div','be-stack');
+  forBook.append(beField('ISBN',isbn),beField('Cover image link',cover));
+  forArt.append(beField('Published in',pub),beField('Word count, about',wc),beField('Link',link));
+  const paint=()=>{forBook.style.display=kind==='book'?'':'none';forArt.style.display=kind==='book'?'none':'';[...chips.children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===kind)));};
+  const chips=beChips([['book','Book'],['article','Article']],k=>k===kind,k=>{kind=k;paint();},'Kind');
+  paint();
+  return beForm([beField('Title',title),beField('Author',author),beField('Genre',genre),forBook,forArt,chips],()=>{
+    if(!title.value.trim()||!author.value.trim())return beRefuse('Title and author are required.',title.value.trim()?author:title);
+    beChange({title:title.value.trim(),author:author.value.trim(),genre:genre.value,itemType:kind,isbn:isbn.value.replace(/[-\s]/g,''),
+      publication:pub.value.trim(),wordCount:+wc.value||null,articleUrl:link.value.trim()},'Details saved',cover.value.trim());
+  });
+}
+
+// Look the book up again by title or ISBN, and pick the right match.
+function lookupForm(b){
+  const q=beInput('beLookQ',`${ddShort(b.title)} ${b.author||''}`.trim(),{focus:1}),say=vEl('p','be-hint'),box=vEl('div','be-list');
+  say.setAttribute('role','status');box.style.display='none';
+  const here=()=>_be&&_be.form==='look'&&q.isConnected;
+  const choose=async hit=>{
+    say.textContent='Getting the details…';box.style.display='none';
+    const full=hit.isbn&&!(hit.subjects||[]).length?(await olByIsbn(hit.isbn)).book:null;
+    const cover=hit.cover||(full&&full.cover)||await fetchCoverByISBN(hit.isbn)||await fetchCoverByTitle(hit.title,hit.authors[0]||'');
+    if(!here())return;
+    const x=beBook();if(!x){beGone();return;}
+    const genre=x.genre||hit.genre||genreFromSubjects((full&&full.subjects)||hit.subjects||[])||'';
+    _be.commit=null;_be.form='';
+    beChange({title:hit.title||x.title,author:hit.authors.slice(0,2).join(', ')||x.author,genre,...(hit.isbn?{isbn:hit.isbn}:{})},'Details refreshed',cover||coversDB[x.id]||'');
+    renderBookEdit();
+  };
+  const run=async()=>{
+    const v=q.value.trim(),digits=v.replace(/[-\s]/g,'');if(!v)return;
+    say.textContent='Searching…';box.style.display='none';
+    let hits=[];const problems=[],note=(n,r)=>{if(r.error)problems.push(`${n} ${r.error}`);return r;};
+    if(/^(\d{9}[\dXx]|\d{13})$/.test(digits)){
+      const bk=note('OpenLibrary',await olByIsbn(digits)).book||note('Google Books',await gbByIsbn(digits)).book||(localStorage.getItem(SK.api)?note('Claude',await claudeByIsbn(digits)).book:null);
+      if(bk)hits=[{...bk,isbn:digits}];
+    }else{
+      hits=note('OpenLibrary',await olSearch(v,8)).hits;
+      if(!hits.length)hits=note('Google Books',await gbQuery(v,8)).hits;
+    }
+    if(!here())return;
+    if(!hits.length){say.textContent=problems.length?`Search failed — ${problems.join('; ')}.${quotaHint(problems)}`:'Nothing found. Try fewer words, or the ISBN from the back cover.';return;}
+    say.textContent='Tap the right one.';
+    box.replaceChildren(...hits.map(h=>{
+      const r=beBtn('be-hit','',()=>choose(h)),t=vEl('span');
+      if(h.cover){const i=vEl('img');i.src=h.cover;i.alt='';i.onerror=()=>i.style.visibility='hidden';r.append(i);}else r.append(vEl('span','be-hit-no'));
+      t.append(vEl('b',null,h.title),vEl('span',null,[(h.authors||[]).slice(0,2).join(', '),h.year].filter(Boolean).join(' · ')));
+      r.append(t);return r;
+    }));
+    box.style.display='';
+  };
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});
+  return beForm([beField('Title, author or ISBN',q),beBtn('btn btn-primary be-wide','Search',run,'beLookGo'),say,box],()=>true);
 }
 
 // ══════════════════════════════════════════
@@ -5198,11 +5746,9 @@ async function saveBook(){
   const author=document.getElementById('bAuthor').value.trim();
   if(!title||!author){toast('Title and author are required.','err');return;}
   const isbnVal=document.getElementById('isbnInput').value.trim().replace(/[-\s]/g,'');
-  if(!editId){
-    const dup=findDuplicate(isbnVal,title,author,null);
-    // Only waits when there is a duplicate, so an ordinary save stays immediate.
-    if(dup&&!await appAsk({title:'Already in your library',message:`${dupDescription(dup)}.`,ok:'Add another copy',cancel:'Don’t add'}))return;
-  }
+  const dup=findDuplicate(isbnVal,title,author,null);
+  // Only waits when there is a duplicate, so an ordinary save stays immediate.
+  if(dup&&!await appAsk({title:'Already in your library',message:`${dupDescription(dup)}.`,ok:'Add another copy',cancel:'Don’t add'}))return;
   const status=document.getElementById('bStatus').value;
   const yearOnly=document.getElementById('chkYearOnly').checked?+document.getElementById('bYearOnly').value||null:null;
 
@@ -5214,13 +5760,7 @@ async function saveBook(){
     date:document.getElementById('bDate').value,
     startDate:document.getElementById('bStartDate').value,yearOnly,
     notes:document.getElementById('bNotes').value.trim(),rating:curRating,
-    ...(()=>{
-      const copies={};
-      for(const [k] of COPY_FORMATS)if(editCopies[k])copies[k]={how:editCopies[k].how||'own',note:String(editCopies[k].note||'').trim()};
-      const note=k=>copies[k]?copies[k].note:'';
-      return {copies,formats:formatsFromCopies(copies),srcPhysical:note('physical'),srcEbook:note('ebook'),srcAudio:note('audio'),
-        srcBorrowed:COPY_FORMATS.filter(([k])=>copies[k]&&copies[k].how==='borrowed').map(([k])=>copies[k].note).filter(Boolean).join('; ')};
-    })(),
+    ...copyFields(editCopies),
     lists:[...activeLists],
     publication:document.getElementById('bPublication').value.trim(),
     wordCount:+document.getElementById('bWordCount').value||null,
@@ -5230,73 +5770,30 @@ async function saveBook(){
       shelf:document.getElementById('bLocationShelf').value.trim()
     },
   };
-  // Keep existing ISBN on edit when the field is blank (edit modal doesn't repopulate it)
   if(isbnVal)bk.isbn=isbnVal;
-  // Save new rooms to the rooms list
-  const newRoom=bk.location.room;
-  if(newRoom&&!rooms.includes(newRoom)){rooms.push(newRoom);rooms.sort();save(SK.rooms,rooms);}
+  rememberRoom(bk.location.room);
 
+  let first=null; // where you already are in it
   if(status==='reading'&&curItemType==='book'){
     const pt=document.querySelector('#progTypeTabs .prog-tab.active')?.dataset.pt||'pages';
     const cur=pt==='audio'?Math.min(100,Math.max(0,+document.getElementById('progAudioPct').value||0)):+document.getElementById('progCurPage').value;
     const total=pt==='audio'?(cur?100:0):+document.getElementById('progTotalPage').value;
-    const pid=editId||'__new__';
-    // Log a new entry when the modal's values differ from the latest entry of
-    // this type (previously edits were silently discarded once history existed)
-    if(cur||total){
-      if(!progressDB[pid])progressDB[pid]=[];
-      const last=progressDB[pid].slice().reverse().find(e=>e.type===pt);
-      if(!last||last.cur!==cur||last.total!==total)progressDB[pid].push({date:localDateStr(),type:pt,cur,total,note:''});
-    }
+    if(cur||total)first=[{date:localDateStr(),type:pt,cur,total,note:''}];
   }
 
   const coverUrl=document.getElementById('coverUrlInput').value.trim()||pendingCoverUrl;
 
-  if(editId){
-    const idx=books.findIndex(x=>x.id===editId);
-    if(progressDB['__new__']){progressDB[editId]=progressDB['__new__'];delete progressDB['__new__'];}
-    // idx can be -1 when the book was deleted on another device while this
-    // modal was open. books[-1] sets a string property that JSON.stringify
-    // drops, so the edit used to vanish behind a cheerful "Updated!".
-    if(idx===-1){
-      toast('That book was removed on another device — your edit was not saved.','err');
-      closeM('bookModal');renderLibrary();return;
-    }
-    bk.updatedAt=Date.now();
-    books[idx]={...books[idx],...bk};
-    if(coverUrl)coversDB[editId]=coverUrl;else if(!document.getElementById('coverUrlInput').value.trim())delete coversDB[editId];
-    toast('Updated!','ok');
-  }else{
-    bk.id='b_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-    bk.addedAt=Date.now();bk.updatedAt=Date.now();bk.loans=[];
-    if(progressDB['__new__']){progressDB[bk.id]=progressDB['__new__'];delete progressDB['__new__'];}
-    books.unshift(bk);logDay(bk.date||localDateStr());
-    if(coverUrl){coversDB[bk.id]=coverUrl;}
-    else if(curItemType==='book'){fetchCoverByTitle(bk.title,bk.author).then(url=>{if(url){coversDB[bk.id]=url;save(SK.covers,coversDB);renderLibrary();}});}
-    toast('Added to your library!','ok');
-  }
-  // Auto-commit any pending journal text so "Save Book" doesn't silently discard it
-  const _pendingJournal=document.getElementById('journalNewEntry')?.value.trim();
-  if(_pendingJournal&&editId){
-    const _jnow=new Date();
-    const _jtime=_jnow.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
-    if(!journalDB[editId])journalDB[editId]=[];
-    journalDB[editId].push({date:localDateStr(_jnow),time:_jtime,text:_pendingJournal});
-    save(SK.journal,journalDB);
-    logDay(localDateStr(_jnow));
-  }
+  bk.id='b_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  bk.addedAt=Date.now();bk.updatedAt=Date.now();bk.loans=[];
+  if(first)progressDB[bk.id]=first;
+  books.unshift(bk);logDay(bk.date||localDateStr());
+  if(coverUrl){coversDB[bk.id]=coverUrl;}
+  else if(curItemType==='book'){fetchCoverByTitle(bk.title,bk.author).then(url=>{if(url){coversDB[bk.id]=url;save(SK.covers,coversDB);renderLibrary();}});}
+  toast('Added to your library!','ok');
   save(SK.books,books);save(SK.prog,progressDB);save(SK.covers,coversDB);
   closeM('bookModal');renderLibrary();renderWishlist();updateHdrStreak();
 }
 
-function deleteBookFromModal(){
-  if(!editId)return;
-  const id=editId;
-  // deleteBook() asks for its own confirmation — asking here too meant every
-  // delete from this modal prompted twice with near-identical wording.
-  closeM('bookModal');
-  deleteBook(id);
-}
 
 function openBookJournal(id){
   const hasEntries=(journalDB[id]||[]).length>0;
@@ -5304,11 +5801,7 @@ function openBookJournal(id){
     showView('journal');
     scrollToBookJournal(id);
   }else{
-    openEditModal(id);
-    setTimeout(()=>{
-      const el=document.getElementById('journalNewEntry');
-      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();}
-    },120);
+    openBookEdit(id,'notes');beEdit('new');
   }
 }
 
@@ -5326,6 +5819,8 @@ async function deleteBook(id){
   delete favQ[id];save(SK.favQ,favQ);   // was leaked, growing every export and push
   if(mindmapDB[id]){delete mindmapDB[id];save(SK.maps,mindmapDB);}
   if(breakdownDB[id]){delete breakdownDB[id];save(SK.bd,breakdownDB);}
+  if(_be&&_be.id===id){const n=_be.depth;_be.dirty=true;closeBookEdit();history.go(-n);}
+  else if(bookHomeOpen())renderBookHome();
   renderLibrary();toast('Removed.','ok');
 }
 
@@ -5397,7 +5892,7 @@ function buildProgressPanel(b, prefix='rp'){
         <label style="display:flex;align-items:center;gap:.45rem;cursor:pointer;font-family:'Lora',serif;font-size:.85rem;color:var(--sage);font-weight:500;user-select:none">
           <input type="checkbox" id="${p}done-${b.id}" style="width:15px;height:15px;cursor:pointer;accent-color:var(--sage)"> Finished this book
         </label>
-        <button class="btn btn-secondary btn-sm" onclick="openEditModal('${b.id}')">Full Edit</button>
+        <button class="btn btn-secondary btn-sm" onclick="openBookEdit('${b.id}')">Full Edit</button>
       </div>
       <button class="btn btn-sage btn-sm" onclick="logProgressAndJournalInline('${b.id}','${prefix}')">💾 Save</button>
     </div>
@@ -5460,7 +5955,7 @@ function markDone(id,date=''){
     save(SK.prog,progressDB);
     undoStreakDays(addedDays);
     saveBooks(b);
-    renderLibrary();renderLists();renderLogSession();updateHdrStreak();refreshVocabViews();
+    renderLibrary();renderLists();renderLogSession();updateHdrStreak();refreshVocabViews();beShow(id);
     toast('Undone','ok');
   });
 }
@@ -5897,13 +6392,13 @@ function showDupNotice(existing){
   el.style.display='flex';
   el.style.cssText+=';display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.45rem 0 .2rem;padding:.5rem .7rem;background:#fef6d8;border:1px solid var(--gold);border-radius:6px;font-size:.84rem;color:var(--ink)';
   el.innerHTML=`<span style="flex:1;min-width:0">${esc(dupDescription(existing))}</span>
-    <button class="btn btn-secondary btn-sm" onclick="openEditModal('${existing.id}')" style="flex-shrink:0">View it</button>`;
+    <button class="btn btn-secondary btn-sm" onclick="openBookEdit('${existing.id}')" style="flex-shrink:0">View it</button>`;
 }
 function checkForDuplicate(){
   const isbn=document.getElementById('isbnInput').value;
   const title=document.getElementById('bTitle').value;
   const author=document.getElementById('bAuthor').value;
-  showDupNotice(findDuplicate(isbn,title,author,editId));
+  showDupNotice(findDuplicate(isbn,title,author,null));
 }
 
 // Last resort when both catalogues miss: Claude searches the web for the ISBN.
@@ -6117,118 +6612,56 @@ function closeScanner(){
 }
 
 // ══════════════════════════════════════════
-// PROGRESS HISTORY (edit modal)
+// CORRECTING SESSIONS
 // ══════════════════════════════════════════
-function renderProgHistoryEdit(bookId, showAll=false){
-  const el=document.getElementById('progHistoryEdit');
-  if(!el)return;
-  const entries=progressDB[bookId]||[];
-  _shownEntries['p|'+bookId]=entries.slice();
-  if(!entries.length){el.innerHTML='';return;}
-
-  const PREVIEW=3;
-  const reversed=[...entries].reverse();
-  const visible=showAll?reversed:reversed.slice(0,PREVIEW);
-  const hasMore=entries.length>PREVIEW;
-
-  // Summary line: best % across all entries
-  const best=bestProgress(bookId);
-  const bestPct=best?Math.min(100,Math.round((best.cur/best.total)*100)):null;
-  const summaryLabel=bestPct!==null
-    ? `${entries.length} session${entries.length!==1?'s':''} · latest ${bestPct}%`
-    : `${entries.length} session${entries.length!==1?'s':''}`;
-
-  const rows=visible.map((e,ri)=>{
-    const idx=entries.length-1-ri;
-    const typeLabel=e.type==='audio'?(e.total===100?'%':'mins'):'p.';
-    return `<div style="display:flex;align-items:center;gap:.4rem;padding:.28rem 0;border-bottom:1px solid var(--line);font-size:.84rem">
-      <input type="date" value="${e.date}" onchange="editProgEntry('${bookId}',${idx},'date',this.value)"
-        style="padding:.2rem .38rem;border:1px solid var(--parchment-dark);border-radius:4px;font-family:'Lora',serif;font-size:.80rem;background:var(--parchment);outline:none;width:112px">
-      ${e.src?`<span class="ph-src" title="Logged from a ${e.src==='word'?'vocabulary word':'highlight'}">${e.src==='word'?'Aa':'✦'}</span>`:`<span style="color:var(--ink-faint);font-size:.77rem;white-space:nowrap">${e.type==='audio'?'🎧':'📄'}</span>`}
-      <input type="number" value="${e.cur}" onchange="editProgEntry('${bookId}',${idx},'cur',+this.value)"
-        style="width:56px;padding:.2rem .38rem;border:1px solid var(--parchment-dark);border-radius:4px;font-family:'Lora',serif;font-size:.83rem;background:var(--parchment);outline:none" placeholder="cur">
-      <span style="color:var(--ink-faint);font-size:.79rem">/</span>
-      <input type="number" value="${e.total||''}" onchange="editProgEntry('${bookId}',${idx},'total',+this.value)"
-        style="width:56px;padding:.2rem .38rem;border:1px solid var(--parchment-dark);border-radius:4px;font-family:'Lora',serif;font-size:.83rem;background:var(--parchment);outline:none" placeholder="total">
-      <span style="color:var(--ink-faint);font-size:.77rem">${typeLabel}</span>
-      <button onclick="delProgEntryEdit('${bookId}',${idx})" style="background:none;border:none;cursor:pointer;color:var(--parchment-dark);font-size:.81rem;margin-left:auto" onmouseover="this.style.color='var(--burgundy)'" onmouseout="this.style.color='var(--parchment-dark)'">✕</button>
-    </div>`;
-  }).join('');
-
-  const toggleBtn=hasMore
-    ? `<button onclick="renderProgHistoryEdit('${bookId}',${!showAll})" style="background:none;border:none;cursor:pointer;font-family:'Lora',serif;font-size:.80rem;color:var(--teal);text-decoration:underline;padding:.25rem 0;display:block">
-        ${showAll?'▴ Show less':` ▾ See all ${entries.length} sessions`}
-      </button>`
-    : '';
-
-  el.innerHTML=`
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem;margin-top:.1rem">
-      <span style="font-size:.79rem;color:var(--ink-light);font-family:'IM Fell English SC',serif;letter-spacing:.05em">Session History</span>
-      <span style="font-size:.77rem;color:var(--ink-faint);font-style:italic">${summaryLabel} · tap to edit</span>
-    </div>
-    ${rows}
-    ${toggleBtn}`;
-}
-
 // Correcting a session. Sync tells entries apart by their content, so the old
 // version is tombstoned or another device would bring it back as a second one.
 // Moving a session to another day takes that day's notes along, once no other
 // session is left there, and moves the streak credit too.
-function editProgEntry(bookId,idx,field,val){
-  const shown=(_shownEntries['p|'+bookId]||[])[idx],list=progressDB[bookId]||[];
-  const i=shown?list.findIndex(e=>entryKey(e)===entryKey(shown)):-1;
-  if(i<0){toast('That session changed on another device — open it again.','err');return;}
-  const old={...list[i]};
-  if(field==='date'&&(!val||val>localDateStr())){
-    toast(val?'That day hasn’t happened yet.':'Pick a day for this session.','err');
-    renderProgHistoryEdit(bookId);return;
-  }
-  if(old[field]===val)return;
-  const e={...old,[field]:val,at:Date.now()};
+// fields: {date, cur}. Returns {status:'edited'|'same'|'gone', moved, notes}.
+function editProgEntry(bookId,key,fields){
+  const list=progressDB[bookId]||[],i=list.findIndex(e=>entryKey(e)===key);
+  if(i<0)return {status:'gone'};
+  const old={...list[i]},e={...old,...fields,at:Date.now()};
+  if(entryKey(e)===key)return {status:'same'};
   if(list.some((x,k)=>k!==i&&entryKey(x)===entryKey(e)))list.splice(i,1); // now the same as another
   else list[i]=e;
-  _shownEntries['p|'+bookId][idx]=e;
   tombstoneEntries('p',bookId,[old]);
-  let notes=0,pair=[];
-  if(field==='date'){
+  const moved=e.date!==old.date;let notes=0;
+  if(moved){
     // One save can log pages and audio together: they move as one.
-    pair=list.filter(x=>x!==e&&x.date===old.date&&x.type!==old.type&&old.at>1&&Math.abs((x.at||0)-old.at)<2000);
+    const pair=list.filter(x=>x!==e&&x.date===old.date&&x.type!==old.type&&old.at>1&&Math.abs((x.at||0)-old.at)<2000);
     tombstoneEntries('p',bookId,pair.map(x=>({...x})));
-    for(const x of pair){x.date=val;x.at=e.at;}
+    for(const x of pair){x.date=e.date;x.at=e.at;}
     sortByDay(list);
-    // Some date pickers report each step on the way; notes already carried keep going.
-    const carried=_carriedNotes.get(shown)||[];
-    const alone=!list.some(x=>x.date===old.date);
-    const moved=moveNotes(bookId,n=>n.date===old.date&&(alone||carried.includes(entryKey(n))),val);
-    if(moved.length)_carriedNotes.set(e,moved);
-    notes=moved.length;
+    if(!list.some(x=>x.date===old.date))notes=moveNotes(bookId,n=>n.date===old.date,e.date);
   }
   save(SK.prog,progressDB);
-  if(field==='date'){
-    moveStreakDay(old.date,val);
-    if(notes)renderJournalEntries(bookId);
-    if(pair.length)renderProgHistoryEdit(bookId);
-    toast(`Moved to ${fmtShortDate(val)}${notes?` with ${notes===1?'its note':`its ${notes} notes`}`:''}`,'ok');
-  }
-  renderLibrary();renderLogSession();
+  if(moved)moveStreakDay(old.date,e.date);
+  return {status:'edited',moved,notes};
 }
-const _carriedNotes=new WeakMap(); // session → keys of the notes that moved with it
+function deleteProgEntry(bookId,key){
+  if(!takeEntry('p',progressDB,bookId,key))return false;
+  save(SK.prog,progressDB);
+  return true;
+}
 
-// Re-dates the notes that match. The clock time belonged to the old day, so it goes.
+// Re-dates the notes that match and says how many. The clock time belonged to
+// the old day, so it goes.
 function moveNotes(bookId,match,date){
-  const list=journalDB[bookId]||[],was=[],keys=[];
+  const list=journalDB[bookId]||[],was=[];
   for(let i=0;i<list.length;i++){
     if(!match(list[i]))continue;
     was.push(list[i]);
     const n={...list[i],date,at:Date.now()};delete n.time;
-    list[i]=n;keys.push(entryKey(n));
+    list[i]=n;
   }
-  if(!was.length)return keys;
+  if(!was.length)return 0;
   const seen=new Set();
   journalDB[bookId]=sortByDay(list.filter(n=>{const k=entryKey(n);return !seen.has(k)&&seen.add(k);}));
   tombstoneEntries('j',bookId,was);
   save(SK.journal,journalDB);
-  return keys;
+  return was.length;
 }
 // Reading moved between days: credit the new one, and take the old one back if
 // nothing else happened on it.
@@ -6239,13 +6672,6 @@ function moveStreakDay(from,to){
   updateHdrStreak();
 }
 
-async function delProgEntryEdit(bookId,idx){
-  if(!await appAsk({title:'Remove this progress entry?',ok:'Remove',danger:true}))return;
-  const gone=takeShownEntry('p',bookId,idx);
-  if(gone){tombstoneEntries('p',bookId,[gone]);save(SK.prog,progressDB);}
-  renderProgHistoryEdit(bookId);
-  renderLibrary();renderLogSession();
-}
 
 // ══════════════════════════════════════════
 // LISTS VIEW
@@ -6590,7 +7016,7 @@ function loanStamp(date){
   const d=new Date(date+'T12:00:00');
   return `${d.toLocaleDateString('en-US',{month:'short'}).toUpperCase()} ${d.getDate()} ${d.getFullYear()}`;
 }
-function openLoan(id){openEditModal(id);switchModalTab('location');}
+function openLoan(id){openBookEdit(id,'copies');const h=document.getElementById('beLoans');if(h)h.scrollIntoView();}
 function renderLoaned(){
   const el=document.getElementById('loanedContent'),people=loansByBorrower(books),today=localDateStr();
   if(!people.length){el.innerHTML=`<div class="empty"><span class="icon">📤</span><h3>Nothing loaned out</h3><p>Log a loan when editing any book.</p></div>`;return;}
@@ -7161,7 +7587,7 @@ function buildLogCard(b){
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.55rem">
         <div style="display:flex;gap:.12rem">${stars}</div>
         <div style="display:flex;gap:.5rem;align-items:center">
-          <button onclick="openEditModal('${b.id}')" style="padding:.35rem .8rem;border:1px solid var(--parchment-dark);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--ink-light);cursor:pointer;white-space:nowrap">✏︎ Edit</button>
+          <button onclick="openBookEdit('${b.id}')" style="padding:.35rem .8rem;border:1px solid var(--parchment-dark);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--ink-light);cursor:pointer;white-space:nowrap">✏︎ Edit</button>
           <button onclick="logSessionFinish('${b.id}',this)" style="padding:.35rem .8rem;border:1px solid var(--sage);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--sage);cursor:pointer;white-space:nowrap">🏁 Finished this book</button>
         </div>
       </div>
@@ -7288,23 +7714,9 @@ function logSessionFinish(id, el){
   },950);
 }
 
-function clearFinalReview(){document.querySelectorAll('.final-review').forEach(el=>{el.classList.remove('final-review');el.querySelector('.final-review-tip')?.remove();});}
 
-// The book's editor, opened at My Reading with the review box ready.
-function openFinalReview(id){
-  openEditModal(id);
-  switchModalTab('reading');
-  const ta=document.getElementById('bNotes');if(!ta)return;
-  const fg=ta.closest('.fg');
-  if(fg){
-    fg.classList.add('final-review');
-    let tip=fg.querySelector('.final-review-tip');
-    if(!tip){tip=vEl('div','final-review-tip','🎉 Finished! Your final review — what will you want to remember?');fg.prepend(tip);}
-  }
-  ta.scrollIntoView({block:'center'});
-  ta.focus();
-  ta.setSelectionRange(ta.value.length,ta.value.length);
-}
+// The book's editor, opened at the review, ready to type.
+function openFinalReview(id){openBookEdit(id,'review');beEdit('review-final');}
 
 function logQuick(id, note){
   // Snapshot for undo. The journal too: logging can write a journal entry,
@@ -7875,9 +8287,10 @@ function toastUndo(msg,undoFn,duration=5000){
   // esc(msg) — callers interpolate book titles into this, and it is the one
   // toast path that uses innerHTML.
   el.innerHTML=`<span style="flex:1">${esc(msg)}</span><button style="background:none;border:1px solid rgba(255,255,255,.45);color:inherit;padding:.18rem .6rem;border-radius:4px;cursor:pointer;font-family:'Lora',serif;font-size:.80rem;white-space:nowrap;flex-shrink:0">Undo</button><div style="position:absolute;bottom:0;left:0;height:2px;background:rgba(255,255,255,.35);width:100%;transform-origin:left;animation:toastBar ${duration}ms linear forwards"></div>`;
-  el.querySelector('button').onclick=()=>{undoFn();el.remove();};
+  el.querySelector('button').onclick=()=>{el.remove();undoFn();};
   wrap.appendChild(el);
   setTimeout(()=>el.remove(),duration);
+  return el;
 }
 
 // Audio helpers — new entries store percent (cur/100); older entries stored
@@ -8413,7 +8826,6 @@ function initMindmaps(){
   $('mmRegen').addEventListener('click',()=>{if(_mm)confirmRegenerate();});
   $('mmCreate').addEventListener('click',()=>{if(_mm)generateMindmap(_mm.bookId);});
   $('mmSheetScrim').addEventListener('click',closeMindmapSheet);
-  $('mmOpenBtn').addEventListener('click',()=>{if(editId)openMindmap(editId);});
   $('mmAutoToggle').addEventListener('change',e=>setMindmapAuto(e.target.checked));
   $('nextReadBtn').addEventListener('click',()=>openNextReads());
   $('linksBtn').addEventListener('click',()=>openConnections());
@@ -8672,7 +9084,7 @@ function bookNotesKids(b,withReview){
 function openBook(id){
   const b=books.find(x=>x.id===id);
   if(b&&b.status==='read'&&b.itemType!=='article')openBookHome(id);
-  else openEditModal(id);
+  else openBookEdit(id);
 }
 let _bh=null; // {bookId, tab}
 const BH_TABS=[['report','Report'],['breakdown','Breakdown'],['map','Map'],['notes','Your notes'],['review','Review']];
@@ -8701,7 +9113,7 @@ function renderBookHome(){
   const row=vEl('div','bh-bar-in');
   const back=vEl('button','bh-back','‹');back.type='button';back.setAttribute('aria-label','Back');back.addEventListener('click',closeBookHome);
   const edit=vEl('button','bh-edit','✏️ Edit');edit.type='button';edit.id='bhEdit';
-  edit.addEventListener('click',()=>{openEditModal(b.id);document.getElementById('bookModal').style.zIndex='8320';});
+  edit.addEventListener('click',()=>openBookEdit(b.id));
   const mid=vEl('div','bh-bar-t');
   const h=vEl('h2','bh-bar-title',b.title||'Untitled');h.id='bhTitle';
   mid.append(vEl('span','bh-kicker','YOUR BOOK'),h);
@@ -9793,7 +10205,6 @@ async function runMindmapQueue(){
       }finally{
         _mmBusy.delete(b.id);
         if(_mm&&_mm.bookId===b.id)renderMindmapView();
-        if(editId===b.id)refreshMindmapButton(b);
       }
     }
   }finally{_mmAutoRunning=false;renderMindmapAutoStatus();}
@@ -9826,13 +10237,6 @@ function setMindmapAuto(on){
   renderMindmapAutoStatus();
 }
 
-// The book editor's button: only for finished books.
-function refreshMindmapButton(b){
-  const wrap=document.getElementById('mmOpenWrap');
-  const ok=b&&b.status==='read'&&b.itemType!=='article';
-  wrap.style.display=ok?'':'none';
-  if(ok)document.getElementById('mmOpenBtn').textContent=mindmapDB[b.id]?'🧠 Open mind map':'🧠 Make a mind map';
-}
 
 // ══════════════════════════════════════════
 // DAILY DEEP DIVE
@@ -10485,7 +10889,7 @@ function renderCopyReview(){
     const bt=vEl('button','copy-review-row');bt.type='button';
     const t=vEl('span','next-text');t.append(vEl('b',null,b.title||'Untitled'),vEl('small',null,copiesText(bookCopies(b))||'No format recorded'));
     bt.append(t,vEl('span','copy-review-go','Check ›'));
-    bt.addEventListener('click',()=>{openEditModal(b.id);switchModalTab('location');});
+    bt.addEventListener('click',()=>openBookEdit(b.id,'copies'));
     return bt;
   }));
 }
@@ -10581,7 +10985,8 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     if(vis('sessionModal')){closeReadingSession();return;}
     if(vis('scannerModal')){closeScanner();return;}
     if(vis('discModal')){closeM('discModal');return;}
-    if(vis('bookModal')){closeM('bookModal');}
+    if(_be){if(!e.defaultPrevented&&!beCovered())beBack();return;}
+    if(vis('bookModal'))closeM('bookModal');
   });
 });
 

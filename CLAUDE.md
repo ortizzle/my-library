@@ -36,6 +36,15 @@ declared separately and are deliberately **not** in `SK`, because `SK` is what g
 exported and cleared. Anything that iterates `SK` to reset state must decide
 explicitly whether the Gist keys should go too.
 
+## The book editor
+
+`openBookEdit(id, section, form)` is the only way to edit a book: a menu, then one
+screen per section (`BE_SECTIONS`). Chris's rules for it: every section reads first
+and edits on a tap; a line with no data isn't tappable, it only offers "＋ Add".
+Finishing or leaving a form saves, always with Undo: book fields through
+`beChange()`, sessions and notes through `withEntryUndo()` (both are sync-safe).
+`#bookModal` is only for adding a book.
+
 ## Breakdowns
 
 A finished book's **Breakdown** tab is Claude's first-person read of the book
