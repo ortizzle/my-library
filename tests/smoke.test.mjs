@@ -4162,6 +4162,12 @@ test('Loaned Out: a checkout card per borrower, every row alike, and Returned ca
   assert.equal(await page.evaluate(() => books[1].loans[0].returnedDate), '2026-03-01', 'the earlier loan is untouched');
   await page.locator('.lcard-book').first().click();
   assert.equal(await page.isVisible('#loanEntriesList'), true, 'the title opens the loan to edit');
+  assert.deepEqual(await page.$$eval('#loanEntriesList .lcard-stamp', els => els.map(e => e.textContent)),
+                   ['AUG 1 2026', 'FEB 1 2026', 'MAR 1 2026'], 'newest loan first, then the old one out and back');
+  assert.equal(await page.locator('#loanEntriesList .lcard-back').count(), 1, 'only the open loan can be returned');
+  await page.click('#loanEntriesList .lcard-back');
+  assert.equal(await page.locator('#loanEntriesList .lcard-stamp.back').count(), 2);
+  assert.ok(await page.evaluate(() => books[1].loans[1].returnedDate), 'the right loan was closed');
   assert.deepEqual(errors, []);
   await ctx.close();
 });

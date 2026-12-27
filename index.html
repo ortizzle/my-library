@@ -429,13 +429,6 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 /* LOAN HISTORY */
 .loan-history-wrap{margin-top:.52rem;padding-top:.52rem;border-top:1px dashed var(--parchment-dark)}
 .loan-history-wrap>h4{font-family:'Playfair Display',serif;font-size:.89rem;color:var(--ink-light);margin-bottom:.42rem;display:flex;align-items:center;justify-content:space-between}
-.loan-entry{background:var(--parchment);border:1px solid var(--parchment-dark);border-radius:6px;padding:.52rem .68rem;margin-bottom:.38rem;font-size:.83rem}
-.loan-entry-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.22rem;flex-wrap:wrap;gap:.28rem}
-.loan-entry-who{font-family:'Playfair Display',serif;font-weight:600;font-size:.85rem}
-.les-out{background:#fde8e8;color:var(--burgundy);font-family:'IM Fell English SC',serif;font-size:.72rem;letter-spacing:.07em;padding:.09rem .36rem;border-radius:20px}
-.les-returned{background:#e6f0e6;color:var(--sage);font-family:'IM Fell English SC',serif;font-size:.72rem;letter-spacing:.07em;padding:.09rem .36rem;border-radius:20px}
-.loan-entry-dates{color:var(--ink-faint);font-size:.79rem;display:flex;gap:.55rem;flex-wrap:wrap}
-.loan-entry-note{font-style:italic;color:var(--ink-faint);margin-top:.16rem;font-size:.79rem}
 .loan-add-form{background:var(--parchment);border:1px dashed var(--parchment-dark);border-radius:6px;padding:.62rem .78rem;margin-bottom:.42rem}
 .loan-add-form h5{font-family:'Playfair Display',serif;font-size:.85rem;margin-bottom:.48rem;color:var(--ink-light)}
 
@@ -1131,6 +1124,13 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .lcard-note{display:block;margin-top:.25rem;font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:#6f6345;overflow-wrap:anywhere}
 .lcard-back{min-height:48px;padding:0 .8rem;border:1.5px solid var(--sage);border-radius:var(--r-sm);background:none;color:var(--sage);font-family:'Lora',serif;font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .lcard-back:active{background:var(--sage);color:#fff}
+.lcard-stamp.back{color:#2f5a86}
+.lh-row{padding:.75rem 1rem .5rem}
+.lh-row+.lh-row{border-top:1px solid #b9cbd8}
+.lh-dates{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.35rem;font-family:'Lora',serif;font-size:.8rem;color:#6f6345}
+.lh-when .lcard-k{margin-bottom:.15rem}
+.lh-acts{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
+.lh-remove{margin-left:auto;min-height:48px;padding:0 .4rem;border:0;background:none;color:#6f6345;font-family:'Lora',serif;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* TOAST */
 .toast-wrap{position:fixed;bottom:5.8rem;right:1.28rem;z-index:200;display:flex;flex-direction:column;gap:.38rem;pointer-events:none}
@@ -5177,21 +5177,17 @@ function renderLoanEntries(bookId){
   const loans=b?.loans||[];
   const el=document.getElementById('loanEntriesList');
   if(!loans.length){el.innerHTML=`<p style="font-size:.81rem;color:var(--ink-faint);font-style:italic;padding:.28rem 0">No loan history yet.</p>`;return;}
-  el.innerHTML=[...loans].reverse().map((l,ri)=>{
-    const idx=loans.length-1-ri;const isOut=!l.returnedDate;
-    return `<div class="loan-entry">
-      <div class="loan-entry-head">
-        <span class="loan-entry-who">${esc(l.to)}</span>
-        <span class="${isOut?'les-out':'les-returned'}">${isOut?'Out':'Returned'}</span>
+  // The book's own checkout card: newest loan first, stamped out and back in.
+  const stamp=(k,d,back)=>`<span class="lh-when"><span class="lcard-k">${k}</span>${d?`<span class="lcard-stamp${back?' back':''}">${loanStamp(d)}</span>`:'<span>No date</span>'}</span>`;
+  el.innerHTML=`<div class="lcard">${loans.map((l,idx)=>`<div class="lh-row">
+      <div class="lcard-name">${esc(l.to)}</div>
+      <div class="lh-dates">${stamp('Out',l.date)}${l.returnedDate?stamp('Returned',l.returnedDate,true):''}</div>
+      ${l.note?`<div class="lcard-note">${esc(l.note)}</div>`:''}
+      <div class="lh-acts">
+        ${l.returnedDate?'':`<button type="button" class="lcard-back" onclick="markLoanReturned('${bookId}',${idx})">✓ Returned</button>`}
+        <button type="button" class="lh-remove" onclick="deleteLoan('${bookId}',${idx})">Remove</button>
       </div>
-      <div class="loan-entry-dates">${l.date?`<span>Out: ${fmtDate(l.date)}</span>`:''} ${l.returnedDate?`<span>Returned: ${fmtDate(l.returnedDate)}</span>`:''}</div>
-      ${l.note?`<div class="loan-entry-note">${esc(l.note)}</div>`:''}
-      <div style="display:flex;gap:.33rem;margin-top:.32rem">
-        ${isOut?`<button class="btn btn-sage btn-xs" onclick="markLoanReturned('${bookId}',${idx})">✓ Returned</button>`:''}
-        <button class="btn btn-secondary btn-xs" style="color:var(--burgundy)" onclick="deleteLoan('${bookId}',${idx})">Remove</button>
-      </div>
-    </div>`;
-  }).join('');
+    </div>`).reverse().join('')}</div>`;
 }
 
 // ══════════════════════════════════════════
