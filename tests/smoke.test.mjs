@@ -3089,7 +3089,7 @@ test('finishing a book on Today goes straight to its final review', async () => 
   assert.equal(await page.evaluate(() => books[0].status), 'read');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'beReview');
   await page.fill('#beReview', 'A classic for a reason.');
-  await page.click('.be-star >> nth=3');
+  await page.click('#bookEdit .be-star >> nth=3');
   assert.equal(await page.inputValue('#beReview'), 'A classic for a reason.', 'rating doesn’t disturb the typing');
   await page.click('#beBack');                      // leaving saves it
   await page.waitForFunction(() => !bookEditOpen());
@@ -3937,7 +3937,7 @@ test('a finished book opens its home page: a slim bar, and Report / Breakdown / 
   await page.click('#bookHome .bh-tab:text-is("Report")');
   await page.click('#bhEdit');
   assert.equal(await page.isVisible('#bookEdit'), true);
-  await page.click('.be-star >> nth=4');
+  await page.click('#bookEdit .be-star >> nth=4');
   await page.click('#beClose');
   await page.waitForFunction(() => !bookEditOpen());
   assert.match(await page.textContent('#bookHome .rp-stars'), /★★★★★/);
@@ -4184,7 +4184,7 @@ test('status, rating and dates save at once and can be undone', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   const d = await seedEditor(page);
   await page.evaluate(() => openBookEdit('b1'));
-  await page.click('.be-star >> nth=3');
+  await page.click('#bookEdit .be-star >> nth=3');
   assert.equal((await storedBooks(page))[0].rating, 4);
   await page.click('.toast button');
   assert.equal((await storedBooks(page))[0].rating || 0, 0);
@@ -4342,8 +4342,85 @@ test('Look up again refreshes a book from the catalogue, with Undo; a loan is ad
   assert.equal(await page.textContent('.lcard-name'), 'Sam');
   // The old form still adds books, and only adds.
   await page.evaluate(() => { showView('library'); openAddModal(); });
-  for (const s of ['#bTitle', '#bStatus', '#bNotes', '#copyPick']) assert.equal(await page.isVisible(s), true, s);
+  for (const s of ['#titleSearchInput', '#addByHand', '#addStatus', '#copyPick']) assert.equal(await page.isVisible(s), true, s);
   // Console noise from the blocked cover image isn't ours.
+  assert.deepEqual(errors.filter(e => !/Failed to load resource|ERR_/.test(e)), []);
+  await ctx.close();
+});
+
+test('Add a book: only the questions that fit are asked, and only their answers are saved', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.evaluate(() => { showView('library'); openAddModal(); });
+  const shown = async () => (await Promise.all(['ratingWrap', 'datesSection', 'dateFinishedWrap', 'progressSection', 'notesWrap', 'ownershipSection'].map(async i => await page.isVisible('#' + i) ? i : ''))).filter(Boolean);
+  const pick = v => page.click(`#addStatus [data-v="${v}"]`);
+  assert.equal(await page.isVisible('#bTitle'), false, 'search first');
+  assert.deepEqual(await shown(), ['ownershipSection']);
+  await pick('read');
+  assert.deepEqual(await shown(), ['ratingWrap', 'datesSection', 'dateFinishedWrap', 'notesWrap', 'ownershipSection']);
+  await page.click('#ratingInput [data-v="4"]');
+  await page.fill('#bNotes', 'Loved it');
+  await page.fill('#bDate', '2020-01-02');
+  await page.click('#addSave');
+  assert.equal(await page.isVisible('#bTitle'), true, 'a missing title opens the fields');
+  await page.fill('#bTitle', 'Sample'); await page.fill('#bAuthor', 'A. Writer');
+  await page.fill('#bStartDate', '2020-02-02');
+  await page.click('#addSave');
+  assert.equal((await storedBooks(page)).length, 0, 'finished before it started');
+  await pick('wishlist');
+  assert.deepEqual(await shown(), ['notesWrap']);
+  await pick('reading');
+  assert.deepEqual(await shown(), ['datesSection', 'progressSection', 'ownershipSection']);
+  await page.fill('#progCurPage', '20'); await page.fill('#progTotalPage', '300');
+  assert.equal(await page.evaluate(() => document.getElementById('addBody').scrollWidth > document.getElementById('addBody').clientWidth), false, 'fits 360px');
+  await page.click('#addSave');
+  const [b] = await storedBooks(page);
+  assert.deepEqual([b.status, b.rating, b.notes, b.date, b.yearOnly, b.startDate], ['reading', 0, '', '', null, '2020-02-02']);
+  assert.deepEqual(await page.evaluate(id => progressDB[id].map(e => [e.cur, e.total, e.type]), b.id), [[20, 300, 'pages']]);
+  assert.equal(await page.isVisible('#bookModal'), false);
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).overflow), 'hidden');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Add a book: one search box, a match to check, Back, and the newest lookup wins', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  let slow;
+  await page.route('**://openlibrary.org/search.json**', r => r.fulfill({ json: { docs: [
+    { title: 'First <i>x</i>', author_name: ['One'], isbn: ['9780441172719'], cover_i: 7 }, { title: 'Second', author_name: ['Two'], cover_i: 8, number_of_pages_median: 210 }] } }));
+  await page.route('**://openlibrary.org/api/books**', async r => { await new Promise(ok => { slow = ok; }); await r.fulfill({ json: { 'ISBN:9780441172719': { title: 'First', subjects: [{ name: 'Science fiction' }], number_of_pages: 999 } } }); });
+  await page.evaluate(() => { showView('library'); openAddModal(); });
+  await page.click('#addStatus [data-v="wishlist"]');
+  await page.fill('#titleSearchInput', 'sample'); await page.press('#titleSearchInput', 'Enter');
+  await page.locator('.be-hit').nth(1).waitFor();
+  assert.match(await page.locator('.be-hit').first().textContent(), /<i>x<\/i>/);
+  await page.locator('.be-hit').first().click();
+  await page.fill('#titleSearchInput', 'sample'); await page.click('#addSearch');
+  await page.locator('.be-hit').nth(1).click();
+  slow(); await page.waitForTimeout(300);
+  assert.equal(await page.textContent('#addFoundTitle'), 'Second');
+  assert.deepEqual(await page.evaluate(() => ['bTitle', 'isbnInput', 'bGenre', 'progTotalPage'].map(i => document.getElementById(i).value)), ['Second', '', '', '210']);
+  assert.equal(await page.isVisible('#bTitle'), false, 'the match reads first');
+  // A scan from the form keeps the status already chosen.
+  await page.evaluate(() => { document.getElementById('scannerModal').style.display = 'flex'; });
+  assert.equal(await page.evaluate(() => !!document.elementFromPoint(200, 300).closest('#scannerModal')), true, 'the scanner is in front');
+  await page.goBack(); await page.waitForTimeout(100);
+  assert.deepEqual([await page.isVisible('#scannerModal'), await page.isVisible('#bookModal')], [false, true]);
+  await page.click('#addFound');
+  assert.equal(await page.isVisible('#bTitle'), true);
+  await page.click('#addSave');
+  await page.waitForFunction(() => books.length === 1);
+  assert.deepEqual(await page.evaluate(() => [books[0].title, books[0].status, /id\/8-M/.test(coversDB[books[0].id])]), ['Second', 'wishlist', true]);
+  // An untouched form closes on Back; one with something typed asks first.
+  await page.evaluate(() => openAddModal());
+  await page.goBack();
+  await page.waitForFunction(() => document.getElementById('bookModal').style.display === 'none');
+  await page.evaluate(() => { openAddModal(); addByHand(); window.__asked = 0; const a = appAsk; appAsk = o => { __asked++; return Promise.resolve(__asked > 1); }; });
+  await page.fill('#bTitle', 'Half');
+  await page.goBack(); await page.waitForTimeout(100);
+  assert.deepEqual([await page.isVisible('#bookModal'), await page.inputValue('#bTitle')], [true, 'Half']);
+  await page.click('#addClose');
+  await page.waitForFunction(() => document.getElementById('bookModal').style.display === 'none');
   assert.deepEqual(errors.filter(e => !/Failed to load resource|ERR_/.test(e)), []);
   await ctx.close();
 });
@@ -4698,6 +4775,7 @@ test('closing a practice part before finishing it stops the run there', async ()
 test('adding a book records each format as owned or borrowed, and location follows an owned print copy', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await page.evaluate(() => { showView('library'); openAddModal(); });
+  await page.click('#addByHand');
   await page.fill('#bTitle', 'Fruit Fly');
   await page.fill('#bAuthor', 'Josh Silver');
   assert.deepEqual(await page.locator('#copyPick .copy-fmt').allTextContents(), ['📗Print', '📱eBook', '🎧Audio']);

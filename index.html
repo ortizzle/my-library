@@ -194,25 +194,7 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .bh-stat span{font-size:.76rem;color:var(--ink-light)}
 .bh-note{font-size:.88rem;color:var(--ink-light);line-height:1.5;margin:0 0 .9rem}
 .bh-body .cp-sec{scroll-margin-top:4.5rem}
-.copy-q-text{font-size:.84rem;color:var(--ink-light);margin:-.2rem 0 .4rem}
-.copy-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-bottom:.55rem}
-.copy-fmt{display:flex;align-items:center;justify-content:center;gap:.25rem;min-height:36px;padding:0 .3rem;border:1px solid var(--parchment-dark);border-radius:20px;background:var(--cream);color:var(--ink-light);font:600 .8rem 'Lora',serif;cursor:pointer}
-.copy-fmt.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.copy-rows{display:grid;gap:.4rem}
-.copy-row{padding:.45rem .6rem .55rem;border:1px solid var(--parchment-dark);border-radius:12px;background:var(--cream)}
-.copy-row.on{border-color:var(--gold)}
-.copy-head{display:flex;align-items:center;gap:.5rem}
-.copy-head .copy-q{flex:1;margin:0}
-.copy-q{margin:0 0 .35rem;font:600 .84rem 'Playfair Display',serif;color:var(--ink);line-height:1.4}
-.copy-q-sub{margin:.5rem 0 .3rem;font:400 .76rem 'Lora',serif;color:var(--ink-light)}
 .copy-ico{font-size:.9rem}
-.copy-seg{display:flex;gap:.3rem;flex:0 0 auto}
-.copy-opt{min-width:4.6rem;min-height:34px;border:1px solid var(--parchment-dark);border-radius:18px;background:#fff;color:var(--ink-light);font:600 .78rem 'Lora',serif;cursor:pointer;padding:0 .5rem}
-.copy-opt.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.copy-notes{display:flex;flex-wrap:wrap;gap:.3rem}
-.copy-note-chip{min-height:32px;padding:0 .65rem;border:1px solid var(--parchment-dark);border-radius:16px;background:#fff;color:var(--ink);font:.76rem 'Lora',serif;cursor:pointer}
-.copy-note-chip.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.copy-note{margin-top:.4rem;min-height:40px;padding:0 .75rem;border:1px solid var(--parchment-dark);border-radius:8px;background:#fff;font:1rem 'Lora',serif;color:var(--ink);box-sizing:border-box;width:100%}
 .b-borrowed{letter-spacing:-.15em}
 .link-btn{border:0;background:none;padding:0;color:var(--burgundy);font:inherit;text-decoration:underline;cursor:pointer}
 .usage-sub{font:italic 400 .78rem 'Lora',serif;color:var(--ink-faint)}
@@ -978,11 +960,8 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .modal-body{flex:1;overflow-y:auto;padding:0 1.6rem 1rem}
 .modal-hdr{padding:1.4rem 1.6rem .9rem;flex-shrink:0}
 .modal-foot{flex-shrink:0;margin-top:0;padding:0.8rem 1.6rem 1.2rem}
-.modal-tab-panel{padding-top:.9rem}
 /* Add mode: hide tabs, stack all panels */
-#bookModal .modal-tab-panel+.modal-tab-panel{border-top:2px dashed var(--parchment-dark);padding-top:.9rem;margin-top:.4rem}
 /* Title search results */
-.title-search-results{background:var(--cream);border:1px solid var(--parchment-dark);border-radius:6px;overflow:hidden;margin-bottom:.6rem;box-shadow:0 4px 12px var(--shadow)}
 @keyframes su{from{transform:translateY(15px);opacity:0}to{transform:translateY(0);opacity:1}}
 .modal-hdr{display:flex;justify-content:space-between;align-items:flex-start}
 .modal-title{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:600}
@@ -997,40 +976,11 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .fg textarea{resize:vertical;min-height:68px;line-height:1.56}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem}
-.inline-check{display:flex;align-items:center;gap:.38rem;font-size:.83rem;color:var(--ink-light);cursor:pointer;margin-top:.28rem}
-
-.isbn-bar{display:flex;gap:.4rem;align-items:stretch;margin-bottom:1rem;padding:.8rem .9rem;background:var(--parchment);border:1px solid var(--parchment-dark);border-radius:var(--r)}
-.isbn-bar input{flex:1;padding:.4rem .68rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.88rem;outline:none;transition:border-color .2s}
-.isbn-bar input:focus{border-color:var(--burgundy)}
 /* Lookup rows: the text box takes what's left; buttons never push past the edge. */
-.lk-row{display:flex;gap:.4rem;align-items:stretch;min-width:0}
-.lk-row input{min-width:0;min-height:44px}
-.lk-btn{flex-shrink:0;white-space:nowrap;justify-content:center}
-.lk-icon{flex-shrink:0;width:48px;min-height:44px;padding:0;justify-content:center;font-size:1.15rem}
-.isbn-status{font-size:.79rem;color:var(--ink-faint);margin-top:.33rem;font-style:italic;min-height:1em}
-.isbn-ok{color:var(--sage);font-style:normal;font-weight:500}.isbn-err{color:var(--burgundy)}
-
-.fmt-grp,.list-grp{display:flex;gap:.3rem;flex-wrap:wrap}
-.fmt-chip,.list-chip{padding:.22rem .68rem;border-radius:20px;border:1px solid var(--parchment-dark);background:transparent;color:var(--ink-light);cursor:pointer;font-family:'Lora',serif;font-size:.80rem;transition:all .2s;user-select:none}
-.fmt-chip.on{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
-.fmt-chip.on.fc-ebook{background:var(--navy);border-color:var(--navy)}
-.fmt-chip.on.fc-audio{background:var(--sage);border-color:var(--sage)}
-.list-chip.on.lc-tbr{background:var(--rose);border-color:var(--rose);color:#fff}
-.list-chip.on.lc-fav{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.list-chip.on.lc-dnf{background:var(--navy);border-color:var(--navy);color:#fff}
-
-.own-section{background:var(--parchment);border:1px solid var(--parchment-dark);border-radius:var(--r);padding:.8rem .9rem;margin-bottom:.85rem}
-.own-section h4{font-family:'Playfair Display',serif;font-size:.88rem;margin-bottom:.6rem;color:var(--ink-light)}
 .src-row{display:none;margin-top:.33rem}
 .src-row.show{display:block}
 .src-row input{width:100%;padding:.36rem .62rem;border:1px dashed var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.83rem;outline:none}
 .src-row input:focus{border-color:var(--burgundy)}
-
-.prog-type-tabs{display:flex;gap:.32rem;margin-bottom:.82rem}
-.prog-tab{padding:.26rem .7rem;border-radius:20px;border:1px solid var(--parchment-dark);background:transparent;color:var(--ink-light);cursor:pointer;font-family:'Lora',serif;font-size:.81rem;transition:all .2s;user-select:none}
-.prog-tab.active{background:var(--amber);color:#fff;border-color:var(--amber)}
-.prog-fields{display:flex;gap:.7rem;align-items:flex-end}
-.prog-fields .fg{flex:1;margin-bottom:0}
 .big-pct{font-family:'Playfair Display',serif;font-size:2.7rem;font-weight:700;color:var(--amber);line-height:1;text-align:center;margin:.82rem 0 .2rem}
 .big-sub{font-size:.83rem;color:var(--ink-faint);font-style:italic;text-align:center;margin-bottom:.8rem}
 .prog-history h4{font-family:'Playfair Display',serif;font-size:.87rem;color:var(--ink-light);margin:.85rem 0 .42rem}
@@ -1041,16 +991,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .prog-entry-note{flex:1;font-style:italic;color:var(--ink-faint)}
 .prog-entry-del{background:none;border:none;cursor:pointer;color:var(--parchment-dark);font-size:.79rem;transition:color .13s;padding:0 .1rem}.prog-entry-del:hover{color:var(--burgundy)}
 
-.star-input{display:flex;gap:3px}
-.star-input .star{font-size:1.25rem;cursor:pointer;color:var(--parchment-dark);transition:color .11s,transform .11s}
-.star-input .star.on{color:var(--gold)}.star-input .star:hover{transform:scale(1.16)}
-
 /* COVER PREVIEW */
-.cover-preview-wrap{display:flex;gap:.72rem;align-items:flex-start;margin-bottom:.85rem;padding:.72rem;background:var(--parchment);border:1px solid var(--parchment-dark);border-radius:var(--r)}
-.cover-preview-img{width:50px;height:70px;border-radius:3px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0;background:var(--parchment-dark)}
-.cover-preview-ph{width:50px;height:70px;border-radius:3px;background:var(--parchment-dark);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
-.cover-preview-info{flex:1;min-width:0}
-.cover-preview-info p{font-size:.79rem;color:var(--ink-faint);font-style:italic;line-height:1.48}
 
 /* DISCUSSION */
 .disc-panel{background:linear-gradient(135deg,#fdf8ee,var(--parchment));border:1px solid var(--parchment-dark);border-radius:var(--r);padding:.98rem}
@@ -1092,6 +1033,20 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .hint{font-size:.79rem;color:var(--ink-faint);font-style:italic;margin-top:.28rem;line-height:1.46}
 
 /* LOANED */
+/* Adding a book: the editor's look, as one short form */
+#bookModal{position:fixed;inset:0;z-index:8310;flex-direction:column;background:var(--parchment);color:var(--ink);font-family:'Lora',serif;font-size:1rem;line-height:1.5}
+#bookModal>*{width:100%;max-width:640px;margin-inline:auto}#bookModal .be-bar{flex:none}#bookModal .be-back{font-size:1.2rem}
+#bookModal :is(h2,h3){font-family:'Playfair Display',serif}#bookModal h2:focus{outline:none}
+#bookModal button{font-family:'Lora',serif;cursor:pointer}#bookModal button:focus-visible{outline:3px solid var(--gold-lt);outline-offset:-3px}
+#addBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:2rem}
+.add-foot{flex:none;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--cream)}
+#addFound{grid-template-columns:78px minmax(0,1fr) auto;gap:1rem}#addFound b{font:700 1.2rem/1.2 'Playfair Display',serif;overflow-wrap:anywhere}
+.add-stars{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#isbnStatus:empty{display:none}#isbnStatus.isbn-err{color:#a8342b}#isbnStatus.isbn-ok{color:var(--sage)}
+.copy-row{padding:.9rem 1rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+.copy-row>*+*{margin-top:.7rem}.copy-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.copy-q{font:600 1.05rem 'Playfair Display',serif}.copy-q-sub{font:.94rem 'Lora',serif;color:var(--ink-light)}
+.copy-fmt .copy-ico{margin-right:.4rem}.copy-seg,.copy-notes{display:flex;flex-wrap:wrap;gap:.5rem}
 /* The book editor: a menu of what is known, then one screen per thing */
 #bookEdit{position:fixed;inset:0;z-index:8320;background:var(--parchment);overflow-y:auto;overscroll-behavior:contain;color:var(--ink);font-family:'Lora',serif;font-size:1rem;line-height:1.5}
 #bookEdit>*{max-width:640px;margin-inline:auto}
@@ -1133,8 +1088,8 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
 .be-pen{color:var(--burgundy);font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9fb0cc}
 .be-form{padding:1rem;border:2px solid var(--burgundy);border-radius:12px;background:#fff}.be-form>*+*{margin-top:.9rem}.be-stack{display:grid;gap:.9rem}.be-form-h{font-size:1.1rem}
 .be-field{display:block}.be-field>span{display:block;margin-bottom:.25rem;font-size:.94rem;color:var(--ink-light)}
-.be-form :is(input,textarea,select){display:block;width:100%;min-height:50px;padding:.6rem .75rem;border:1px solid #b9b3a3;border-radius:10px;background:var(--cream);color:var(--ink);font:1rem/1.5 'Lora',serif}
-.be-form textarea{resize:vertical}.be-form :is(input,textarea,select):focus{outline:3px solid var(--gold-lt);outline-offset:0}
+:is(.be-form,.be-in) :is(input,textarea,select){display:block;width:100%;min-height:50px;padding:.6rem .75rem;border:1px solid #b9b3a3;border-radius:10px;background:var(--cream);color:var(--ink);font:1rem/1.5 'Lora',serif}
+.be-form textarea{resize:vertical}:is(.be-form,.be-in) :is(input,textarea,select):focus{outline:3px solid var(--gold-lt);outline-offset:0}
 .be-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.75rem;align-items:end}
 .be-foot{display:flex;align-items:center;gap:1rem}.be-done{margin-left:auto;min-height:50px;padding:0 1.5rem;font-size:1rem}
 .be-del{min-height:48px;padding:0;border:0;background:none;color:#a8342b;font-size:.98rem;text-decoration:underline;text-underline-offset:3px}
@@ -1212,9 +1167,6 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
   .modal-body{padding:0 1rem 1rem}
   .modal-hdr{padding:1.1rem 1rem .7rem}
   .modal-foot{padding:.7rem 1rem 1rem}
-  .isbn-bar{padding:.6rem .6rem}
-  .lk-row input{padding-left:.55rem!important;padding-right:.4rem!important}
-  .lk-btn{padding:0 .7rem}
   main{padding:1rem}.row2,.row3{grid-template-columns:1fr}.books-grid{grid-template-columns:1fr}
   .stats-hero{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:1.3rem}.modal{padding:1.08rem}
   .charts-grid{grid-template-columns:1fr}
@@ -1469,7 +1421,7 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
 </main>
 
 <!-- BARCODE SCANNER MODAL -->
-<div id="scannerModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1200;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
+<div id="scannerModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:8360;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
   <button onclick="closeScanner()" aria-label="Close scanner" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:background .18s" onmouseenter="this.style.background='rgba(255,255,255,.22)'" onmouseleave="this.style.background='rgba(255,255,255,.12)'">✕</button>
   <div style="color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem">Point camera at book barcode</div>
   <div style="position:relative;width:min(90vw,360px);aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#111">
@@ -1482,183 +1434,110 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
   </div>
   <div id="scannerStatus" style="color:rgba(255,255,255,.7);font-size:.85rem;font-style:italic;min-height:1.2em">Scanning…</div>
   <div style="display:flex;gap:.65rem;align-items:center">
-    <button class="btn btn-primary" onclick="closeScanner();openAddModal()">Manual Entry</button>
+    <button class="btn btn-primary" onclick="closeScanner();addByHand()">Manual Entry</button>
     <button class="btn" onclick="closeScanner()" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.22)">Cancel</button>
   </div>
 </div>
 
-<!-- ADD/EDIT BOOK MODAL -->
-<div class="overlay" id="bookModal" style="display:none" onclick="ovc(event,'bookModal')">
-<div class="modal modal-wide">
+<!-- ADD A BOOK (editing is openBookEdit) -->
+<div id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display:none">
+  <header class="be-bar">
+    <button type="button" class="be-back" id="addClose" aria-label="Close">✕</button>
+    <div><h2 id="modalTitle" tabindex="-1">Add a book</h2></div>
+  </header>
+  <div class="be-body" id="addBody">
+    <div class="be-chips" id="addKind" role="group" aria-label="Kind">
+      <button type="button" class="be-chip" data-v="book">Book</button>
+      <button type="button" class="be-chip" data-v="article">Article</button>
+    </div>
 
-  <div class="modal-hdr">
-    <h2 class="modal-title" id="modalTitle">Add to Library</h2>
-    <button class="modal-close" onclick="closeM('bookModal')">✕</button>
-  </div>
+    <div id="isbnSection" class="be-stack be-in">
+      <label class="be-field"><span>Title, author or ISBN</span>
+        <input type="text" id="titleSearchInput" enterkeyhint="search" autocomplete="off"></label>
+      <div class="be-pair">
+        <button type="button" class="btn btn-secondary be-wide" id="addScan">📷 Scan barcode</button>
+        <button type="button" class="btn btn-primary be-wide" id="addSearch">Search</button>
+      </div>
+      <p class="be-hint" id="isbnStatus" role="status"></p>
+      <div id="titleSearchResults" class="be-list" style="display:none"></div>
+      <button type="button" class="btn btn-secondary be-wide" id="addByHand">Type it in myself</button>
+    </div>
 
-  <div class="modal-body">
+    <div id="dupNotice" class="be-check" style="display:none"></div>
 
-    <!-- ── TAB 1: BOOK DETAILS ── -->
-    <div class="modal-tab-panel" data-panel="details">
-      <div class="fg">
-        <label>Item Type</label>
-        <div style="display:flex;gap:.35rem">
-          <button type="button" class="fmt-chip on" id="typeBook" onclick="setItemType('book')">📗 Book</button>
-          <button type="button" class="fmt-chip fc-ebook" id="typeArticle" onclick="setItemType('article')" style="background:transparent;color:var(--ink-light);border-color:var(--parchment-dark)">📰 Article</button>
-        </div>
-      </div>
-      <div id="isbnSection">
-        <div class="isbn-bar" style="flex-direction:column;gap:.55rem">
-          <!-- Title / Author search -->
-          <div class="lk-row">
-            <input type="text" id="titleSearchInput" placeholder="Search by title or author…" onkeydown="if(event.key==='Enter')searchByTitle()" style="flex:1;padding:.4rem .68rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.88rem;outline:none">
-            <button class="btn btn-primary lk-icon" onclick="searchByTitle()" aria-label="Search" title="Search">🔍</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:.5rem">
-            <div style="flex:1;border-top:1px dashed var(--parchment-dark)"></div>
-            <span style="font-size:.76rem;color:var(--ink-faint);white-space:nowrap">or look up by ISBN</span>
-            <div style="flex:1;border-top:1px dashed var(--parchment-dark)"></div>
-          </div>
-          <!-- ISBN + scan -->
-          <div class="lk-row">
-            <input type="text" id="isbnInput" placeholder="ISBN" maxlength="17" inputmode="numeric" style="flex:1;padding:.4rem .68rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.88rem;outline:none">
-            <button class="btn btn-secondary lk-btn" onclick="lookupISBN()">Look up</button>
-            <button class="btn btn-secondary lk-icon" onclick="openScanner()" aria-label="Scan barcode" title="Scan barcode">📷</button>
-          </div>
-        </div>
-        <div id="titleSearchResults" class="title-search-results" style="display:none"></div>
-        <div class="isbn-status" id="isbnStatus">Search by title, scan, or enter an ISBN to auto-fill.</div>
-        <div id="dupNotice" style="display:none"></div>
-        <hr style="border:none;border-top:1px dashed var(--parchment-dark);margin:.8rem 0">
-      </div>
-      <div class="cover-preview-wrap" id="coverPreviewWrap">
-        <div class="cover-preview-ph" id="coverPreviewPh">📗</div>
-        <img id="coverPreviewImg" class="cover-preview-img" style="display:none" alt="cover">
-        <div class="cover-preview-info">
-          <p id="coverPreviewStatus">Cover appears after ISBN lookup, or paste a URL.</p>
-          <div class="fg" style="margin-top:.38rem;margin-bottom:0">
-            <input type="url" id="coverUrlInput" placeholder="Or paste a cover image URL…" oninput="previewCoverUrl()">
-          </div>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="fg"><label>Title *</label><input type="text" id="bTitle" placeholder="Title"></div>
-        <div class="fg"><label id="authorLabel">Author *</label><input type="text" id="bAuthor" placeholder="Author / Creator"></div>
-      </div>
-      <div class="fg">
-        <label>Genre / Category</label>
+    <button type="button" class="be-card add-found" id="addFound" style="display:none">
+      <span class="be-cover" id="coverPreviewPh"></span>
+      <img id="coverPreviewImg" class="be-cover" style="display:none" alt="">
+      <span class="be-card-t"><b id="addFoundTitle"></b><span class="be-card-v" id="addFoundBy"></span><span class="be-card-k" id="addFoundMore"></span></span>
+      <span class="be-pen">Edit</span>
+    </button>
+
+    <div id="addFields" class="be-stack be-in" style="display:none">
+      <label class="be-field"><span>Title</span><input type="text" id="bTitle"></label>
+      <label class="be-field"><span>Author</span><input type="text" id="bAuthor"></label>
+      <label class="be-field"><span>Genre</span>
         <select id="bGenre">
-          <option value="">— Select —</option>
+          <option value="">Not set</option>
           <option>Literary Fiction</option><option>Mystery / Thriller</option><option>Horror</option><option>Historical Fiction</option>
           <option>Fantasy</option><option>Science Fiction</option><option>Romance</option><option>Nonfiction</option>
           <option>Memoir / Biography</option><option>Self-Help</option><option>Business</option><option>Short Stories</option>
           <option>Poetry</option><option>Graphic Novel</option><option>Young Adult</option><option>Children's</option>
           <option>News / Journalism</option><option>Science / Technology</option><option>Culture / Arts</option><option>Other</option>
-        </select>
+        </select></label>
+      <div id="bookFields" class="be-stack">
+        <label class="be-field"><span>ISBN</span><input type="text" id="isbnInput" inputmode="numeric" maxlength="17" placeholder="Optional"></label>
+        <label class="be-field"><span>Cover image link</span><input type="url" id="coverUrlInput" placeholder="Optional"></label>
       </div>
-      <div id="articleSection" style="display:none">
-        <div class="row2">
-          <div class="fg"><label>Publication / Source</label><input type="text" id="bPublication" placeholder="e.g. The Atlantic, New Yorker…"></div>
-          <div class="fg"><label>Word Count (approx)</label><input type="number" id="bWordCount" placeholder="e.g. 3500" min="0"></div>
-        </div>
-        <div class="fg"><label>Article URL</label><input type="url" id="bArticleUrl" placeholder="https://…"></div>
+      <div id="articleSection" class="be-stack" style="display:none">
+        <label class="be-field"><span>Published in</span><input type="text" id="bPublication" placeholder="e.g. The Atlantic"></label>
+        <label class="be-field"><span>Word count, about</span><input type="number" id="bWordCount" inputmode="numeric" min="0"></label>
+        <label class="be-field"><span>Link</span><input type="url" id="bArticleUrl" placeholder="https://…"></label>
       </div>
-    </div><!-- /details -->
-
-    <!-- ── TAB 2: MY READING ── -->
-    <div class="modal-tab-panel" data-panel="reading">
-      <div class="row2">
-        <div class="fg">
-          <label>Reading Status</label>
-          <select id="bStatus" onchange="handleStatusChange()">
-            <option value="unread">Unread</option>
-            <option value="reading">Currently Reading</option>
-            <option value="read">Read / Finished</option>
-            <option value="dnf">Did Not Finish (DNF)</option>
-            <option value="wishlist">🌿 Wishlist</option>
-          </select>
-        </div>
-        <div class="fg">
-          <label>My Rating</label>
-          <div class="star-input" id="ratingInput">
-            <span class="star" data-v="1" onclick="setRating(1)">★</span>
-            <span class="star" data-v="2" onclick="setRating(2)">★</span>
-            <span class="star" data-v="3" onclick="setRating(3)">★</span>
-            <span class="star" data-v="4" onclick="setRating(4)">★</span>
-            <span class="star" data-v="5" onclick="setRating(5)">★</span>
-          </div>
-        </div>
-      </div>
-      <div id="datesSection" class="row2" style="display:none">
-        <div class="fg">
-          <label id="dateStartedLabel">Date Started <span style="font-style:italic;font-size:.77rem;color:var(--ink-faint)">(optional)</span></label>
-          <input type="date" id="bStartDate">
-          <label class="inline-check" id="yearOnlyCheck"><input type="checkbox" id="chkYearOnly" onchange="toggleYearOnly()"> I only know the year</label>
-        </div>
-        <div class="fg" id="dateFinishedWrap">
-          <label id="dateFinishedLabel">Date Finished</label>
-          <input type="date" id="bDate">
-        </div>
-      </div>
-      <div class="fg" id="yearOnlyWrap" style="display:none">
-        <label>Year Read / Started</label>
-        <input type="number" id="bYearOnly" placeholder="e.g. 2021" min="1900" max="2099">
-      </div>
-      <div class="fg">
-        <label>Add to Lists</label>
-        <div class="list-grp">
-          <button type="button" class="list-chip lc-tbr" data-list="tbr" onclick="toggleListChip(this)">🌿 TBR</button>
-          <button type="button" class="list-chip lc-fav" data-list="fav" onclick="toggleListChip(this)">⭐ Favorites</button>
-          <button type="button" class="list-chip lc-dnf" data-list="dnf_list" onclick="toggleListChip(this)">📕 DNF Shelf</button>
-        </div>
-      </div>
-      <div class="fg"><label>Review / Overall Thoughts <span style="font-size:.77rem;color:var(--ink-faint);font-style:italic">(permanent summary)</span></label><textarea id="bNotes" placeholder="Your overall take — this shows on the card…"></textarea></div>
-      <div id="progressSection" style="display:none;background:var(--parchment);border:1px solid var(--parchment-dark);border-radius:var(--r);padding:.8rem .9rem;margin-bottom:.85rem">
-        <label style="display:block;font-size:.79rem;color:var(--ink-light);font-family:'IM Fell English SC',serif;letter-spacing:.05em;margin-bottom:.36rem">Progress Tracking</label>
-        <div class="prog-type-tabs" id="progTypeTabs">
-          <button type="button" class="prog-tab active" data-pt="pages" onclick="setProgType('pages',this)">By Pages</button>
-          <button type="button" class="prog-tab" data-pt="audio" onclick="setProgType('audio',this)">By Time (Audio)</button>
-        </div>
-        <div id="ptPages" class="prog-fields">
-          <div class="fg"><label>Current Page</label><input type="number" id="progCurPage" placeholder="0" min="0"></div>
-          <div class="fg"><label>Total Pages</label><input type="number" id="progTotalPage" placeholder="300" min="1"></div>
-        </div>
-        <div id="ptAudio" class="prog-fields" style="display:none">
-          <div class="fg">
-            <label>% Finished <span style="font-style:italic;font-size:.76rem;color:var(--ink-faint)">(from your audio app)</span></label>
-            <input type="number" id="progAudioPct" placeholder="e.g. 45" min="0" max="100" style="max-width:120px">
-          </div>
-        </div>
-      </div>
-    </div><!-- /reading -->
-
-    <!-- ── TAB 3: LOCATION & OWNERSHIP ── -->
-    <div class="modal-tab-panel" data-panel="location">
-      <div class="own-section" id="ownershipSection">
-        <h4>📦 How I Have This Book</h4>
-        <p class="copy-q-text">Which formats do you have?</p>
-        <div class="copy-pick" id="copyPick" role="group" aria-label="Formats"></div>
-        <div class="copy-rows" id="copyRows"></div>
-      </div>
-      <div class="fg" id="locationSection">
-        <label>📍 Location in Home <span style="font-size:.77rem;color:var(--ink-faint);font-style:italic">(where does this book live?)</span></label>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <input type="text" id="bLocationRoom" list="roomsList" placeholder="Room (e.g. Office, Bedroom…)" style="flex:1;min-width:140px;padding:.38rem .72rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.87rem">
-          <datalist id="roomsList"></datalist>
-          <input type="text" id="bLocationShelf" placeholder="Shelf / section (optional)" style="flex:1;min-width:140px;padding:.38rem .72rem;border:1px solid var(--parchment-dark);border-radius:6px;background:var(--cream);color:var(--ink);font-family:'Lora',serif;font-size:.87rem">
-        </div>
-      </div>
-    </div><!-- /location -->
-
-  </div><!-- /modal-body -->
-
-  <div class="modal-foot">
-    <div style="display:flex;gap:.55rem">
-      <button class="btn btn-secondary" onclick="closeM('bookModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveBook()">Save Book</button>
     </div>
+
+    <h3 class="be-h">Where are you with it?</h3>
+    <input type="hidden" id="bStatus" value="unread">
+    <div class="be-chips" id="addStatus" role="group" aria-label="Status"></div>
+
+    <div id="ratingWrap" class="add-stars"><span class="be-hint">Your rating</span>
+      <div class="be-stars" id="ratingInput" role="group" aria-label="Rating"></div></div>
+
+    <div id="datesSection" class="be-stack be-in">
+      <div class="be-pair">
+        <label class="be-field" id="dateStartedWrap"><span>Started</span><input type="date" id="bStartDate"></label>
+        <label class="be-field" id="dateFinishedWrap"><span id="dateFinishedLabel">Finished</span><input type="date" id="bDate"></label>
+      </div>
+      <label class="be-field" id="yearOnlyWrap"><span>Or just the year, if that’s all you know</span><input type="number" id="bYearOnly" inputmode="numeric" placeholder="e.g. 2021"></label>
+    </div>
+
+    <div id="progressSection" class="be-stack be-in">
+      <div class="be-chips" id="progTypeTabs" role="group" aria-label="How you track it">
+        <button type="button" class="be-chip" data-pt="pages">By page</button>
+        <button type="button" class="be-chip" data-pt="audio">By percent (audio)</button>
+      </div>
+      <div id="ptPages" class="be-pair">
+        <label class="be-field"><span>Page you’re on</span><input type="number" id="progCurPage" inputmode="numeric" min="0"></label>
+        <label class="be-field"><span>Pages in all</span><input type="number" id="progTotalPage" inputmode="numeric" min="1"></label>
+      </div>
+      <label class="be-field" id="ptAudio"><span>Percent finished</span><input type="number" id="progAudioPct" inputmode="numeric" min="0" max="100"></label>
+    </div>
+
+    <label class="be-field be-in" id="notesWrap"><span id="notesLabel">Your review</span><textarea id="bNotes" rows="4" placeholder="Optional"></textarea></label>
+
+    <div class="be-chips" id="addLists" role="group" aria-label="Lists"></div>
+
+    <div id="ownershipSection" class="be-stack">
+      <h3 class="be-h">Which do you have?</h3>
+      <div class="be-chips" id="copyPick" role="group" aria-label="Formats"></div>
+      <div class="be-stack be-in" id="copyRows"></div>
+      <div class="be-pair be-in" id="locationSection">
+        <label class="be-field"><span>Room</span><input type="text" id="bLocationRoom" list="roomsList" placeholder="e.g. Office"></label>
+        <label class="be-field"><span>Shelf</span><input type="text" id="bLocationShelf" placeholder="Optional"></label>
+      </div>
+    </div>
+    <datalist id="roomsList"></datalist>
   </div>
-</div>
+  <footer class="add-foot"><button type="button" class="btn btn-primary be-wide" id="addSave">Add to library</button></footer>
 </div>
 
 <!-- DISCUSSION MODAL -->
@@ -2851,83 +2730,145 @@ function bookCard(b){
 }
 
 // ══════════════════════════════════════════
-// ADD / EDIT
+// ADDING A BOOK
 // ══════════════════════════════════════════
+// Find it (one box for title, author or ISBN), check the match, say where you
+// are with it. Only the questions that fit the status are asked, and only their
+// answers are saved.
+function initAddForm(){
+  const $=id=>document.getElementById(id);
+  $('addClose').addEventListener('click',()=>history.back());
+  $('addSave').addEventListener('click',saveBook);
+  $('addScan').addEventListener('click',openScanner);
+  $('addSearch').addEventListener('click',addSearch);
+  $('titleSearchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSearch();}});
+  $('addByHand').addEventListener('click',addByHand);
+  $('addFound').addEventListener('click',()=>showAddFields());
+  $('coverUrlInput').addEventListener('input',()=>setCoverPreview($('coverUrlInput').value.trim()||null));
+  $('addKind').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setItemType(b.dataset.v);});
+  $('progTypeTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setProgType(b.dataset.pt);});
+  $('addStatus').append(...BE_STATUS.map(([k,t])=>{const b=beBtn('be-chip',t,()=>{$('bStatus').value=k;handleStatusChange();});b.dataset.v=k;return b;}));
+  for(let i=1;i<=5;i++){const s=beBtn('be-star','★',()=>setRating(curRating===i?0:i));s.dataset.v=i;s.setAttribute('aria-label',plural(i,'star'));$('ratingInput').append(s);}
+  $('addLists').append(...[['tbr','＋ TBR'],['fav','＋ Favorites']].map(([k,t])=>{
+    const b=beBtn('be-chip',t,()=>{if(!activeLists.delete(k))activeLists.add(k);updateListChips();});b.dataset.list=k;return b;}));
+}
+const pressOnly=(box,on)=>{for(const b of document.getElementById(box).children)b.setAttribute('aria-pressed',String(on(b)));};
+
 function setItemType(type){
   curItemType=type;
-  document.getElementById('typeBook').classList.toggle('on',type==='book');
-  document.getElementById('typeBook').style.cssText=type==='book'?'':'background:transparent;color:var(--ink-light);border-color:var(--parchment-dark)';
-  document.getElementById('typeArticle').classList.toggle('on',type==='article');
-  document.getElementById('typeArticle').style.cssText=type==='article'?'':'background:transparent;color:var(--ink-light);border-color:var(--parchment-dark)';
-  document.getElementById('isbnSection').style.display=type==='book'?'block':'none';
-  document.getElementById('articleSection').style.display=type==='article'?'block':'none';
-  document.getElementById('ownershipSection').style.display=type==='book'?'block':'none';
-  document.getElementById('coverPreviewWrap').style.display=type==='book'?'flex':'none';
+  const book=type==='book',show=(id,on)=>{document.getElementById(id).style.display=on?'':'none';};
+  pressOnly('addKind',b=>b.dataset.v===type);
+  document.getElementById('modalTitle').textContent=book?'Add a book':'Add an article';
+  show('isbnSection',book);show('bookFields',book);show('articleSection',!book);
+  if(!book||document.getElementById('bTitle').value)showAddFields();
+  handleStatusChange();
 }
 
 function openAddModal(){
   curRating=0;editCopies={};copyOther=new Set();activeLists=new Set();pendingCoverUrl='';
-  setItemType('book');clearForm();updateRoomsDatalist();
-  document.querySelector('#bookModal .modal-body').scrollTop=0;
-  document.getElementById('bookModal').style.display='flex';
-  setTimeout(()=>document.getElementById('titleSearchInput').focus(),60);
+  clearForm();
+  const v=document.getElementById('bookModal');
+  if(v.style.display==='none'){
+    v._overflow=document.body.style.overflow;document.body.style.overflow='hidden';
+    // One Back step for the form; a step left by an earlier one is used again.
+    const st=history.state;
+    if(st&&st.spare)history.replaceState({add:1},'');else history.pushState({add:1},'');
+  }
+  v.style.display='flex';
+  document.getElementById('addBody').scrollTop=0;
+  document.getElementById('modalTitle').focus({preventScroll:true});
 }
+function closeAddModal(){
+  const v=document.getElementById('bookModal');
+  if(v.style.display==='none')return;
+  v.style.display='none';document.body.style.overflow=v._overflow||'';
+  if(history.state&&history.state.add)history.replaceState({spare:1},'');
+}
+function addStarted(){return ['bTitle','bAuthor','bNotes'].some(id=>document.getElementById(id).value.trim());}
+window.addEventListener('popstate',()=>{
+  const v=document.getElementById('bookModal');
+  if(!v||v.style.display==='none'||(history.state&&history.state.add))return;
+  const stay=()=>history.pushState({add:1},'');
+  const ask=document.getElementById('appAsk');
+  if(ask){stay();ask._done(false);return;}
+  if(document.getElementById('scannerModal').style.display!=='none'){stay();closeScanner();return;}
+  if(!addStarted()){closeAddModal();return;}
+  stay();
+  appAsk({title:'Leave without adding it?',message:'What you entered here won’t be kept.',ok:'Leave',cancel:'Keep going',danger:true}).then(yes=>{if(yes)closeAddModal();});
+});
 
-
+let _addRun=0; // a slow lookup must not write over a newer one, or over the next book
 function clearForm(){
-  ['bTitle','bAuthor','bNotes','isbnInput','titleSearchInput','progCurPage','progTotalPage','progAudioPct','bStartDate','bDate','bYearOnly','coverUrlInput','bPublication','bWordCount','bArticleUrl','bLocationRoom','bLocationShelf'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  const tsr=document.getElementById('titleSearchResults');if(tsr)tsr.style.display='none';
-  updateRoomsDatalist();
-  document.getElementById('bGenre').value='';document.getElementById('bStatus').value='unread';
-  document.getElementById('chkYearOnly').checked=false;
-  setIsbnStatus('Enter an ISBN to auto-fill, or fill in manually below.','');
-  showDupNotice(null);
-  setCoverPreview(null);toggleYearOnly();updateFmtChips();updateListChips();updateRatingDisplay(0);setProgType('pages',null);handleStatusChange();
+  _addRun++;
+  ['bTitle','bAuthor','bGenre','bNotes','isbnInput','titleSearchInput','progCurPage','progTotalPage','progAudioPct','bStartDate','bDate','bYearOnly','coverUrlInput','bPublication','bWordCount','bArticleUrl','bLocationRoom','bLocationShelf'].forEach(id=>{document.getElementById(id).value='';});
+  for(const id of ['bStartDate','bDate'])document.getElementById(id).max=localDateStr();
+  for(const id of ['titleSearchResults','addFound','addFields'])document.getElementById(id).style.display='none';
+  document.getElementById('addByHand').style.display='';
+  document.getElementById('bStatus').value='unread';
+  updateRoomsDatalist();setIsbnStatus('');showDupNotice(null);setCoverPreview(null);
+  setRating(0);setProgType('pages');updateListChips();updateFmtChips();setItemType('book');
 }
+
+const addFormOpen=()=>document.getElementById('bookModal').style.display!=='none';
+function addByHand(){if(!addFormOpen())openAddModal();showAddFields();document.getElementById('bTitle').focus();}
+function addFromBarcode(isbn){
+  if(!addFormOpen())openAddModal(); // scanning from the form keeps what is already chosen
+  document.getElementById('isbnInput').value=isbn;
+  return lookupISBN();
+}
+// Digits are an ISBN; anything else is a title or an author.
+function addSearch(){
+  const v=document.getElementById('titleSearchInput').value.trim(),digits=v.replace(/[-\s]/g,'');
+  document.activeElement&&document.activeElement.blur(); // the keyboard would cover the results
+  if(/^(\d{9}[\dXx]|\d{13})$/.test(digits)){document.getElementById('isbnInput').value=digits;return lookupISBN();}
+  return searchByTitle();
+}
+function showAddFields(){
+  document.getElementById('addFields').style.display='';
+  document.getElementById('addFound').style.display=document.getElementById('addByHand').style.display='none';
+}
+// The match, to read before adding. Edit opens its fields.
+function showAddFound(){
+  const val=id=>document.getElementById(id).value.trim();
+  if(!val('bTitle')||!val('bAuthor')){showAddFields();return;}
+  document.getElementById('addFoundTitle').textContent=val('bTitle');
+  document.getElementById('addFoundBy').textContent=val('bAuthor');
+  document.getElementById('addFoundMore').textContent=[val('bGenre'),val('progTotalPage')&&`${val('progTotalPage')} pages`].filter(Boolean).join(' · ');
+  const ph=document.getElementById('coverPreviewPh');ph.textContent=ddShort(val('bTitle'));ph.style.background=bookGradient(val('bTitle'),val('bAuthor'));
+  document.getElementById('addFound').style.display='';
+  document.getElementById('addFields').style.display=document.getElementById('addByHand').style.display='none';
+}
+
+function handleStatusChange(){
+  const $=id=>document.getElementById(id),s=$('bStatus').value,book=curItemType==='book';
+  const reading=s==='reading',done=s==='read'||s==='dnf',show=(id,on)=>{$(id).style.display=on?'':'none';};
+  pressOnly('addStatus',b=>b.dataset.v===s);
+  show('ratingWrap',done);show('datesSection',reading||done);
+  show('dateFinishedWrap',done);show('yearOnlyWrap',s==='read');
+  $('dateFinishedLabel').textContent=s==='dnf'?'Stopped':'Finished';
+  // Today is only a guess while you're reading it; a finished book didn't start today.
+  const sd=$('bStartDate');
+  if(reading&&!sd.value){sd.value=localDateStr();sd.dataset.guess=sd.value;}
+  else if(!reading&&sd.value&&sd.value===sd.dataset.guess){sd.value='';}
+  if(s==='dnf'&&!$('bDate').value)$('bDate').value=localDateStr();
+  show('progressSection',reading&&book);
+  show('notesWrap',done||s==='wishlist');
+  $('notesLabel').textContent=s==='wishlist'?'Why it’s on your list':'Your review';
+  show('ownershipSection',book&&s!=='wishlist');
+  document.querySelector('#addLists [data-list="tbr"]').style.display=s==='unread'?'':'none';
+}
+
+
+
+
 
 function closeM(id){
+  if(id==='bookModal'){closeAddModal();return;}
   document.getElementById(id).style.display='none';
 }
 function ovc(e,id){if(e.target===e.currentTarget)closeM(id);}
 
-function handleStatusChange(){
-  const s=document.getElementById('bStatus').value;
-  const datesSection=document.getElementById('datesSection');
-  const dateFinishedWrap=document.getElementById('dateFinishedWrap');
-  const dateFinishedLabel=document.getElementById('dateFinishedLabel');
-  const yearOnlyCheck=document.getElementById('yearOnlyCheck');
 
-  if(s==='unread'){
-    if(datesSection) datesSection.style.display='none';
-  } else {
-    datesSection.style.display='grid';
-    if(s==='reading'){
-      if(dateFinishedWrap) dateFinishedWrap.style.display='none';
-      if(yearOnlyCheck) yearOnlyCheck.style.display='none';
-      const startEl=document.getElementById('bStartDate');
-      if(startEl&&!startEl.value) startEl.value=localDateStr();
-    } else if(s==='read'){
-      if(dateFinishedLabel) dateFinishedLabel.textContent='Date Finished';
-      if(dateFinishedWrap) dateFinishedWrap.style.display='block';
-      if(yearOnlyCheck) yearOnlyCheck.style.display='flex';
-    } else if(s==='dnf'){
-      if(dateFinishedLabel) dateFinishedLabel.textContent='Date Stopped';
-      if(dateFinishedWrap) dateFinishedWrap.style.display='block';
-      if(yearOnlyCheck) yearOnlyCheck.style.display='none';
-      // Sync DNF list chip and auto-fill Date Stopped
-      activeLists.add('dnf_list');updateListChips();
-      const bDate=document.getElementById('bDate');
-      if(bDate&&!bDate.value)bDate.value=localDateStr();
-    }
-  }
-  document.getElementById('progressSection').style.display=(s==='reading'&&curItemType==='book')?'block':'none';
-}
-
-function toggleYearOnly(){
-  const on=document.getElementById('chkYearOnly').checked;
-  document.getElementById('yearOnlyWrap').style.display=on?'block':'none';
-  document.getElementById('bStartDate').disabled=on;
-}
 
 // The editor asks in steps: which formats → own or borrowed → which edition / from where.
 const COPY_NOTES={physical:{own:['Hardcover','Paperback','Signed'],borrowed:['Chandler Library','A friend']},
@@ -2960,7 +2901,7 @@ function updateFmtChips(){
   const box=document.getElementById('copyRows');if(!box)return;
   const pick=document.getElementById('copyPick');
   pick.replaceChildren(...COPY_FORMATS.map(([k,ico,label])=>{
-    const on=!!editCopies[k],bt=vEl('button','copy-fmt'+(on?' on':''));bt.type='button';bt.dataset.fmt=k;
+    const on=!!editCopies[k],bt=vEl('button','copy-fmt be-chip');bt.type='button';bt.dataset.fmt=k;
     bt.setAttribute('aria-pressed',String(on));
     bt.append(vEl('span','copy-ico',ico),document.createTextNode(label));
     bt.addEventListener('click',()=>toggleCopyFormat(k));
@@ -2972,7 +2913,7 @@ function updateFmtChips(){
     const seg=vEl('div','copy-seg');seg.setAttribute('role','group');seg.setAttribute('aria-label',label);
     for(const [how,txt] of [['own','Own'],['borrowed','Borrowed']]){
       const on=c.how===how;
-      const bt=vEl('button','copy-opt'+(on?' on':''),txt);bt.type='button';bt.dataset.how=how;bt.setAttribute('aria-pressed',String(on));
+      const bt=vEl('button','copy-opt be-chip',txt);bt.type='button';bt.dataset.how=how;bt.setAttribute('aria-pressed',String(on));
       bt.addEventListener('click',()=>setCopy(k,how));
       seg.append(bt);
     }
@@ -2983,10 +2924,10 @@ function updateFmtChips(){
       row.append(vEl('p','copy-q copy-q-sub',c.how==='own'?(k==='physical'?'Which edition?':'Where is it?'):'Borrowed from?'));
       const chips=vEl('div','copy-notes');
       for(const o of opts){
-        const on=!other&&c.note===o,bt=vEl('button','copy-note-chip'+(on?' on':''),o);bt.type='button';bt.setAttribute('aria-pressed',String(on));
+        const on=!other&&c.note===o,bt=vEl('button','copy-note-chip be-chip',o);bt.type='button';bt.setAttribute('aria-pressed',String(on));
         bt.addEventListener('click',()=>setCopyNote(k,o));chips.append(bt);
       }
-      const ob=vEl('button','copy-note-chip'+(other?' on':''),'Other…');ob.type='button';ob.dataset.other='1';
+      const ob=vEl('button','copy-note-chip be-chip','Other…');ob.type='button';ob.setAttribute('aria-pressed',String(other));ob.dataset.other='1';
       ob.addEventListener('click',()=>{copyOther.add(k);if(opts.includes(c.note))c.note='';updateFmtChips();const i=document.getElementById('copyNote-'+k);if(i)i.focus();});
       chips.append(ob);row.append(chips);
       if(other){
@@ -3001,32 +2942,18 @@ function updateFmtChips(){
   }));
   // Shelf location and lending out are about a print copy you own.
   const printOwned=!!(editCopies.physical&&editCopies.physical.how!=='borrowed'); // unanswered saves as owned
-  const hasLoc=!!(document.getElementById('bLocationRoom').value||document.getElementById('bLocationShelf').value);
-  document.getElementById('locationSection').style.display=printOwned||hasLoc?'':'none';
+  document.getElementById('locationSection').style.display=printOwned?'':'none';
 }
-function toggleListChip(el){
-  const l=el.dataset.list;
-  activeLists.has(l)?activeLists.delete(l):activeLists.add(l);
-  updateListChips();
-  // DNF chip toggled ON → sync status to DNF and auto-fill Date Stopped
-  if(l==='dnf_list'&&activeLists.has('dnf_list')){
-    const bStatus=document.getElementById('bStatus');
-    if(bStatus&&bStatus.value!=='dnf'){bStatus.value='dnf';handleStatusChange();}
-    const bDate=document.getElementById('bDate');
-    if(bDate&&!bDate.value)bDate.value=localDateStr();
-  }
-}
-function updateListChips(){document.querySelectorAll('.list-chip').forEach(el=>el.classList.toggle('on',activeLists.has(el.dataset.list)));}
+function updateListChips(){pressOnly('addLists',b=>activeLists.has(b.dataset.list));}
 
-function setProgType(type,el){
-  if(el){document.querySelectorAll('#progTypeTabs .prog-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
-  else{document.querySelectorAll('#progTypeTabs .prog-tab').forEach(t=>t.classList.toggle('active',t.dataset.pt===type));}
-  document.getElementById('ptPages').style.display=type==='pages'?'flex':'none';
-  document.getElementById('ptAudio').style.display=type==='audio'?'flex':'none';
+function setProgType(type){
+  pressOnly('progTypeTabs',b=>b.dataset.pt===type);
+  document.getElementById('ptPages').style.display=type==='pages'?'':'none';
+  document.getElementById('ptAudio').style.display=type==='audio'?'':'none';
 }
 
 function setRating(v){curRating=v;updateRatingDisplay(v);}
-function updateRatingDisplay(v){document.querySelectorAll('#ratingInput .star').forEach(s=>s.classList.toggle('on',+s.dataset.v<=v));}
+function updateRatingDisplay(v){document.querySelectorAll('#ratingInput .be-star').forEach(s=>{s.classList.toggle('on',+s.dataset.v<=v);s.setAttribute('aria-pressed',String(+s.dataset.v===v));});}
 
 // ══════════════════════════════════════════
 // JOURNAL
@@ -3161,10 +3088,7 @@ function lensBarcode(raw){
     return false;
   }
   closeLens();
-  openAddModal();
-  document.getElementById('isbnInput').value=digits;
-  setIsbnStatus('Barcode detected — looking up…','');
-  lookupISBN();
+  addFromBarcode(digits);
   return true;
 }
 
@@ -5088,7 +5012,7 @@ function openBookEdit(id,section='',form=''){
   if(_be&&!beCommit(true))return;
   const prev=_be?_be.prevOverflow:document.body.style.overflow,had=_be?_be.depth:0;
   _be={id,base:section,section,form,commit:null,depth:Math.max(1,had),dirty:_be?_be.dirty:false,prevOverflow:prev};
-  if(!had)history.pushState({be:1},'');
+  if(!had)history[history.state&&history.state.spare?'replaceState':'pushState']({be:1},'');
   let v=document.getElementById('bookEdit');
   if(!v){v=vEl('div');v.id='bookEdit';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-labelledby','beHead');document.body.append(v);}
   v.style.display='block';document.body.style.overflow='hidden';
@@ -5744,44 +5668,43 @@ function lookupForm(b){
 async function saveBook(){
   const title=document.getElementById('bTitle').value.trim();
   const author=document.getElementById('bAuthor').value.trim();
-  if(!title||!author){toast('Title and author are required.','err');return;}
+  if(!title||!author){toast('Title and author are required.','err');showAddFields();document.getElementById(title?'bAuthor':'bTitle').focus();return;}
   const isbnVal=document.getElementById('isbnInput').value.trim().replace(/[-\s]/g,'');
   const dup=findDuplicate(isbnVal,title,author,null);
   // Only waits when there is a duplicate, so an ordinary save stays immediate.
   if(dup&&!await appAsk({title:'Already in your library',message:`${dupDescription(dup)}.`,ok:'Add another copy',cancel:'Don’t add'}))return;
   const status=document.getElementById('bStatus').value;
-  const yearOnly=document.getElementById('chkYearOnly').checked?+document.getElementById('bYearOnly').value||null:null;
-
-  if(status==='reading') activeLists.delete('tbr');
+  const done=status==='read'||status==='dnf',begun=done||status==='reading',owns=curItemType==='book'&&status!=='wishlist';
+  const val=id=>document.getElementById(id).value.trim(),today=localDateStr();
+  const date=done?val('bDate'):'',startDate=begun?val('bStartDate'):'',yearOnly=status==='read'?+val('bYearOnly')||null:null;
+  const bad=date>today||startDate>today?'That day hasn’t happened yet.':date&&startDate&&date<startDate?'It can’t finish before it started.'
+    :yearOnly&&(yearOnly<1900||yearOnly>+today.slice(0,4))?'Check the year.':'';
+  if(bad){toast(bad,'err');return;}
+  const lists=[...activeLists].filter(l=>l!=='tbr'||status==='unread');
+  if(status==='dnf')lists.push('dnf_list');
 
   const bk={
     title,author,itemType:curItemType,
     genre:document.getElementById('bGenre').value,status,
-    date:document.getElementById('bDate').value,
-    startDate:document.getElementById('bStartDate').value,yearOnly,
-    notes:document.getElementById('bNotes').value.trim(),rating:curRating,
-    ...copyFields(editCopies),
-    lists:[...activeLists],
-    publication:document.getElementById('bPublication').value.trim(),
-    wordCount:+document.getElementById('bWordCount').value||null,
-    articleUrl:document.getElementById('bArticleUrl').value.trim(),
-    location:{
-      room:document.getElementById('bLocationRoom').value.trim(),
-      shelf:document.getElementById('bLocationShelf').value.trim()
-    },
+    date,startDate,yearOnly,
+    notes:done||status==='wishlist'?val('bNotes'):'',rating:done?curRating:0,
+    ...copyFields(owns?editCopies:{}),
+    lists,
+    ...(curItemType==='article'?{publication:val('bPublication'),wordCount:+val('bWordCount')||null,articleUrl:val('bArticleUrl')}:{publication:'',wordCount:null,articleUrl:''}),
+    location:owns&&editCopies.physical&&editCopies.physical.how!=='borrowed'?{room:val('bLocationRoom'),shelf:val('bLocationShelf')}:{room:'',shelf:''},
   };
-  if(isbnVal)bk.isbn=isbnVal;
+  if(isbnVal&&curItemType==='book')bk.isbn=isbnVal;
   rememberRoom(bk.location.room);
 
   let first=null; // where you already are in it
   if(status==='reading'&&curItemType==='book'){
-    const pt=document.querySelector('#progTypeTabs .prog-tab.active')?.dataset.pt||'pages';
+    const pt=document.querySelector('#progTypeTabs [aria-pressed="true"]').dataset.pt;
     const cur=pt==='audio'?Math.min(100,Math.max(0,+document.getElementById('progAudioPct').value||0)):+document.getElementById('progCurPage').value;
     const total=pt==='audio'?(cur?100:0):+document.getElementById('progTotalPage').value;
     if(cur||total)first=[{date:localDateStr(),type:pt,cur,total,note:''}];
   }
 
-  const coverUrl=document.getElementById('coverUrlInput').value.trim()||pendingCoverUrl;
+  const coverUrl=curItemType==='book'?pendingCoverUrl:'';
 
   bk.id='b_'+Date.now()+'_'+Math.random().toString(36).slice(2);
   bk.addedAt=Date.now();bk.updatedAt=Date.now();bk.loans=[];
@@ -6088,11 +6011,11 @@ function logProgressAndJournalInline(id, prefix='rp', suppressToast=false){
 // COVER
 // ══════════════════════════════════════════
 function setCoverPreview(url){
-  const img=document.getElementById('coverPreviewImg'),ph=document.getElementById('coverPreviewPh'),st=document.getElementById('coverPreviewStatus');
-  if(url){img.src=url;img.style.display='block';ph.style.display='none';st.textContent='Cover found ✓';pendingCoverUrl=url;}
-  else{img.style.display='none';ph.style.display='flex';st.textContent='No cover found — paste a URL below if you have one.';pendingCoverUrl='';}
+  const img=document.getElementById('coverPreviewImg'),ph=document.getElementById('coverPreviewPh');
+  pendingCoverUrl=url||'';
+  if(url)img.src=url;else img.removeAttribute('src');
+  img.style.display=url?'':'none';ph.style.display=url?'none':'';
 }
-function previewCoverUrl(){const url=document.getElementById('coverUrlInput').value.trim();if(url)setCoverPreview(url);}
 // ══════════════════════════════════════════
 // BOOK LOOKUP PROVIDERS
 // ══════════════════════════════════════════
@@ -6387,12 +6310,9 @@ function dupDescription(b){
   return `📚 You already have "${b.title}" (${st})${loc}`;
 }
 function showDupNotice(existing){
-  const el=document.getElementById('dupNotice');if(!el)return;
-  if(!existing){el.style.display='none';el.innerHTML='';return;}
-  el.style.display='flex';
-  el.style.cssText+=';display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.45rem 0 .2rem;padding:.5rem .7rem;background:#fef6d8;border:1px solid var(--gold);border-radius:6px;font-size:.84rem;color:var(--ink)';
-  el.innerHTML=`<span style="flex:1;min-width:0">${esc(dupDescription(existing))}</span>
-    <button class="btn btn-secondary btn-sm" onclick="openBookEdit('${existing.id}')" style="flex-shrink:0">View it</button>`;
+  const el=document.getElementById('dupNotice');
+  el.style.display=existing?'':'none';
+  el.replaceChildren(...(existing?[vEl('p',null,dupDescription(existing)),beBtn('btn btn-secondary','View it',()=>openBookEdit(existing.id))]:[]));
 }
 function checkForDuplicate(){
   const isbn=document.getElementById('isbnInput').value;
@@ -6441,29 +6361,31 @@ async function claudeByIsbn(isbn){
 async function lookupISBN(){
   const raw=document.getElementById('isbnInput').value.trim().replace(/[-\s]/g,'');
   if(!raw){setIsbnStatus('Please enter an ISBN.','err');return;}
+  document.getElementById('titleSearchResults').style.display='none';
   setIsbnStatus('Looking up…','');
-  const problems=[];
-  const ol=await olByIsbn(raw);
+  const run=++_addRun,problems=[];
+  const ol=await olByIsbn(raw);if(run!==_addRun)return;
   if(ol.error)problems.push(`OpenLibrary ${ol.error}`);
   let bk=ol.book;
   if(!bk){
     setIsbnStatus(ol.error?'OpenLibrary unavailable — trying Google Books…':'Not in OpenLibrary — trying Google Books…','');
-    const gb=await gbByIsbn(raw);
+    const gb=await gbByIsbn(raw);if(run!==_addRun)return;
     if(gb.error)problems.push(`Google Books ${gb.error}`);
     bk=gb.book;
   }
   const askedClaude=!bk&&!!localStorage.getItem(SK.api);
   if(askedClaude){
     setIsbnStatus('Not in the catalogues — asking Claude to search the web…','');
-    const cl=await claudeByIsbn(raw);
+    const cl=await claudeByIsbn(raw);if(run!==_addRun)return;
     if(cl.error)problems.push(`Claude ${cl.error}`);
     bk=cl.book;
   }
   if(!bk){
     // No record, but the ISBN alone can still yield cover art — so the manual
     // path isn't left typing everything AND hunting for an image.
-    const cover=await fetchCoverByISBN(raw);
+    const cover=await fetchCoverByISBN(raw);if(run!==_addRun)return;
     if(cover)setCoverPreview(cover);
+    showAddFields();
     // Say which it was. A rejected request and an uncatalogued book used to
     // produce the same message, so there was no way to tell them apart.
     const why=problems.length
@@ -6476,33 +6398,33 @@ async function lookupISBN(){
   document.getElementById('bTitle').value=bk.title||'';
   document.getElementById('bAuthor').value=bk.authors.join(', ');
   const genre=bk.genre||genreFromSubjects(bk.subjects);
-  if(genre)document.getElementById('bGenre').value=genre;
-  if(bk.pages)document.getElementById('progTotalPage').value=bk.pages;
+  document.getElementById('bGenre').value=genre||'';
+  document.getElementById('progTotalPage').value=bk.pages||'';
 
   setIsbnStatus(`✓ Found: "${bk.title}" — fetching cover…`,'ok');
-  const coverUrl=bk.cover||await fetchCoverByISBN(raw)||await fetchCoverByTitle(bk.title,bk.authors[0]||'');
+  setCoverPreview(null);showAddFound();
+  const coverUrl=bk.cover||await fetchCoverByISBN(raw)||await fetchCoverByTitle(bk.title,bk.authors[0]||'');if(run!==_addRun)return;
   setCoverPreview(coverUrl||null);
   const via=bk.source==='google'?' · via Google Books':bk.source==='claude'?' · found by Claude on the web — check the details':'';
-  setIsbnStatus(`✓ Found: "${bk.title}"${via}`,'ok');
-  toast('Book details filled in!','ok');
+  setIsbnStatus(via?`✓ Found${via}`:'','ok');
   checkForDuplicate();
 }
-function setIsbnStatus(msg,cls){const el=document.getElementById('isbnStatus');el.textContent=msg;el.className='isbn-status'+(cls?' isbn-'+cls:'');}
+function setIsbnStatus(msg,cls){const el=document.getElementById('isbnStatus');el.textContent=msg;el.className='be-hint'+(cls?' isbn-'+cls:'');}
 
 let _titleDocs=[];
 async function searchByTitle(){
   const q=document.getElementById('titleSearchInput').value.trim();
-  if(!q){setIsbnStatus('Enter a title or author to search.','err');return;}
+  if(!q){setIsbnStatus('Type a title, an author or an ISBN first.','err');return;}
   setIsbnStatus('Searching…','');
   document.getElementById('titleSearchResults').style.display='none';
 
-  const problems=[];
-  const ol=await olSearch(q,8);
+  const run=++_addRun,problems=[];
+  const ol=await olSearch(q,8);if(run!==_addRun)return;
   if(ol.error)problems.push(`OpenLibrary ${ol.error}`);
   _titleDocs=ol.hits;
   if(!_titleDocs.length){
     setIsbnStatus(ol.error?'OpenLibrary unavailable — trying Google Books…':'Nothing in OpenLibrary — trying Google Books…','');
-    const gb=await gbQuery(q,8);
+    const gb=await gbQuery(q,8);if(run!==_addRun)return;
     if(gb.error)problems.push(`Google Books ${gb.error}`);
     _titleDocs=gb.hits;
   }
@@ -6514,28 +6436,24 @@ async function searchByTitle(){
   }
 
   const viaGoogle=_titleDocs[0].source==='google';
-  setIsbnStatus(viaGoogle?'Results from Google Books':'','');
+  setIsbnStatus(`Tap the right one.${viaGoogle?' Results from Google Books.':''}`,'');
   const wrap=document.getElementById('titleSearchResults');
   wrap.style.display='block';
-  wrap.innerHTML=_titleDocs.map((doc,i)=>{
-    const author=doc.authors.slice(0,2).join(', ');
-    const year=doc.year?` · ${doc.year}`:'';
-    return `<div onclick="selectTitleResult(${i})" style="display:flex;align-items:center;gap:.6rem;padding:.48rem .72rem;border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s" onmouseenter="this.style.background='var(--parchment)'" onmouseleave="this.style.background='transparent'">
-      ${doc.cover?`<img src="${esc(doc.cover)}" alt="" style="width:28px;height:40px;object-fit:cover;border-radius:2px;flex-shrink:0" onerror="this.style.display='none'">`:'<div style="width:28px;height:40px;border-radius:2px;background:var(--parchment-dark);flex-shrink:0"></div>'}
-      <div style="flex:1;min-width:0">
-        <div style="font-family:\'Playfair Display\',serif;font-size:.87rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(doc.title)}</div>
-        <div style="font-size:.78rem;color:var(--ink-light);font-style:italic">${esc(author)}${esc(year)}</div>
-      </div>
-    </div>`;
-  }).join('');
+  wrap.innerHTML=_titleDocs.map((doc,i)=>`<button type="button" class="be-hit" onclick="selectTitleResult(${i})">
+      ${doc.cover?`<img src="${esc(doc.cover)}" alt="" onerror="this.style.visibility='hidden'">`:'<span class="be-hit-no"></span>'}
+      <span><b>${esc(doc.title)}</b><span>${esc([doc.authors.slice(0,2).join(', '),doc.year].filter(Boolean).join(' · '))}</span></span>
+    </button>`).join('');
 }
 async function selectTitleResult(i){
   const doc=_titleDocs[i];if(!doc)return;
+  const run=++_addRun;
   document.getElementById('titleSearchResults').style.display='none';
   document.getElementById('titleSearchInput').value='';
   document.getElementById('bTitle').value=doc.title||'';
   document.getElementById('bAuthor').value=doc.authors.slice(0,2).join(', ');
-  if(doc.pages)document.getElementById('progTotalPage').value=doc.pages;
+  document.getElementById('progTotalPage').value=doc.pages||'';
+  document.getElementById('isbnInput').value=document.getElementById('bGenre').value='';
+  setCoverPreview(doc.cover||null);showAddFound();
 
   // Enrich from the ISBN when we have one, but treat it as best-effort: the
   // search result is already good data, so a failed lookup must not clobber it
@@ -6544,7 +6462,7 @@ async function selectTitleResult(i){
   if(doc.isbn){
     document.getElementById('isbnInput').value=doc.isbn;
     setIsbnStatus('Fetching full details…','');
-    const full=(await olByIsbn(doc.isbn)).book||(await gbByIsbn(doc.isbn)).book;
+    const full=(await olByIsbn(doc.isbn)).book||(await gbByIsbn(doc.isbn)).book;if(run!==_addRun)return;
     if(full){
       if(full.pages)document.getElementById('progTotalPage').value=full.pages;
       const genre=genreFromSubjects(full.subjects);
@@ -6553,9 +6471,10 @@ async function selectTitleResult(i){
     }
   }
   if(!cover)cover=await fetchCoverByISBN(doc.isbn)||await fetchCoverByTitle(doc.title,doc.authors[0]||'');
+  if(run!==_addRun)return;
   setCoverPreview(cover||null);
-  setIsbnStatus(`✓ Selected: "${doc.title}"`,'ok');
-  toast('Book details filled in!','ok');
+  if(document.getElementById('addFields').style.display==='none')showAddFound(); // now with its genre
+  setIsbnStatus('');
   checkForDuplicate();
 }
 
@@ -6596,10 +6515,7 @@ async function openScanner(){
         if(!result)return;
         const isbn=result.getText();
         closeScanner();
-        openAddModal();
-        document.getElementById('isbnInput').value=isbn;
-        setIsbnStatus('Barcode detected — looking up…','');
-        await lookupISBN();
+        await addFromBarcode(isbn);
       }
     );
   }catch(e){
@@ -10948,6 +10864,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
   runMigration();
   initHighlights();
   initLens();
+  initAddForm();
   initLibFilters();
   initMindmaps();
   initVocab();
@@ -10986,7 +10903,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     if(vis('scannerModal')){closeScanner();return;}
     if(vis('discModal')){closeM('discModal');return;}
     if(_be){if(!e.defaultPrevented&&!beCovered())beBack();return;}
-    if(vis('bookModal'))closeM('bookModal');
+    if(vis('bookModal')&&!e.defaultPrevented&&!document.getElementById('appAsk'))history.back();
   });
 });
 

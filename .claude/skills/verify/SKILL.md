@@ -18,7 +18,8 @@ pre-installed browser: `chromium.launch({ executablePath: '/opt/pw-browsers/chro
 
 ## Flows worth driving
 
-- **Add book:** Library tab → "＋ Add Book" → fill `#bTitle`/`#bAuthor` → Save.
+- **Add book:** Library tab → "＋ Add Book" → "Type it in myself" →
+  fill `#bTitle`/`#bAuthor` → `#addSave`.
   Card appears in `#booksGrid`; data lands in `localStorage.trr_v1_books`.
 - **Editing a book:** `openBookEdit(id)` or tap Edit → menu (`.be-menu [data-row]`) →
   a section → a card → `#beDone`. Changes land in `localStorage.trr_v1_*`, with Undo.

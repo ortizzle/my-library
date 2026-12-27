@@ -43,7 +43,9 @@ screen per section (`BE_SECTIONS`). Chris's rules for it: every section reads fi
 and edits on a tap; a line with no data isn't tappable, it only offers "＋ Add".
 Finishing or leaving a form saves, always with Undo: book fields through
 `beChange()`, sessions and notes through `withEntryUndo()` (both are sync-safe).
-`#bookModal` is only for adding a book.
+`#bookModal` is only for adding a book: search first, then the match to check, then
+only the questions that fit the status (`handleStatusChange`). `saveBook()` saves
+only answers to questions that were showing.
 
 ## Breakdowns
 
