@@ -3720,6 +3720,42 @@ test('a long list can be searched and sorted; a book added to the Wishlist shows
   await ctx.close();
 });
 
+test('Read next: tapped in order, kept at the top, and cleared once started', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => {
+    books = ['A', 'B', 'C', 'D'].map((t, i) => ({ id: t, title: 'Book ' + t, author: 'X', status: 'unread', lists: ['tbr'], loans: [], addedAt: 10 - i, updatedAt: 1 }));
+    save(SK.books, books); showView('list-tbr');
+  });
+  const titles = () => page.locator('#listRows .ls-t b').allTextContents();
+  const pick = id => page.click(`#listRows [data-id="${id}"]`);
+  await page.click('#listNext');
+  await pick('C'); await pick('A'); await pick('D');
+  assert.deepEqual(await titles(), ['Book A', 'Book B', 'Book C', 'Book D'], 'rows stay put while picking');
+  assert.deepEqual(await page.locator('#listRows .ls-num').allTextContents(), ['2', '', '1', '3']);
+  await pick('C');
+  assert.deepEqual(await page.locator('#listRows .ls-num').allTextContents(), ['1', '', '', '2'], 'the rest move up');
+  await page.click('.toast button');
+  assert.deepEqual(await page.locator('#listRows .ls-num').allTextContents(), ['2', '', '1', '3'], 'Undo restores its place');
+  await page.click('#listBack');
+  assert.deepEqual(await titles(), ['Book C', 'Book A', 'Book D', 'Book B']);
+  assert.deepEqual(await page.locator('#listRows .ls-h').allTextContents(), ['Read next', 'Everything else']);
+  assert.deepEqual(await page.locator('#listRows .ls-tag').allTextContents(), ['1', '2', '3']);
+  assert.equal(await page.evaluate(() => books.find(b => b.id === 'B').updatedAt), 1, 'an untouched book is not re-saved');
+  await page.click('[aria-label="Start reading: Book C"]');
+  assert.deepEqual(await titles(), ['Book A', 'Book D', 'Book B']);
+  await page.click('.toast button');
+  assert.equal((await titles())[0], 'Book C', 'undoing Start gives its place back');
+  await page.evaluate(() => { openBookEdit('C', 'status'); });
+  await page.click('#bookEdit .be-chip:has-text("TBR")');
+  assert.equal(await page.evaluate(() => books.find(b => b.id === 'C').nextUp), 0);
+  await page.evaluate(() => { closeBookEdit(); showView('lists'); });
+  await page.waitForFunction(() => /Next: Book A/.test(document.getElementById('ls-tbr').textContent));
+  await page.reload();
+  await page.waitForFunction(() => /Next: Book A/.test(document.getElementById('ls-tbr').textContent));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('What to read next explains itself without a key or enough history', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));

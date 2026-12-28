@@ -52,6 +52,8 @@ only answers to questions that were showing.
 `#view-lists` is a menu (`renderLists`, one `listLine` per list); each list opens
 `#list-<key>` (`LISTS`, `renderList`), so Back works through the hash. Same rule as
 the editor: an empty line isn't tappable. Loans and Vocabulary keep their own pages.
+"Read next" is `nextUp` on a book: the time it was picked, so tap order is reading
+order and each pick syncs as one book. Leaving To be read or starting it sets it to 0.
 
 ## Breakdowns
 

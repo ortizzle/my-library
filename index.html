@@ -1021,7 +1021,10 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .ls-head~*{margin-top:.9rem}#listSearch{width:100%;min-height:50px;padding:.6rem .9rem;border:1px solid #b9b3a3;border-radius:10px;background:var(--cream);color:var(--ink);font:1rem 'Lora',serif}
 .ls-book{display:flex;align-items:center;padding-right:.8rem}.ls-book .be-add{flex:none;margin:0}
 .ls-open{flex:1;display:grid;grid-template-columns:46px minmax(0,1fr);gap:.9rem;align-items:center;min-width:0;min-height:86px;padding:.6rem .8rem .6rem 1rem;border:0;background:none;color:var(--ink);font-size:1rem}
-.ls-open .ls-cover{width:46px;height:68px}.ls-x{font-size:.92rem;color:#626b80}.ls-x.be-clip{display:-webkit-box}
+.ls-open .ls-cover{width:46px;height:68px}.ls-book:has(.ls-pick){padding-right:0}.ls-open.ls-pick{padding-right:1rem;grid-template-columns:46px minmax(0,1fr) 40px}.ls-pick[aria-pressed=true]{background:var(--parchment-mid)}
+.ls-num{display:grid;place-items:center;width:40px;height:40px;border:2px solid #b9b3a3;border-radius:50%;font:700 1.1rem 'Playfair Display',serif}.ls-num.on{border-color:var(--burgundy);background:var(--burgundy);color:#fff}
+.ls-tag{position:absolute;left:0;top:0;min-width:24px;padding:.1rem .3rem;border-radius:0 0 6px 0;background:var(--gold-lt);color:var(--ink);font:700 .95rem/1.3 'Playfair Display',serif;text-align:center}
+.ls-x{font-size:.92rem;color:#626b80}.ls-x.be-clip{display:-webkit-box}
 /* Adding a book: the editor's look, as one short form */
 #bookModal{position:fixed;inset:0;z-index:8310;flex-direction:column;background:var(--parchment);color:var(--ink);font-family:'Lora',serif;font-size:1rem;line-height:1.5}
 #bookModal>*{width:100%;max-width:640px;margin-inline:auto}#bookModal .be-bar{flex:none}#bookModal .be-back{font-size:1.2rem}
@@ -1240,6 +1243,7 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
   <div class="ls-wrap">
     <div class="ls-head"><div><h2 class="sec-title" id="listTitle"></h2><p class="be-hint" id="listCount"></p></div>
       <button type="button" class="btn btn-secondary" id="listBack">‹ Lists</button></div>
+    <button type="button" class="btn btn-primary be-wide" id="listNext"></button>
     <button type="button" class="btn btn-secondary be-wide" id="listAdd"></button>
     <input type="search" id="listSearch" placeholder="Find a title or author" aria-label="Find a title or author" autocomplete="off">
     <div class="be-chips" id="listSort" role="group" aria-label="Sort by"></div>
@@ -4948,6 +4952,7 @@ const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
 // What changing the status also changes. Pure.
 function statusPatch(b,status,today){
   const lists=new Set(b.lists||[]),p={status};
+  if(b.nextUp)p.nextUp=0;
   if(status==='reading'){lists.delete('tbr');if(!b.startDate)p.startDate=today;}
   if(status==='dnf'){lists.add('dnf_list');if(!b.date)p.date=today;}
   else lists.delete('dnf_list');
@@ -5289,7 +5294,7 @@ const BE_SECTIONS={
       const x=beBook();if(!x){beGone();return;}
       if(!beCommit(true))return;
       const cur=x.lists||[],off=cur.includes(l);
-      beChange({lists:off?cur.filter(y=>y!==l):[...cur,l]},off?'Taken off the list':'Added to the list');
+      beChange({lists:off?cur.filter(y=>y!==l):[...cur,l],...(l==='tbr'&&x.nextUp?{nextUp:0}:{})},off?'Taken off the list':'Added to the list');
       renderBookEdit();
     },'Lists'));
     return kids;
@@ -6635,9 +6640,16 @@ const LISTS={
   dnf:{t:'Did not finish',has:b=>b.status==='dnf'||(b.lists||[]).includes('dnf_list'),sorts:[['Newest',byDone],['Title',byText('title')]],none:'None'},
   articles:{t:'Articles',has:b=>b.itemType==='article',sorts:[['Newest',byNew],['Title',byText('title')]],none:'None yet'},
 };
-let _list={key:'',sort:0,q:'',adding:false};
+let _list={key:'',sort:0,q:'',adding:false,picking:false};
 const lastRead=b=>Math.max(0,...(progressDB[b.id]||[]).map(e=>e.at||Date.parse(e.date)||0));
-function listBooks(key,sort=0){const L=LISTS[key];return books.filter(L.has).sort(L.sorts[sort][1]);}
+// Read next: nextUp is the time a book was picked, so the order is the order
+// they were tapped in, and a pick changes (and syncs) only that one book.
+const isNext=b=>b.nextUp>0&&b.status==='unread'&&LISTS.tbr.has(b);
+function nextUp(){return books.filter(isNext).sort((a,b)=>a.nextUp-b.nextUp);}
+function listBooks(key,sort=0){
+  const L=LISTS[key],all=books.filter(L.has).sort(L.sorts[sort][1]);
+  return key==='tbr'?[...nextUp(),...all.filter(b=>!isNext(b))]:all;
+}
 function progressPct(b){const p=progressDB[b.id],e=p&&p[p.length-1];return e&&e.total?Math.min(100,Math.round(e.cur/e.total*100)):0;}
 function listCover(b){
   const box=vEl('span','ls-cover');box.style.background=bookGradient(b.title,b.author);
@@ -6664,7 +6676,7 @@ function renderLists(){
   const year=localDateStr().slice(0,4);
   document.getElementById('lsNext').replaceChildren(
     line('reading',bks=>bks.length===1&&progressPct(bks[0])?`${bks[0].title} · ${progressPct(bks[0])}%`:names(bks)),
-    line('tbr',names,()=>{_list.pick=true;showView('list-tbr');}),
+    line('tbr',bks=>(isNext(bks[0])?'Next: ':'')+bks[0].title,()=>{_list.pick=true;showView('list-tbr');}),
     line('wishlist',names,openAddWishlist));
   document.getElementById('lsBack').replaceChildren(
     line('finished',bks=>`${bks.filter(b=>doneOn(b).startsWith(year)).length} in ${year}`),
@@ -6683,39 +6695,55 @@ function renderLists(){
 
 // ── One list ──
 function openListPage(key){
-  if(_list.key!==key||_list.pick){_list={key,sort:0,q:'',adding:!!_list.pick};window.scrollTo(0,0);}
+  if(_list.key!==key||_list.pick){_list={key,sort:0,q:'',adding:!!_list.pick,picking:false};window.scrollTo(0,0);}
   document.getElementById('listSearch').value=_list.q;
   renderList();
 }
 function renderList(){
-  const {key,adding}=_list,L=LISTS[key];if(!L)return;
+  const {key,adding,picking}=_list,L=LISTS[key];if(!L)return;
   const $=id=>document.getElementById(id);
   const shelf=books.filter(b=>b.status==='unread'&&b.itemType!=='article'&&!L.has(b)).sort(byText('title'));
-  const all=adding?shelf:listBooks(key,_list.sort);
-  $('listTitle').textContent=adding?'Pick from your shelf':L.t;
-  $('listCount').textContent=adding?'Unread books you own. Tap ＋ to put one on your list.':plural(all.length,key==='articles'?'article':'book');
-  $('listBack').textContent=adding?'Done':'‹ Lists';
-  $('listAdd').style.display=!adding&&(key==='wishlist'||key==='tbr'&&shelf.length)?'':'none';
+  // While picking, books stay put and only their numbers change.
+  const all=adding?shelf:picking?books.filter(b=>L.has(b)&&b.status==='unread').sort(L.sorts[_list.sort][1]):listBooks(key,_list.sort);
+  const next=key==='tbr'?nextUp():[];
+  $('listTitle').textContent=adding?'Pick from your shelf':picking?'Read next':L.t;
+  $('listCount').textContent=adding?'Unread books you own. Tap ＋ to put one on your list.':picking?'Tap books in the order you want to read them. Tap again to take one out.':plural(all.length,key==='articles'?'article':'book');
+  $('listBack').textContent=adding||picking?'Done':'‹ Lists';
+  $('listNext').style.display=key==='tbr'&&!adding&&!picking&&all.filter(b=>b.status==='unread').length>1?'':'none';
+  $('listNext').className='btn be-wide '+(next.length?'btn-secondary':'btn-primary');
+  $('listNext').textContent=next.length?'Change what’s next':'Choose what to read next';
+  $('listAdd').style.display=!adding&&!picking&&(key==='wishlist'||key==='tbr'&&shelf.length)?'':'none';
   $('listAdd').textContent=key==='tbr'?'＋ Add from your shelf':'＋ Add a book';
   const many=all.length>=6;
   $('listSearch').style.display=all.length>=12||_list.q?'':'none';
   $('listSort').style.display=many&&!adding&&L.sorts.length>1?'':'none';
   $('listSort').replaceChildren(...L.sorts.map(([t],i)=>{const b=beBtn('be-chip',t,()=>{_list.sort=i;renderList();});b.setAttribute('aria-pressed',String(i===_list.sort));return b;}));
   const q=_list.q.trim().toLowerCase(),hit=q?all.filter(b=>`${b.title} ${b.author}`.toLowerCase().includes(q)):all;
+  const groupOf=b=>key==='finished'&&_list.sort===0?doneOn(b).slice(0,4)||'No date':next.length&&!adding&&!picking?isNext(b)?'Read next':'Everything else':'';
   const out=[];let group=null,ul=null;
   for(const b of hit){
-    const g=key==='finished'&&_list.sort===0?doneOn(b).slice(0,4)||'No date':'';
+    const g=groupOf(b);
     if(g!==group){
       group=g;ul=vEl('ul','be-menu ls-menu');
-      if(g)out.push(vEl('h3','ls-h',`${g} · ${hit.filter(x=>(doneOn(x).slice(0,4)||'No date')===g).length}`));
+      if(g)out.push(vEl('h3','ls-h',key==='tbr'?g:`${g} · ${hit.filter(x=>groupOf(x)===g).length}`));
       out.push(ul);
     }
-    ul.append(listRow(b,key,adding));
+    ul.append(picking?pickRow(b,next.indexOf(b)+1):listRow(b,key,adding,next.indexOf(b)+1));
   }
   if(!hit.length)out.push(vEl('p','be-hint ls-empty',q?'No match.':adding?'Every unread book is already on the list.':key==='tbr'&&!shelf.length?'Nothing here. Add unread books to your library first.':L.none+'.'));
   $('listRows').replaceChildren(...out);
 }
-function listRow(b,key,adding){
+function pickRow(b,n){
+  const li=vEl('li','ls-book'),t=vEl('span','ls-t'),row=beBtn('ls-open ls-pick','',()=>{
+    beChange({nextUp:n?0:Math.max(Date.now(),...books.map(x=>(x.nextUp||0)+1))},n?'Taken out of Read next.':`Number ${nextUp().length+1} to read.`,undefined,b.id);
+    beShow(b.id);
+    const again=document.querySelector(`#listRows [data-id="${CSS.escape(b.id)}"]`);if(again)again.focus({preventScroll:true});
+  });
+  row.dataset.id=b.id;row.setAttribute('aria-pressed',String(!!n));
+  t.append(vEl('b',null,b.title),vEl('span','be-row-v',b.author||''));
+  row.append(listCover(b),t,vEl('span','ls-num'+(n?' on':''),n?String(n):''));li.append(row);return li;
+}
+function listRow(b,key,adding,n=0){
   const li=vEl('li','ls-book'),open=beBtn('ls-open','',()=>openBook(b.id)),t=vEl('span','ls-t'),sub=vEl('span','be-row-v',b.author||'');
   t.append(vEl('b',null,b.title),sub);
   const extra=[];
@@ -6724,10 +6752,11 @@ function listRow(b,key,adding){
   if(key==='articles'&&b.publication)extra.push(b.publication);
   if(extra.length)t.append(vEl('span','ls-x',extra.join(' · ')));
   if(key==='wishlist'&&b.notes)t.append(vEl('span','ls-x be-clip',b.notes));
-  open.append(listCover(b),t);li.append(open);
+  const cov=listCover(b);if(n)cov.append(vEl('span','ls-tag',String(n)));
+  open.append(cov,t);li.append(open);
   const act=(txt,label,fn)=>{const a=beBtn('be-add',txt,fn);a.setAttribute('aria-label',`${label}: ${b.title}`);li.append(a);};
   const set=(patch,msg)=>{beChange(patch,msg,undefined,b.id);beShow(b.id);};
-  const tbr=on=>({lists:on?[...(b.lists||[]),'tbr']:(b.lists||[]).filter(x=>x!=='tbr')});
+  const tbr=on=>({nextUp:0,lists:on?[...(b.lists||[]),'tbr']:(b.lists||[]).filter(x=>x!=='tbr')});
   if(adding)act('＋','Add to your list',()=>set(tbr(true),'On your to be read list.'));
   else if(key==='reading')act('Log','Log reading',()=>{addEventListener('hashchange',()=>toggleLogCard(b.id),{once:true});showView('log');});
   else if(key==='tbr'&&b.status==='unread')act('Start','Start reading',()=>set(statusPatch(b,'reading',localDateStr()),'Started. It’s on Today now.'));
@@ -6737,8 +6766,9 @@ function listRow(b,key,adding){
 }
 function initLists(){
   const $=id=>document.getElementById(id);
-  $('listBack').addEventListener('click',()=>{if(_list.adding){_list.adding=false;_list.q=$('listSearch').value='';renderList();}else showView('lists');});
+  $('listBack').addEventListener('click',()=>{if(_list.adding||_list.picking){_list.adding=_list.picking=false;_list.q=$('listSearch').value='';renderList();}else showView('lists');});
   $('listAdd').addEventListener('click',()=>{if(_list.key==='wishlist'){openAddWishlist();return;}_list.adding=true;_list.q=$('listSearch').value='';renderList();window.scrollTo(0,0);});
+  $('listNext').addEventListener('click',()=>{_list.picking=true;_list.q=$('listSearch').value='';renderList();window.scrollTo(0,0);});
   $('listSearch').addEventListener('input',()=>{_list.q=$('listSearch').value;renderList();});
 }
 
