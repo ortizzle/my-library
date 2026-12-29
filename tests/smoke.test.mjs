@@ -4500,6 +4500,43 @@ test('Add a book: only the questions that fit are asked, and only their answers 
   await ctx.close();
 });
 
+test('the page count can be given for a book not started, and is used once it is', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => { showView('library'); openAddModal(); });
+  assert.equal(await page.isVisible('#progTotalPage'), false, 'nothing to ask about yet');
+  await page.click('#addByHand');
+  await page.fill('#bTitle', 'Sample'); await page.fill('#bAuthor', 'A. Writer');
+  assert.equal(await page.isVisible('#progTotalPage'), true, 'asked for an unread book');
+  await page.fill('#progTotalPage', '320');
+  await page.click('#addSave');
+  const id = (await storedBooks(page))[0].id;
+  assert.deepEqual((await storedBooks(page)).map(b => [b.status, b.pages]), [['unread', 320]]);
+  assert.equal(await page.evaluate(i => (progressDB[i] || []).length, id), 0, 'no session is made up');
+  // It is in Details, which opens for a book that was never started.
+  await page.evaluate(i => openBookEdit(i), id);
+  assert.match(await page.textContent('#bookEdit [data-row="details"]'), /320 pages/);
+  await page.click('#bookEdit [data-row="details"] button');
+  await page.locator('.be-card', { hasText: 'Pages in your edition' }).click();
+  await page.fill('#beTotal', '340'); await page.click('#beDone');
+  assert.equal((await storedBooks(page))[0].pages, 340);
+  await page.click('.toast button');
+  assert.equal((await storedBooks(page))[0].pages, 320);
+  // A book saved without one says so, and offers to add it.
+  await page.evaluate(i => { closeBookEdit(); delete books.find(b => b.id === i).pages; saveBooks(books[0]); openBookEdit(i); }, id);
+  assert.match(await page.textContent('#bookEdit [data-row="details"]'), /No page count yet/);
+  await page.click('#bookEdit [data-row="details"] button');
+  await page.click('#beAddPages'); await page.fill('#beTotal', '300'); await page.click('#beDone');
+  // Started: both places that log pages already know the length.
+  await page.evaluate(i => { closeBookEdit(); const b = books.find(x => x.id === i); b.status = 'reading'; saveBooks(b); showView('log'); renderLogSession(); }, id);
+  assert.equal(await page.inputValue('#ls-total-' + id), '300');
+  await page.evaluate(i => openBookEdit(i, 'progress', 'new'), id);
+  assert.equal(await page.isVisible('#beNewTotal'), false, 'not asked twice');
+  await page.fill('#beNum', '30'); await page.click('#beDone');
+  assert.deepEqual(await page.evaluate(i => progressDB[i].map(e => [e.cur, e.total]), id), [[30, 300]]);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('Add a book: one search box, a match to check, Back, and the newest lookup wins', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   let slow;

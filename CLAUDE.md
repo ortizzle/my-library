@@ -46,6 +46,8 @@ Finishing or leaving a form saves, always with Undo: book fields through
 `#bookModal` is only for adding a book: search first, then the match to check, then
 only the questions that fit the status (`handleStatusChange`). `saveBook()` saves
 only answers to questions that were showing.
+A book's length is `pageTotal(id)`: its sessions' total, else `pages` on the book, which
+is asked for whatever the status and is editable in Details.
 
 ## Lists
 

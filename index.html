@@ -1491,6 +1491,8 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
       </div>
     </div>
 
+    <label class="be-field be-in" id="pagesWrap" style="display:none"><span>Pages in the book</span><input type="number" id="progTotalPage" inputmode="numeric" min="1" placeholder="Optional"></label>
+
     <h3 class="be-h">Where are you with it?</h3>
     <input type="hidden" id="bStatus" value="unread">
     <div class="be-chips" id="addStatus" role="group" aria-label="Status"></div>
@@ -1513,7 +1515,6 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
       </div>
       <div id="ptPages" class="be-pair">
         <label class="be-field"><span>Page you’re on</span><input type="number" id="progCurPage" inputmode="numeric" min="0"></label>
-        <label class="be-field"><span>Pages in all</span><input type="number" id="progTotalPage" inputmode="numeric" min="1"></label>
       </div>
       <label class="be-field" id="ptAudio"><span>Percent finished</span><input type="number" id="progAudioPct" inputmode="numeric" min="0" max="100"></label>
     </div>
@@ -2725,6 +2726,7 @@ function setItemType(type){
   document.getElementById('modalTitle').textContent=book?'Add a book':'Add an article';
   show('isbnSection',book);show('bookFields',book);show('articleSection',!book);
   if(!book||document.getElementById('bTitle').value)showAddFields();
+  paintAddPages();
   handleStatusChange();
 }
 
@@ -2787,9 +2789,15 @@ function addSearch(){
   if(/^(\d{9}[\dXx]|\d{13})$/.test(digits)){document.getElementById('isbnInput').value=digits;return lookupISBN();}
   return searchByTitle();
 }
+// Asked for every book, started or not, once there is a book to ask about.
+function paintAddPages(){
+  const on=id=>document.getElementById(id).style.display!=='none';
+  document.getElementById('pagesWrap').style.display=curItemType==='book'&&(on('addFound')||on('addFields'))?'':'none';
+}
 function showAddFields(){
   document.getElementById('addFields').style.display='';
   document.getElementById('addFound').style.display=document.getElementById('addByHand').style.display='none';
+  paintAddPages();
 }
 // The match, to read before adding. Edit opens its fields.
 function showAddFound(){
@@ -2797,10 +2805,11 @@ function showAddFound(){
   if(!val('bTitle')||!val('bAuthor')){showAddFields();return;}
   document.getElementById('addFoundTitle').textContent=val('bTitle');
   document.getElementById('addFoundBy').textContent=val('bAuthor');
-  document.getElementById('addFoundMore').textContent=[val('bGenre'),val('progTotalPage')&&`${val('progTotalPage')} pages`].filter(Boolean).join(' · ');
+  document.getElementById('addFoundMore').textContent=val('bGenre');
   const ph=document.getElementById('coverPreviewPh');ph.textContent=ddShort(val('bTitle'));ph.style.background=bookGradient(val('bTitle'),val('bAuthor'));
   document.getElementById('addFound').style.display='';
   document.getElementById('addFields').style.display=document.getElementById('addByHand').style.display='none';
+  paintAddPages();
 }
 
 function handleStatusChange(){
@@ -3507,7 +3516,7 @@ function advancePageFrom(bookId,page,src,date){
   const prog=progressDB[bookId]||(progressDB[bookId]=[]);
   const pages=prog.filter(e=>e.type==='pages');
   if(p<=pages.reduce((mx,e)=>Math.max(mx,+e.cur||0),0))return 0;
-  const total=Math.max(0,...pages.filter(e=>e.total).map(e=>e.total));
+  const total=pageTotal(bookId);
   if(total&&p>total)return 0; // probably a typo; don't finish the book for it
   prog.push({date,type:'pages',cur:p,total,note:'',src});
   save(SK.prog,progressDB);
@@ -5206,7 +5215,8 @@ function bookMenu(b){
   if(have||out||(b.loans||[]).length||(b.location&&(b.location.room||b.location.shelf)))
     rows.push({k:'copies',value:[out?`Out with ${out.to}`:'',have,!out&&b.location&&b.location.room||''].filter(Boolean).join(' · ')||'Loan history'});
   else if(b.itemType!=='article')rows.push({k:'copies',empty:'Not recorded',add:()=>beSection('copies')});
-  rows.push({k:'details',value:b.genre||'Title, author, cover'});
+  const pg=b.itemType==='article'?0:pageTotal(id);
+  rows.push({k:'details',value:[b.genre,pg?plural(pg,'page'):b.status==='unread'&&b.itemType!=='article'?'No page count yet':''].filter(Boolean).join(' · ')||'Title, author, cover'});
   return rows;
 }
 
@@ -5302,7 +5312,7 @@ const BE_SECTIONS={
 
   progress(b){
     const id=b.id,list=progressDB[id]||[],now=progressNow(id),kids=[];
-    const pages=list.filter(e=>e.type==='pages'),total=Math.max(0,...pages.map(e=>+e.total||0));
+    const pages=list.filter(e=>e.type==='pages'),total=pageTotal(id);
     if(now){const d=vEl('div','be-now');d.append(vEl('p',null,now.text),beBar(now.pct));kids.push(d);}
     if(_be.form==='new')kids.push(newSessionForm(id,list,total));
     else kids.push(beBtn('btn btn-primary be-wide','＋ Add a session',()=>beEdit('new'),'beSessionAdd'));
@@ -5325,18 +5335,7 @@ const BE_SECTIONS={
       }
       kids.push(vEl('h3','be-h','Sessions'),box);
     }
-    if(pages.length){
-      if(_be.form==='total'){
-        const t=beInput('beTotal',total||'',{type:'number',inputMode:'numeric',min:1,focus:1});
-        kids.push(beForm([beField('Pages in your edition',t)],()=>{
-          const n=Math.round(+t.value);
-          if(!(n>0))return beRefuse('Enter the number of pages.',t);
-          const top=Math.max(0,...pages.filter(e=>!e.total||e.cur<e.total).map(e=>+e.cur||0));
-          if(n<top)return beRefuse(`You’ve logged page ${top}, so it has at least that many.`,t);
-          withEntryUndo(id,()=>setPageTotal(id,n)?`Now ${plural(n,'page')} long`:null);
-        }));
-      }else kids.push(beCard('Pages in your edition',[beVal(total?String(total):'Not set')],'total'));
-    }
+    if(pages.length)kids.push(pagesCard(b));
     return kids;
   },
 
@@ -5419,11 +5418,12 @@ const BE_SECTIONS={
       const url=coversDB[b.id];
       if(url){const i=vEl('img','be-cover be-cover-lg');i.src=url;i.alt='Cover';kids.push(i);}
       kids.push(beCard('',t,'details','beDetails'));
+      if(!art)kids.push(pagesCard(b));
       if(art&&/^https?:\/\//i.test(b.articleUrl||'')){const a=vEl('a','btn btn-secondary be-wide','Open the article ↗');a.href=b.articleUrl;a.target='_blank';a.rel='noopener';kids.push(a);}
     }
     if(!art){
       if(_be.form==='look')kids.push(lookupForm(b));
-      else kids.push(beBtn('btn btn-secondary be-wide','Look up again',()=>beEdit('look'),'beLook'),vEl('p','be-hint','Refreshes the title, author and cover from the book catalogues.'));
+      else kids.push(beBtn('btn btn-secondary be-wide','Look up again',()=>beEdit('look'),'beLook'),vEl('p','be-hint','Refreshes the title, author and cover from the book catalogues, and fills in the page count if it’s missing.'));
     }
     kids.push(beBtn('be-del','Remove this book',()=>{if(beCommit(true)){renderBookEdit();deleteBook(b.id);}},'beDelete'));
     return kids;
@@ -5481,6 +5481,27 @@ function newSessionForm(id,list,total){
 }
 // The edition's length sits on every page session. A session at the old last
 // page meant the end of the book, so it moves to the new one.
+// How long the book is: what its sessions say, or the count on the book itself
+// (all there is before the first session).
+function pageTotal(id){
+  const b=books.find(x=>x.id===id);
+  return Math.max(0,...(progressDB[id]||[]).filter(e=>e.type==='pages').map(e=>+e.total||0))||(b&&+b.pages)||0;
+}
+function pagesCard(b){
+  const id=b.id,total=pageTotal(id),pages=(progressDB[id]||[]).filter(e=>e.type==='pages');
+  if(_be.form!=='total')return total?beCard('Pages in your edition',[beVal(String(total))],'total')
+    :beBtn('btn btn-secondary be-wide','＋ Add the page count',()=>beEdit('total'),'beAddPages');
+  const t=beInput('beTotal',total||'',{type:'number',inputMode:'numeric',min:1,focus:1});
+  return beForm([beField('Pages in your edition',t)],leaving=>{
+    if(t.value===''&&!total&&leaving)return true;
+    const n=Math.round(+t.value);
+    if(!(n>0))return beRefuse('Enter the number of pages.',t);
+    const top=Math.max(0,...pages.filter(e=>!e.total||e.cur<e.total).map(e=>+e.cur||0));
+    if(n<top)return beRefuse(`You’ve logged page ${top}, so it has at least that many.`,t);
+    if(pages.length)withEntryUndo(id,()=>setPageTotal(id,n)?`Now ${plural(n,'page')} long`:null);
+    else beChange({pages:n},'Page count saved');
+  });
+}
 function setPageTotal(id,total){
   const list=progressDB[id]||[],old=[],at=Date.now();
   progressDB[id]=list.map(e=>{
@@ -5598,8 +5619,9 @@ function lookupForm(b){
     if(!here())return;
     const x=beBook();if(!x){beGone();return;}
     const genre=x.genre||hit.genre||genreFromSubjects((full&&full.subjects)||hit.subjects||[])||'';
+    const len=+((full&&full.pages)||hit.pages)||0;
     _be.commit=null;_be.form='';
-    beChange({title:hit.title||x.title,author:hit.authors.slice(0,2).join(', ')||x.author,genre,...(hit.isbn?{isbn:hit.isbn}:{})},'Details refreshed',cover||coversDB[x.id]||'');
+    beChange({title:hit.title||x.title,author:hit.authors.slice(0,2).join(', ')||x.author,genre,...(hit.isbn?{isbn:hit.isbn}:{}),...(len&&!pageTotal(x.id)?{pages:len}:{})},'Details refreshed',cover||coversDB[x.id]||'');
     renderBookEdit();
   };
   const run=async()=>{
@@ -5646,6 +5668,9 @@ async function saveBook(){
   const bad=date>today||startDate>today?'That day hasn’t happened yet.':date&&startDate&&date<startDate?'It can’t finish before it started.'
     :yearOnly&&(yearOnly<1900||yearOnly>+today.slice(0,4))?'Check the year.':'';
   if(bad){toast(bad,'err');return;}
+  const pages=curItemType==='book'?Math.max(0,Math.round(+val('progTotalPage')||0)):0;
+  const byPage=status==='reading'&&curItemType==='book'&&document.querySelector('#progTypeTabs [aria-pressed="true"]').dataset.pt==='pages';
+  if(byPage&&pages&&+val('progCurPage')>pages){toast(`The book has ${pages} pages, so check the page you’re on.`,'err');return;}
   const lists=[...activeLists].filter(l=>l!=='tbr'||status==='unread');
   if(status==='dnf')lists.push('dnf_list');
 
@@ -5660,14 +5685,15 @@ async function saveBook(){
     location:owns&&editCopies.physical&&editCopies.physical.how!=='borrowed'?{room:val('bLocationRoom'),shelf:val('bLocationShelf')}:{room:'',shelf:''},
   };
   if(isbnVal&&curItemType==='book')bk.isbn=isbnVal;
+  if(pages)bk.pages=pages;
   rememberRoom(bk.location.room);
 
   let first=null; // where you already are in it
   if(status==='reading'&&curItemType==='book'){
     const pt=document.querySelector('#progTypeTabs [aria-pressed="true"]').dataset.pt;
     const cur=pt==='audio'?Math.min(100,Math.max(0,+document.getElementById('progAudioPct').value||0)):+document.getElementById('progCurPage').value;
-    const total=pt==='audio'?(cur?100:0):+document.getElementById('progTotalPage').value;
-    if(cur||total)first=[{date:localDateStr(),type:pt,cur,total,note:''}];
+    const total=pt==='audio'?(cur?100:0):pages;
+    if(cur)first=[{date:localDateStr(),type:pt,cur,total,note:''}];
   }
 
   const coverUrl=curItemType==='book'?pendingCoverUrl:'';
@@ -5731,7 +5757,7 @@ function buildProgressPanel(b, prefix='rp'){
   const lastPage=prog.slice().reverse().find(e=>e.type==='pages')||null;
   const lastAudio=prog.slice().reverse().find(e=>e.type==='audio')||null;
   const audioPct=audioPctOf(lastAudio);
-  const stickyPageTotal=Math.max(0,...prog.filter(e=>e.type==='pages'&&e.total).map(e=>e.total));
+  const stickyPageTotal=pageTotal(b.id);
   const{showPages,showPct}=progressFieldsFor(b);
   const recentJournal=(journalDB[b.id]||[]).slice(-3).reverse();
   const p=prefix+'-';
@@ -5863,7 +5889,7 @@ function logProgressAndJournalInline(id, prefix='rp', suppressToast=false){
 
   // Sticky totals — use whatever was ever entered, ignore blank reads
   const prog=progressDB[id]||[];
-  const stickyPageTotal=Math.max(0,...prog.filter(e=>e.type==='pages'&&e.total).map(e=>e.total));
+  const stickyPageTotal=pageTotal(id);
 
   // "Just mark today" — log a no-count entry (once per day)
   const noCount=document.getElementById(p+'nocount-'+id);
@@ -7410,7 +7436,7 @@ function buildLogCard(b){
   const lastPage=prog.slice().reverse().find(e=>e.type==='pages')||null;
   const lastAudio=prog.slice().reverse().find(e=>e.type==='audio')||null;
   const audioPct=audioPctOf(lastAudio);
-  const stickyTotal=Math.max(0,...prog.filter(e=>e.type==='pages'&&e.total).map(e=>e.total));
+  const stickyTotal=pageTotal(b.id);
   const{showPages,showPct}=progressFieldsFor(b);
   const today=localDateStr();
   const iStyle='width:100%;padding:.38rem .5rem;border:1px solid var(--parchment-dark);border-radius:5px;font-family:\'Lora\',serif;font-size:.89rem;background:var(--parchment);outline:none;box-sizing:border-box';
@@ -9036,7 +9062,7 @@ function bookReportKids(b){
   else if(b.date)facts.push(['FINISHED',fmtDate(b.date)]);
   const took=daysToFinish(b);
   if(took!=null){const u=usualDays(books,b.id);facts.push(['READ IN',plural(took,'day'),u!=null?`usually ${plural(u,'day')}`:'']);}
-  if(b.pages)facts.push(['PAGES',String(b.pages)]);
+  if(pageTotal(b.id))facts.push(['PAGES',String(pageTotal(b.id))]);
   if(b.location&&b.location.room)facts.push(['ON THE SHELF',b.location.room+(b.location.shelf?' · '+b.location.shelf:'')]);
   if(facts.length){
     const g=vEl('div','rp-facts');
@@ -10969,7 +10995,7 @@ function saveReadingSession(){
   const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
   if(!progressDB[id])progressDB[id]=[];
   const prog=progressDB[id];
-  const stickyTotal=Math.max(0,...prog.filter(e=>e.type==='pages'&&e.total).map(e=>e.total));
+  const stickyTotal=pageTotal(id);
   const pageToLog=endPage||startPage;
   if(pageToLog){
     // Start page is prefilled from the last entry — don't re-log an unchanged value
