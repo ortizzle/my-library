@@ -1016,6 +1016,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .ls-blank{width:34px;height:50px;border:1.5px dashed var(--parchment-dark);border-radius:3px}.ls-aa{display:grid;place-items:center;width:34px;height:50px;border-radius:3px;background:var(--parchment-mid);font:600 1rem 'Playfair Display',serif}
 .ls-t{display:grid;gap:.15rem;min-width:0;text-align:left}.ls-t b{font:600 1.05rem/1.25 'Playfair Display',serif;overflow-wrap:anywhere}
 .ls-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}.be-none .ls-sub{white-space:normal}.ls-n{font-size:1.05rem;color:var(--ink-light)}
+.next-up{max-width:640px;margin:0 auto 1.4rem;font-size:1rem}.next-up .ls-h{margin:0}.next-up .ls-menu{margin:.7rem 0}.next-up .be-pair .btn{margin:0}
 .ls-due{width:calc(100% - 2rem);margin:0 1rem 1rem}
 .ls-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.ls-head .btn{flex:none;min-height:48px}
 .ls-head~*{margin-top:.9rem}#listSearch{width:100%;min-height:50px;padding:.6rem .9rem;border:1px solid #b9b3a3;border-radius:10px;background:var(--cream);color:var(--ink);font:1rem 'Lora',serif}
@@ -2445,7 +2446,7 @@ const FILTER_DEFS=[
    values:()=>[['reading','Reading'],['read','Read'],['unread','Unread'],['dnf','Did not finish']]},
   {id:'fList',label:'Lists',get:()=>filters.list||'',set:v=>{filters.list=v||null;},
    test:(b,v)=>v==='tbr'?(b.lists||[]).includes('tbr'):v==='fav'?isFav(b):v==='loaned'?!!activeLoan(b):false,
-   values:()=>[['tbr','To be read'],['fav','⭐ Favorites'],['loaned','📤 Loaned out']]},
+   values:()=>[['tbr','TBR'],['fav','⭐ Favorites'],['loaned','📤 Loaned out']]},
   {id:'fFormat',label:'Format',get:()=>filters.type==='article'?'article':(filters.fmt||''),
    set:v=>{filters.type=v==='article'?'article':null;filters.fmt=v&&v!=='article'?v:null;},
    test:(b,v)=>v==='article'?b.itemType==='article':!!bookCopies(b)[v],
@@ -6785,7 +6786,7 @@ function listRow(b,key,adding,n=0){
   const tbr=on=>({nextUp:0,lists:on?[...(b.lists||[]),'tbr']:(b.lists||[]).filter(x=>x!=='tbr')});
   if(adding)act('＋','Add to your list',()=>set(tbr(true),'On your to be read list.'));
   else if(key==='reading')act('Log','Log reading',()=>{addEventListener('hashchange',()=>toggleLogCard(b.id),{once:true});showView('log');});
-  else if(key==='tbr'&&b.status==='unread')act('Start','Start reading',()=>set(statusPatch(b,'reading',localDateStr()),'Started. It’s on Today now.'));
+  else if(key==='tbr'&&b.status==='unread')act('Start','Start reading',()=>{set(statusPatch(b,'reading',localDateStr()),'Started. It’s on Today now.');const c=li.closest('#nextUp');if(c)c.remove();});
   else if(key==='tbr')act('Remove','Take off this list',()=>set(tbr(false),'Taken off the list.'));
   else if(key==='wishlist')act('Got it','Move to your library',()=>set(statusPatch(b,'unread'),'Moved to your library.'));
   return li;
@@ -7373,6 +7374,43 @@ function renderLogSession(){
   // Vocabulary, the deep dive and book review, as rows of one practice card.
   const parts=[vocabNudge(),deepDiveCard(),deckNudge()].filter(Boolean);
   if(parts.length)el.prepend(practiceCard(parts));
+  const next=nextUpCard(reading);
+  if(next){const none=el.querySelector('.empty');if(none)none.remove();el.prepend(next);}
+}
+
+// ── Next up ──
+// Up to three books to start: your Read next picks in order, then the rest of
+// your TBR, then the shelf. Shown when nothing is being read, or for a week
+// after finishing a book, until one is started or it's put away.
+const NEXT_HIDE='trr_v1_next_hide'; // the finished book it was put away for; this device only
+function nextChoices(n=3){
+  const free=b=>b.status==='unread'&&b.itemType!=='article'&&!activeLoan(b);
+  return [...new Set([...nextUp(),...listBooks('tbr'),...[...books].sort(byNew)])].filter(free).slice(0,n);
+}
+function justFinished(){
+  const d=new Date();d.setDate(d.getDate()-6);
+  const from=localDateStr(d),today=localDateStr();
+  const b=books.filter(x=>(x.status==='read'||x.status==='dnf')&&x.itemType!=='article'&&!x.yearOnly&&x.date>=from&&x.date<=today)
+    .sort((x,y)=>y.date.localeCompare(x.date)||(y.updatedAt||0)-(x.updatedAt||0))[0];
+  return b&&!books.some(x=>x.status==='reading'&&(x.startDate||'')>=b.date)?b:null;
+}
+function nextUpCard(reading){
+  const done=justFinished();
+  if(reading.length&&(!done||localStorage.getItem(NEXT_HIDE)===done.id))return null;
+  const picks=nextChoices();if(!picks.length)return null;
+  const box=vEl('section','next-up'),h=vEl('h3','ls-h','Next up'),ul=vEl('ul','be-menu ls-menu'),order=nextUp();
+  h.id='nextUpTitle';box.id='nextUp';box.setAttribute('aria-labelledby',h.id);
+  box.append(h,vEl('p','be-hint',done?`You ${done.status==='dnf'?'set aside':'finished'} ${ddShort(done.title)}. Ready for another?`:'Nothing in progress. Ready to start one?'));
+  for(const b of picks){
+    const li=listRow(b,'tbr',false,order.indexOf(b)+1),len=pageTotal(b.id);
+    li.querySelector('.ls-t').append(vEl('span','ls-x',[order.includes(b)?'':LISTS.tbr.has(b)?'TBR':'On your shelf',len?plural(len,'page'):''].filter(Boolean).join(' · ')));
+    ul.append(li);
+  }
+  const foot=vEl('div','be-pair');
+  foot.append(beBtn('btn btn-secondary be-wide','✦ Help me choose',()=>openNextReads()));
+  if(reading.length)foot.append(beBtn('btn btn-secondary be-wide','Not now',()=>{localStorage.setItem(NEXT_HIDE,done.id);box.remove();}));
+  box.append(ul,foot);
+  return box;
 }
 
 // ── Today's practice ──

@@ -2174,7 +2174,7 @@ test('filter counts reflect the other filters, so an option never leads to zero 
 
   // The reported case: Unread chosen, Favorites (all read) must not be offered.
   await page.selectOption('#fStatus', 'unread');
-  assert.deepEqual(await opts('#fList'), ['Lists', 'To be read (1)']);
+  assert.deepEqual(await opts('#fList'), ['Lists', 'TBR (1)']);
   assert.deepEqual(await opts('#fGenre'), ['Genre', 'Fantasy (1)', 'Horror (1)']);
   assert.deepEqual(await opts('#fFormat'), ['Format', 'Physical (1)', 'Audio (1)']);
 
@@ -3752,6 +3752,45 @@ test('Read next: tapped in order, kept at the top, and cleared once started', as
   await page.waitForFunction(() => /Next: Book A/.test(document.getElementById('ls-tbr').textContent));
   await page.reload();
   await page.waitForFunction(() => /Next: Book A/.test(document.getElementById('ls-tbr').textContent));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Today offers what to read next after a book is finished, in the order picked', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => {
+    const mk = (id, x) => ({ id, title: 'Book ' + id, author: 'X', status: 'unread', lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('R', { status: 'reading', startDate: '2026-01-02' }), mk('Q', { status: 'reading', startDate: '2026-01-03' }),
+      mk('S', { addedAt: 9 }), mk('L', { addedAt: 10, loans: [{ to: 'Sam', date: '2026-01-01' }] }), mk('W', { status: 'wishlist', addedAt: 11 }),
+      mk('T', { lists: ['tbr'], pages: 210 }), mk('A', { lists: ['tbr'], nextUp: 20 }), mk('B', { lists: ['tbr'], nextUp: 10 })];
+    save(SK.books, books); showView('log'); renderLogSession();
+  });
+  const titles = () => page.locator('#nextUp .ls-t b').allTextContents();
+  assert.equal(await page.locator('#nextUp').count(), 0, 'quiet while reading');
+  await page.evaluate(() => { markDone('R'); renderLogSession(); });
+  assert.match(await page.textContent('#nextUp'), /You finished Book R/);
+  assert.deepEqual(await titles(), ['Book B', 'Book A', 'Book T'], 'picks first, then the TBR');
+  assert.match(await page.textContent('#nextUp'), /TBR · 210 pages/);
+  // Undoing the finish takes it away; Not now keeps it away for that book only.
+  await page.click('.toast button');
+  assert.equal(await page.locator('#nextUp').count(), 0);
+  await page.evaluate(() => { markDone('R'); renderLogSession(); });
+  await page.click('#nextUp >> text=Not now');
+  await page.evaluate(() => renderLogSession());
+  assert.equal(await page.locator('#nextUp').count(), 0);
+  await page.evaluate(() => { books.find(b => b.id === 'Q').status = 'read'; books.find(b => b.id === 'Q').date = localDateStr(); saveBooks(books.find(b => b.id === 'Q')); renderLogSession(); });
+  assert.equal(await page.locator('#nextUp').count(), 1, 'nothing in progress');
+  assert.equal(await page.locator('#logContent .empty').count(), 0);
+  await page.click('#nextUp [aria-label="Start reading: Book B"]');
+  assert.equal(await page.locator('#nextUp').count(), 0, 'gone once one is started');
+  assert.equal(await page.locator('#logcard-B').count(), 1, 'and it is on Today');
+  await page.click('.toast:has-text("Started") button');
+  assert.deepEqual(await titles(), ['Book B', 'Book A', 'Book T']);
+  // The shelf fills in, without lent or wished-for books; an old finish is not news.
+  await page.evaluate(() => { for (const i of ['T', 'A']) books.find(b => b.id === i).status = 'dnf'; renderLogSession(); });
+  assert.deepEqual(await titles(), ['Book B', 'Book S']);
+  await page.evaluate(() => { books.forEach(b => { if (b.date) b.date = '2020-01-01'; }); books.find(b => b.id === 'S').status = 'reading'; renderLogSession(); });
+  assert.equal(await page.locator('#nextUp').count(), 0);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
