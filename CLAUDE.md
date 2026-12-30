@@ -55,9 +55,10 @@ is asked for whatever the status and is editable in Details.
 `#list-<key>` (`LISTS`, `renderList`), so Back works through the hash. Same rule as
 the editor: an empty line isn't tappable. Loans and Vocabulary keep their own pages.
 "Read next" is `nextUp` on a book: the time it was picked, so tap order is reading
-order and each pick syncs as one book. Leaving To be read or starting it sets it to 0.
-Today's "Next up" card (`nextUpCard`) offers three from those for a week after a finish,
-or whenever nothing is in progress.
+order and each pick syncs as one book. Leaving the TBR or starting it sets it to 0.
+It's called "TBR" everywhere. Today is for practice and the books in progress, so its TBR
+(`nextUpCard`, three books) stays last and folded; it opens itself only when nothing is
+being read.
 
 ## Breakdowns
 
