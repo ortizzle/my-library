@@ -57,9 +57,12 @@ the editor: an empty line isn't tappable. Loans and Vocabulary keep their own pa
 "Read next" is `nextUp` on a book: the time it was picked, so tap order is reading
 order and each pick syncs as one book. Leaving the TBR or starting it sets it to 0.
 It's called "TBR" everywhere. Today is for practice and the books in progress, so its TBR
-(`nextUpCard`, three books) stays last and folded; it opens itself only when nothing is
+(`nextUpCard`) stays last and folded; it opens itself only when nothing is
 being read or after a finish (until folded). A book 80% done (`NEXT_AT`) offers the next
 one with a line on its own card; two or fewer left (`TBR_LOW`) says "Running low".
+Inside it, "Your TBR" (his choices, Start) and "Suggested by Claude" (`nextIdeas`, from the
+last "What should I read next?", with the reason and ＋ TBR) are separate groups. Never fill
+either with books from anywhere else: Chris couldn't tell which were his.
 
 ## Breakdowns
 

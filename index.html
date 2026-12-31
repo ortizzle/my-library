@@ -1023,7 +1023,12 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .next-up[open] summary::after{transform:rotate(-90deg)}
 .next-t{flex:1;min-width:0}.next-t b{display:block;font-family:'Playfair Display',serif;font-size:1.1rem}
 .next-peek{display:block;color:var(--ink-light);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.next-low{display:block;color:var(--burgundy);font-size:.92rem;margin-top:.15rem}
+.next-low{display:inline-block;margin-top:.35rem;padding:.1rem .6rem;border-radius:12px;background:var(--parchment-mid);color:var(--burgundy);font-size:.86rem;font-weight:600}
+.next-covers .ls-cover,.next-covers .ls-blank{width:42px;height:62px}.next-up[open] .next-covers{display:none}
+.next-h{margin:0;padding:.8rem 1rem 0;border-top:1px solid var(--line);font:600 1rem 'Playfair Display',serif}.next-hint{margin:0;padding:0 1rem .5rem;color:#626b80;font-size:.88rem}
+.next-ideas{background:var(--parchment)}.next-ideas .be-menu{background:none}.next-ideas .ls-book{align-items:flex-start}.next-ideas .ls-open{align-items:start}.next-ideas .ls-book .be-add{margin-top:.7rem;background:var(--cream)}
+.next-ideas .next-because{line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.next-covers .ls-cover:nth-child(1){z-index:2}.next-covers .ls-cover:nth-child(2){z-index:1}
 .next-near{display:flex;justify-content:space-between;gap:.6rem;align-items:center;width:100%;min-height:48px;padding:.5rem 1rem;border:0;border-top:1px solid var(--line);background:none;color:var(--burgundy);font-family:'Lora',serif;font-size:.95rem;text-align:left;cursor:pointer}
 .next-up[open] .next-peek{white-space:normal}.next-up[open] .next-books{display:none}
 .next-up .ls-menu{margin:0;border-width:1px 0;border-radius:0;box-shadow:none}.next-up .be-pair{padding:.8rem 1rem}.next-up .be-pair .btn{margin:0;padding-left:.4rem;padding-right:.4rem}
@@ -6619,7 +6624,16 @@ function normalizeNextPicks(raw,candIds){
   return (raw&&Array.isArray(raw.picks)?raw.picks:[]).map(p=>p&&typeof p==='object'?{id:String(p.id||''),why:mmStr(p.why,500),caution:mmStr(p.caution,300)}:null)
     .filter(p=>p&&candIds.has(p.id)&&p.why&&!seen.has(p.id)&&seen.add(p.id)).slice(0,5);
 }
-let _nextPicks=null; // this visit's answer: {at, picks}
+// Claude's last answer, {at, picks}; kept for a month on this device so Today
+// can show the picks under your TBR.
+const NEXT_PICKS='trr_v1_next_picks';
+let _nextPicks=null;
+function nextPicks(){
+  if(!_nextPicks)try{_nextPicks=JSON.parse(localStorage.getItem(NEXT_PICKS)||'null');}catch(e){}
+  const S=_nextPicks;
+  if(!S||!Array.isArray(S.picks)||!(Date.now()-S.at<30*864e5))return _nextPicks=null;
+  return S.picks.some(p=>books.some(b=>b.id===p.id&&(b.status==='unread'||b.status==='wishlist')))?S:null;
+}
 async function openNextReads(again=false){
   const old=document.getElementById('nextSheet');if(old)old.remove();
   const wrap=vEl('div','sheet-backdrop');wrap.id='nextSheet';wrap.style.zIndex='8600';
@@ -6635,13 +6649,13 @@ async function openNextReads(again=false){
   if(!localStorage.getItem(SK.api)){say('Add your Anthropic API key in Settings and Claude can pick from your shelf and wishlist, based on how you rated what you’ve read.');return;}
   if(P.cand.length<2){say('Add a few books to your shelf (Unread) or wishlist first — Claude picks from those.');return;}
   if(P.read.length<3){say('Finish and rate a few more books first, so Claude has a sense of your taste.');return;}
-  if(again||!_nextPicks){
+  if(again||!nextPicks()){
     say(`Thinking about ${plural(P.cand.length,'book')} on your shelf and wishlist…`);
     try{
       const {text}=await askClaude(nextReadPrompt(P),1500,{search:false});
       const picks=normalizeNextPicks(parseMindmapReply(text),new Set(P.cand.map(b=>b.id)));
       if(!picks.length)throw new Error('no usable picks came back');
-      _nextPicks={at:Date.now(),picks};
+      _nextPicks={at:Date.now(),picks};localStorage.setItem(NEXT_PICKS,JSON.stringify(_nextPicks));refreshNextUp();
     }catch(e){if(wrap.isConnected)say(`Couldn’t get suggestions (${e.message}). Try again in a moment.`);return;}
   }
   if(!wrap.isConnected)return;
@@ -7386,20 +7400,20 @@ function renderLogSession(){
   const parts=[vocabNudge(),deepDiveCard(),deckNudge()].filter(Boolean);
   if(parts.length)el.prepend(practiceCard(parts));
   const next=nextUpCard(reading);
-  if(next){if(!reading.length&&nextChoices(1).length)el.querySelector('.empty')?.remove();el.append(next);}
+  if(next){if(!reading.length&&books.some(b=>b.status==='unread'))el.querySelector('.empty')?.remove();el.append(next);}
   // The book furthest along is nearly done: offer the next one, on its card.
-  const near=reading.find(b=>b.itemType!=='article'&&logProgressFrac(b.id)>=NEXT_AT),pick=near&&nextChoices(1)[0];
-  if(pick){
-    const go=beBtn('next-near','',offerNext),queued=isNext(pick);
+  const near=reading.find(b=>b.itemType!=='article'&&logProgressFrac(b.id)>=NEXT_AT),pick=nextChoices()[0];
+  if(near&&next){
+    const go=beBtn('next-near','',offerNext),queued=pick&&isNext(pick);
     go.append(vEl('span',null,queued?`Almost done. Next: ${ddShort(pick.title)}`:'Almost done. Pick your next book'),vEl('span',null,'›'));
     document.getElementById('logexpand-'+near.id)?.before(go);
   }
 }
 
 // ── TBR, at the foot of Today ──
-// Up to three books to look ahead to: your Read next picks in order, then the
-// rest of your TBR, then the shelf. Folded to one line that names them, below
-// practice and the books in progress. It opens itself when nothing is being
+// Two groups, never mixed: up to three books you put on your TBR (Read next
+// picks first), then up to two of Claude's, each with its reason and a way onto
+// the TBR. Folded, it shows your TBR's covers and names the next one. Below practice and the books in progress. It opens itself when nothing is being
 // read, and after a finish until it's folded or the next book is started.
 const NEXT_AT=.8;   // how far into a book its card starts offering the next one
 const TBR_LOW=2;    // this many left, or fewer, is running low
@@ -7407,7 +7421,17 @@ const NEXT_HIDE='trr_v1_next_hide'; // the finished book it was folded for; this
 let _nextOpen=null; // {on,open}: as you left it, for that finish; null until tapped
 function nextChoices(n=3){
   const free=b=>b.status==='unread'&&b.itemType!=='article'&&!activeLoan(b);
-  return [...new Set([...nextUp(),...listBooks('tbr'),...[...books].sort(byNew)])].filter(free).slice(0,n);
+  return listBooks('tbr').filter(free).slice(0,n);
+}
+function nextIdeas(){
+  const S=nextPicks();
+  return S?S.picks.map(p=>({b:books.find(b=>b.id===p.id),why:p.why})).filter(({b})=>b&&b.status==='unread'&&!LISTS.tbr.has(b)&&!activeLoan(b)).slice(0,2):[];
+}
+function refreshNextUp(){
+  const box=document.getElementById('nextUp');if(!box)return;
+  _nextOpen={on:justFinished()?.id||'',open:box.open};
+  const fresh=nextUpCard(books.filter(b=>b.status==='reading'));
+  if(fresh)box.replaceWith(fresh);else box.remove();
 }
 function justFinished(){
   const d=new Date();d.setDate(d.getDate()-6);
@@ -7418,27 +7442,40 @@ function justFinished(){
 }
 function nextUpCard(reading){
   if(!books.length)return null;
-  const done=justFinished(),picks=nextChoices(),on=done?done.id:'';
-  const box=vEl('details','next-up'),sum=vEl('summary'),t=vEl('span','next-t'),ul=vEl('ul','be-menu ls-menu'),order=nextUp(),all=listBooks('tbr'),n=all.length,left=all.filter(b=>b.status==='unread').length;
+  const done=justFinished(),picks=nextChoices(),ideas=nextIdeas(),on=done?done.id:'',order=nextUp();
+  const all=listBooks('tbr'),left=all.filter(b=>b.status==='unread').length,low=left<=TBR_LOW;
+  const box=vEl('details','next-up'),sum=vEl('summary'),t=vEl('span','next-t'),cov=vEl('span','ls-covers next-covers');
   box.id='nextUp';box.open=_nextOpen&&_nextOpen.on===on?_nextOpen.open:!reading.length||(!!done&&localStorage.getItem(NEXT_HIDE)!==on);
-  t.append(vEl('b',null,n?`TBR · ${n}`:'TBR'),vEl('span',done?'next-peek':'next-peek next-books',done?`You ${done.status==='dnf'?'set aside':'finished'} ${ddShort(done.title)}. Ready for another?`:picks.map(b=>ddShort(b.title)).join(' · ')));
-  const low=left<=TBR_LOW;
-  if(low)t.append(vEl('span','next-low',left?`Running low: ${left} left. Add a few?`:'Nothing on your TBR. Add a few?'));
-  sum.append(t);sum.addEventListener('click',()=>{
+  cov.append(...(picks.length?picks.map(listCover):[vEl('span','ls-blank')]));
+  t.append(vEl('b',null,all.length?`TBR · ${all.length}`:'TBR'));
+  if(done)t.append(vEl('span','next-peek',`You ${done.status==='dnf'?'set aside':'finished'} ${ddShort(done.title)}. Ready for another?`));
+  if(picks.length)t.append(vEl('span','next-peek next-books',`Next: ${ddShort(picks[0].title)}`));
+  if(low)t.append(vEl('span','next-low',left?`Running low: ${left} left`:'Nothing on it yet. Add a few?'));
+  sum.append(cov,t);sum.addEventListener('click',()=>{
     _nextOpen={on,open:!box.open};
     if(on&&box.open)localStorage.setItem(NEXT_HIDE,on);
   });
-  for(const b of picks){
+  box.append(sum);
+  const group=(cls,title,hint,rows)=>{
+    const g=vEl('section',cls),h=vEl('h4','next-h',title),ul=vEl('ul','be-menu ls-menu');
+    g.append(h,vEl('p','next-hint',hint));ul.append(...rows);g.append(ul);box.append(g);
+  };
+  if(picks.length)group('next-mine','Your TBR',order.length?'Your picks, numbered in reading order.':'Books you picked.',picks.map(b=>{
     const li=listRow(b,'tbr',false,order.indexOf(b)+1),len=pageTotal(b.id);
-    li.querySelector('.ls-t').append(vEl('span','ls-x',[LISTS.tbr.has(b)?'':'On your shelf',len?plural(len,'page'):''].filter(Boolean).join(' · ')));
-    ul.append(li);
-  }
-  const foot=vEl('div','be-pair');
-  const shelf=books.some(b=>b.status==='unread'&&!LISTS.tbr.has(b));
-  if(picks.length)foot.append(beBtn('btn btn-secondary be-wide','✦ Help me choose',()=>openNextReads()));
+    if(len)li.querySelector('.ls-t').append(vEl('span','ls-x',plural(len,'page')));
+    return li;
+  }));
+  if(ideas.length)group('next-ideas','✦ Suggested by Claude','From your unread books, going by your ratings.',ideas.map(({b,why})=>{
+    const li=listRow(b,'tbr',true),add=li.querySelector('.be-add');
+    li.querySelector('.ls-t').append(vEl('span','ls-x next-because',why));
+    add.textContent='＋ TBR';add.setAttribute('aria-label',`Add to your TBR: ${b.title}`);add.addEventListener('click',refreshNextUp);
+    return li;
+  }));
+  const foot=vEl('div','be-pair'),shelf=books.some(b=>b.status==='unread'&&!LISTS.tbr.has(b));
+  if(shelf)foot.append(beBtn('btn btn-secondary be-wide',nextPicks()?'✦ All suggestions':'✦ Ask Claude',()=>openNextReads()));
   foot.append(low?beBtn('btn btn-secondary be-wide','＋ Add a few',()=>{if(!shelf){openAddModal();return;}_list.pick=true;showView('list-tbr');})
     :beBtn('btn btn-secondary be-wide','See all or add',()=>showView('list-tbr')));
-  box.append(sum,...(picks.length?[ul]:[]),foot);
+  box.append(foot);
   return box;
 }
 // Open the TBR on Today and bring it into view.
@@ -8238,6 +8275,7 @@ async function clearAll(){
     }
   }
   Object.values(SK).forEach(k=>localStorage.removeItem(k));
+  localStorage.removeItem(NEXT_HIDE);localStorage.removeItem(NEXT_PICKS);_nextPicks=null;
   if(connected&&!wipeRemote){
     [GIST_TOKEN_KEY,GIST_ID_KEY,GIST_SYNC_KEY].forEach(k=>localStorage.removeItem(k));
   }

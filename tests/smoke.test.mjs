@@ -3770,7 +3770,8 @@ test('Today keeps the TBR folded at the bottom, in the order picked', async () =
   // Always there, last, and folded to a line that names what's coming.
   assert.equal(await page.evaluate(() => document.getElementById('logContent').lastElementChild.id), 'nextUp');
   assert.equal(await open(), false);
-  assert.equal(await page.textContent('#nextUp summary'), 'TBR · 3Book B · Book A · Book T');
+  assert.equal(await page.textContent('#nextUp summary'), 'TBR · 3Next: Book B');
+  assert.equal(await page.locator('#nextUp .next-covers .ls-cover').count(), 3);
   await page.click('#nextUp summary');
   assert.deepEqual(await titles(), ['Book B', 'Book A', 'Book T'], 'picks first, then the rest');
   assert.match(await page.textContent('#nextUp'), /210 pages/);
@@ -3780,7 +3781,7 @@ test('Today keeps the TBR folded at the bottom, in the order picked', async () =
   await page.click('#nextUp [aria-label="Start reading: Book B"]');
   assert.equal(await page.locator('#logcard-B').count(), 1);
   assert.equal(await open(), false);
-  assert.deepEqual(await titles(), ['Book A', 'Book T', 'Book S'], 'the shelf fills in, without lent or wished-for books');
+  assert.deepEqual(await titles(), ['Book A', 'Book T'], 'only books put there, never filler from the shelf');
   await page.click('.toast:has-text("Started") button');
   assert.deepEqual(await titles(), ['Book B', 'Book A', 'Book T']);
   // A finish opens it, until it's folded; with nothing in progress it opens itself.
@@ -3823,7 +3824,7 @@ test('the TBR says when it runs low, and is offered near the end of a book and a
   await page.evaluate(() => { books.find(b => b.id === 'C').lists = []; }); await draw();
   assert.match(await page.textContent('.next-low'), /Running low: 2 left/);
   await page.evaluate(() => { books.forEach(b => { b.lists = []; b.nextUp = 0; }); }); await draw();
-  assert.match(await page.textContent('.next-low'), /Nothing on your TBR/);
+  assert.match(await page.textContent('.next-low'), /Nothing on it yet/);
   await page.click('#nextUp button:has-text("Add a few")');
   await page.waitForFunction(() => location.hash === '#list-tbr' && _list.adding);
   // Finishing: once the review is closed, the TBR is open and on screen.
@@ -3836,6 +3837,40 @@ test('the TBR says when it runs low, and is offered near the end of a book and a
   await page.waitForFunction(() => { const n = document.getElementById('nextUp'), t = n.getBoundingClientRect(); return n.open && t.top >= 0 && t.top < innerHeight; });
   assert.match(await page.textContent('#nextUp summary'), /You finished Book R/);
   assert.equal(await page.locator('.next-near').count(), 0);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Today keeps Claude’s suggestions apart from the TBR, and one tap adds one', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const pick = (id, why) => ({ id, why, caution: '' });
+  await page.evaluate(() => localStorage.setItem(SK.api, 'sk-ant-test'));
+  await stubClaudeScript(page, [textReply(JSON.stringify({ picks: [pick('M', 'Already chosen.'), pick('W', 'Not owned.'), pick('S', 'Like Book R1, strange and quiet.'), pick('U', 'You loved R2.')] }))]);
+  await page.evaluate(() => {
+    const mk = (id, x) => ({ id, title: 'Book ' + id, author: 'X', status: 'unread', lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('G', { status: 'reading', startDate: '2026-01-02' }), mk('M', { lists: ['tbr'] }), mk('S'), mk('U'), mk('W', { status: 'wishlist' }),
+      ...['R1', 'R2', 'R3'].map(i => mk(i, { status: 'read', rating: 5, date: '2025-01-01' }))];
+    save(SK.books, books); showView('log'); renderLogSession();
+  });
+  const mine = () => page.locator('.next-mine .ls-t b').allTextContents(), ideas = () => page.locator('.next-ideas .ls-t b').allTextContents();
+  await page.click('#nextUp summary');
+  assert.deepEqual([await mine(), await ideas()], [['Book M'], []], 'nothing is passed off as a suggestion');
+  await page.click('#nextUp >> text=Ask Claude');
+  await page.locator('#nextSheet .next-item').first().waitFor();
+  await page.click('#nextSheet .sheet-cancel');
+  assert.deepEqual([await mine(), await ideas()], [['Book M'], ['Book S', 'Book U']]);
+  assert.match(await page.textContent('.next-ideas'), /Suggested by Claude.*strange and quiet/);
+  assert.equal(await page.locator('.next-ideas >> text=Start').count(), 0);
+  // They last past this visit, without asking again.
+  await page.evaluate(() => { _nextPicks = null; renderLogSession(); });
+  assert.deepEqual(await ideas(), ['Book S', 'Book U']);
+  await page.click('[aria-label="Add to your TBR: Book S"]');
+  assert.deepEqual([(await mine()).sort(), await ideas()], [['Book M', 'Book S'], ['Book U']]);
+  await page.click('.toast:has-text("On your TBR") button');
+  assert.deepEqual([await mine(), await ideas()], [['Book M'], ['Book S', 'Book U']]);
+  await page.click('#nextUp >> text=All suggestions');
+  assert.equal(await page.locator('#nextSheet .next-item').count(), 4);
+  assert.equal(await page.evaluate(() => window.__reqs.length), 1);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
