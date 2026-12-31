@@ -1023,6 +1023,8 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .next-up[open] summary::after{transform:rotate(-90deg)}
 .next-t{flex:1;min-width:0}.next-t b{display:block;font-family:'Playfair Display',serif;font-size:1.1rem}
 .next-peek{display:block;color:var(--ink-light);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-low{display:block;color:var(--burgundy);font-size:.92rem;margin-top:.15rem}
+.next-near{display:flex;justify-content:space-between;gap:.6rem;align-items:center;width:100%;min-height:48px;padding:.5rem 1rem;border:0;border-top:1px solid var(--line);background:none;color:var(--burgundy);font-family:'Lora',serif;font-size:.95rem;text-align:left;cursor:pointer}
 .next-up[open] .next-peek{white-space:normal}.next-up[open] .next-books{display:none}
 .next-up .ls-menu{margin:0;border-width:1px 0;border-radius:0;box-shadow:none}.next-up .be-pair{padding:.8rem 1rem}.next-up .be-pair .btn{margin:0;padding-left:.4rem;padding-right:.4rem}
 .ls-due{width:calc(100% - 2rem);margin:0 1rem 1rem}
@@ -5017,12 +5019,13 @@ function beSection(section,form=''){
 function beBack(){if(_be)history.back();}
 function closeBookEdit(){
   if(!_be)return;
-  const dirty=_be.dirty;
+  const dirty=_be.dirty,offer=_be.offer;
   document.body.style.overflow=_be.prevOverflow;
   _be=null;
   const v=document.getElementById('bookEdit');v.style.display='none';v.replaceChildren();
   if(dirty)refreshBehindEditor();
   else if(bookHomeOpen())renderBookHome();
+  if(offer&&!bookHomeOpen()&&document.getElementById('view-log').classList.contains('active')&&justFinished()?.id===offer)offerNext();
 }
 function refreshBehindEditor(){
   renderLibrary();updateHdrStreak();
@@ -7383,14 +7386,25 @@ function renderLogSession(){
   const parts=[vocabNudge(),deepDiveCard(),deckNudge()].filter(Boolean);
   if(parts.length)el.prepend(practiceCard(parts));
   const next=nextUpCard(reading);
-  if(next){if(!reading.length)el.querySelector('.empty')?.remove();el.append(next);}
+  if(next){if(!reading.length&&nextChoices(1).length)el.querySelector('.empty')?.remove();el.append(next);}
+  // The book furthest along is nearly done: offer the next one, on its card.
+  const near=reading.find(b=>b.itemType!=='article'&&logProgressFrac(b.id)>=NEXT_AT),pick=near&&nextChoices(1)[0];
+  if(pick){
+    const go=beBtn('next-near','',offerNext),queued=isNext(pick);
+    go.append(vEl('span',null,queued?`Almost done. Next: ${ddShort(pick.title)}`:'Almost done. Pick your next book'),vEl('span',null,'›'));
+    document.getElementById('logexpand-'+near.id)?.before(go);
+  }
 }
 
 // ── TBR, at the foot of Today ──
 // Up to three books to look ahead to: your Read next picks in order, then the
 // rest of your TBR, then the shelf. Folded to one line that names them, below
-// practice and the books in progress; open when nothing is being read.
-let _nextOpen=null; // null until it's tapped, then as you left it until a book is started
+// practice and the books in progress. It opens itself when nothing is being
+// read, and after a finish until it's folded or the next book is started.
+const NEXT_AT=.8;   // how far into a book its card starts offering the next one
+const TBR_LOW=2;    // this many left, or fewer, is running low
+const NEXT_HIDE='trr_v1_next_hide'; // the finished book it was folded for; this device only
+let _nextOpen=null; // {on,open}: as you left it, for that finish; null until tapped
 function nextChoices(n=3){
   const free=b=>b.status==='unread'&&b.itemType!=='article'&&!activeLoan(b);
   return [...new Set([...nextUp(),...listBooks('tbr'),...[...books].sort(byNew)])].filter(free).slice(0,n);
@@ -7403,21 +7417,36 @@ function justFinished(){
   return b&&!books.some(x=>x.status==='reading'&&(x.startDate||'')>=b.date)?b:null;
 }
 function nextUpCard(reading){
-  const done=justFinished(),picks=nextChoices();if(!picks.length)return null;
-  const box=vEl('details','next-up'),sum=vEl('summary'),t=vEl('span','next-t'),ul=vEl('ul','be-menu ls-menu'),order=nextUp(),n=listBooks('tbr').length;
-  box.id='nextUp';box.open=_nextOpen??!reading.length;
+  if(!books.length)return null;
+  const done=justFinished(),picks=nextChoices(),on=done?done.id:'';
+  const box=vEl('details','next-up'),sum=vEl('summary'),t=vEl('span','next-t'),ul=vEl('ul','be-menu ls-menu'),order=nextUp(),all=listBooks('tbr'),n=all.length,left=all.filter(b=>b.status==='unread').length;
+  box.id='nextUp';box.open=_nextOpen&&_nextOpen.on===on?_nextOpen.open:!reading.length||(!!done&&localStorage.getItem(NEXT_HIDE)!==on);
   t.append(vEl('b',null,n?`TBR · ${n}`:'TBR'),vEl('span',done?'next-peek':'next-peek next-books',done?`You ${done.status==='dnf'?'set aside':'finished'} ${ddShort(done.title)}. Ready for another?`:picks.map(b=>ddShort(b.title)).join(' · ')));
-  sum.append(t);sum.addEventListener('click',()=>{_nextOpen=!box.open;});
+  const low=left<=TBR_LOW;
+  if(low)t.append(vEl('span','next-low',left?`Running low: ${left} left. Add a few?`:'Nothing on your TBR. Add a few?'));
+  sum.append(t);sum.addEventListener('click',()=>{
+    _nextOpen={on,open:!box.open};
+    if(on&&box.open)localStorage.setItem(NEXT_HIDE,on);
+  });
   for(const b of picks){
     const li=listRow(b,'tbr',false,order.indexOf(b)+1),len=pageTotal(b.id);
     li.querySelector('.ls-t').append(vEl('span','ls-x',[LISTS.tbr.has(b)?'':'On your shelf',len?plural(len,'page'):''].filter(Boolean).join(' · ')));
     ul.append(li);
   }
   const foot=vEl('div','be-pair');
-  foot.append(beBtn('btn btn-secondary be-wide','✦ Help me choose',()=>openNextReads()),
-    beBtn('btn btn-secondary be-wide',n?'See all or add':'Add books',()=>showView('list-tbr')));
-  box.append(sum,ul,foot);
+  const shelf=books.some(b=>b.status==='unread'&&!LISTS.tbr.has(b));
+  if(picks.length)foot.append(beBtn('btn btn-secondary be-wide','✦ Help me choose',()=>openNextReads()));
+  foot.append(low?beBtn('btn btn-secondary be-wide','＋ Add a few',()=>{if(!shelf){openAddModal();return;}_list.pick=true;showView('list-tbr');})
+    :beBtn('btn btn-secondary be-wide','See all or add',()=>showView('list-tbr')));
+  box.append(sum,...(picks.length?[ul]:[]),foot);
   return box;
+}
+// Open the TBR on Today and bring it into view.
+function offerNext(){
+  const box=document.getElementById('nextUp');if(!box)return;
+  const done=justFinished();
+  _nextOpen={on:done?done.id:'',open:true};box.open=true;
+  box.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 // ── Today's practice ──
@@ -7662,7 +7691,8 @@ function logSessionFinish(id, el){
 
 
 // The book's editor, opened at the review, ready to type.
-function openFinalReview(id){openBookEdit(id,'review');beEdit('review-final');}
+// Closing it is the moment to offer the next one.
+function openFinalReview(id){openBookEdit(id,'review');beEdit('review-final');if(_be)_be.offer=id;}
 
 function logQuick(id, note){
   // Snapshot for undo. The journal too: logging can write a journal entry,

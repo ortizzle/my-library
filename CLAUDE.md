@@ -58,7 +58,8 @@ the editor: an empty line isn't tappable. Loans and Vocabulary keep their own pa
 order and each pick syncs as one book. Leaving the TBR or starting it sets it to 0.
 It's called "TBR" everywhere. Today is for practice and the books in progress, so its TBR
 (`nextUpCard`, three books) stays last and folded; it opens itself only when nothing is
-being read.
+being read or after a finish (until folded). A book 80% done (`NEXT_AT`) offers the next
+one with a line on its own card; two or fewer left (`TBR_LOW`) says "Running low".
 
 ## Breakdowns
 

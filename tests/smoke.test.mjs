@@ -3783,15 +3783,59 @@ test('Today keeps the TBR folded at the bottom, in the order picked', async () =
   assert.deepEqual(await titles(), ['Book A', 'Book T', 'Book S'], 'the shelf fills in, without lent or wished-for books');
   await page.click('.toast:has-text("Started") button');
   assert.deepEqual(await titles(), ['Book B', 'Book A', 'Book T']);
-  // A finish is mentioned, still folded; with nothing in progress it opens itself.
+  // A finish opens it, until it's folded; with nothing in progress it opens itself.
   await page.evaluate(() => { markDone('R'); renderLogSession(); });
   assert.match(await page.textContent('#nextUp summary'), /You finished Book R/);
-  assert.equal(await open(), false);
+  assert.equal(await open(), true);
+  await page.click('#nextUp summary');
+  await page.evaluate(() => { _nextOpen = null; renderLogSession(); });
+  assert.equal(await open(), false, 'folded stays folded for that finish');
   await page.evaluate(() => { markDone('Q'); renderLogSession(); });
   assert.equal(await open(), true);
   assert.equal(await page.locator('#logContent .empty').count(), 0);
   await page.click('#nextUp >> text=See all or add');
   await page.waitForFunction(() => location.hash === '#list-tbr');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('the TBR says when it runs low, and is offered near the end of a book and after it', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => {
+    const mk = (id, x) => ({ id, title: 'Book ' + id, author: 'X', status: 'unread', lists: ['tbr'], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('R', { status: 'reading', lists: [], startDate: '2026-01-02' }), mk('A'), mk('B'), mk('C'), mk('S', { lists: [] })];
+    progressDB = { R: [{ date: '2026-01-03', type: 'pages', cur: 79, total: 100, note: '' }] };
+    save(SK.books, books); save(SK.prog, progressDB); showView('log'); renderLogSession();
+  });
+  const draw = () => page.evaluate(() => renderLogSession());
+  assert.equal(await page.locator('.next-low').count(), 0, 'three is enough');
+  assert.equal(await page.locator('.next-near').count(), 0, 'not at 79%');
+  await page.evaluate(() => { progressDB.R.push({ date: '2026-01-04', type: 'pages', cur: 80, total: 100, note: '' }); });
+  await draw();
+  assert.match(await page.textContent('#logcard-R .next-near'), /Almost done. Pick your next book/);
+  assert.equal(await page.evaluate(() => document.getElementById('nextUp').open), false, 'still folded at the bottom');
+  await page.evaluate(() => { books.find(b => b.id === 'B').nextUp = 5; }); await draw();
+  assert.match(await page.textContent('.next-near'), /Next: Book B/, 'names the one already picked');
+  await page.click('.next-near');
+  assert.equal(await page.evaluate(() => document.getElementById('nextUp').open), true);
+  assert.equal(await page.evaluate(() => document.getElementById('logexpand-R').style.display), 'none', 'the book card is left alone');
+  // Low: two, then none. Adding goes straight to picking from the shelf.
+  await page.evaluate(() => { books.find(b => b.id === 'C').lists = []; }); await draw();
+  assert.match(await page.textContent('.next-low'), /Running low: 2 left/);
+  await page.evaluate(() => { books.forEach(b => { b.lists = []; b.nextUp = 0; }); }); await draw();
+  assert.match(await page.textContent('.next-low'), /Nothing on your TBR/);
+  await page.click('#nextUp button:has-text("Add a few")');
+  await page.waitForFunction(() => location.hash === '#list-tbr' && _list.adding);
+  // Finishing: once the review is closed, the TBR is open and on screen.
+  await page.evaluate(() => { _nextOpen = null; showView('log'); });
+  await page.waitForFunction(() => document.getElementById('view-log').classList.contains('active'));
+  await page.evaluate(() => { toggleLogCard('R'); });
+  await page.click('#logcard-R >> text=Finished this book');
+  await page.waitForSelector('#bookEdit .final-review-tip');
+  await page.evaluate(() => closeBookEdit());
+  await page.waitForFunction(() => { const n = document.getElementById('nextUp'), t = n.getBoundingClientRect(); return n.open && t.top >= 0 && t.top < innerHeight; });
+  assert.match(await page.textContent('#nextUp summary'), /You finished Book R/);
+  assert.equal(await page.locator('.next-near').count(), 0);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
