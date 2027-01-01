@@ -3087,7 +3087,7 @@ test('finishing a book on Today goes straight to its final review', async () => 
     save(SK.books, books); showView('log'); renderLogSession();
   });
   await page.evaluate(() => toggleLogCard('f1'));
-  await page.locator('#logcard-f1 >> text=Finished this book').click();
+  await page.locator('#logcard-f1 .log-end .fin').click();
   await page.locator('.final-review-tip').waitFor();
   assert.equal(await page.evaluate(() => books[0].status), 'read');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'beReview');
@@ -3101,6 +3101,38 @@ test('finishing a book on Today goes straight to its final review', async () => 
   await page.evaluate(() => openBookEdit('f1', 'review'));
   assert.equal(await page.locator('.final-review-tip').count(), 0);
   assert.match(await page.textContent('.be-prose'), /A classic/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a book is set aside from Today: page kept, why asked, listed under Did not finish, and undone', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.evaluate(() => {
+    books = [{ id: 'd1', title: 'Slow Road', author: 'X', status: 'reading', lists: [], loans: [], pages: 200, addedAt: 1, updatedAt: 1 }];
+    save(SK.books, books); showView('log'); renderLogSession(); toggleLogCard('d1');
+  });
+  await page.fill('#ls-page-d1', '50');
+  await page.click('#logwhen-d1 [data-when="yesterday"]');
+  await page.click('#logcard-d1 .log-end button:has-text("Did not finish")');
+  assert.match(await page.textContent('.final-review-tip'), /Set aside at 25%\. Why did you stop/);
+  await page.fill('#beReview', 'Too slow for me.');
+  await page.click('#beBack');
+  await page.waitForFunction(() => !bookEditOpen());
+  const yest = await page.evaluate(() => ddAddDays(localDateStr(), -1));
+  assert.deepEqual(await page.evaluate(() => [books[0].status, books[0].date, books[0].notes, progressDB.d1.find(e => e.type === 'pages').cur]), ['dnf', yest, 'Too slow for me.', 50]);
+  assert.equal(await page.locator('#logcard-d1').count(), 0, 'off Today');
+  await page.evaluate(() => { location.hash = '#list-dnf'; });
+  await page.waitForSelector('#view-list.active .ls-book');
+  assert.match(await page.textContent('#view-list .ls-book'), /Slow Road[^]*stopped at 25%[^]*Too slow for me\./);
+  // With nothing typed it still works, and Undo puts it back.
+  await page.evaluate(() => { Object.assign(books[0], { status: 'reading', lists: [], date: '', notes: '' }); save(SK.books, books); showView('log'); });
+  await page.waitForFunction(() => location.hash === '#log' && document.getElementById('view-log').classList.contains('active') && document.getElementById('logcard-d1'));
+  await page.waitForTimeout(200); // the page change redraws Today once more
+  await page.evaluate(() => toggleLogCard('d1'));
+  await page.click('#logcard-d1 .log-end button:has-text("Did not finish")');
+  assert.equal(await page.locator('.toast.err').count(), 0);
+  await page.locator('.toast:has-text("set aside") button').last().click();
+  assert.deepEqual(await page.evaluate(() => [books[0].status, books[0].lists, books[0].date]), ['reading', [], '']);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -3833,7 +3865,7 @@ test('the TBR says when it runs low, and is offered near the end of a book and a
   await page.evaluate(() => { _nextOpen = null; showView('log'); });
   await page.waitForFunction(() => document.getElementById('view-log').classList.contains('active'));
   await page.evaluate(() => { toggleLogCard('R'); });
-  await page.click('#logcard-R >> text=Finished this book');
+  await page.click('#logcard-R .log-end .fin');
   await page.waitForSelector('#bookEdit .final-review-tip');
   await page.evaluate(() => closeBookEdit());
   await page.waitForFunction(() => { const n = document.getElementById('nextUp'), t = n.getBoundingClientRect(); return n.open && t.top >= 0 && t.top < innerHeight; });

@@ -236,6 +236,13 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .log-when button{flex:1;min-height:48px;padding:0 .4rem;border:1px solid var(--parchment-dark);border-radius:24px;background:none;color:var(--ink-light);font-family:'Lora',serif;font-size:.9rem;cursor:pointer;white-space:nowrap}
 .log-when button[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:#fff;font-weight:600}
 .log-when input{flex-basis:100%;min-height:48px;padding:.4rem .8rem;border:1px solid var(--parchment-dark);border-radius:var(--r-sm);background:var(--parchment);color:var(--ink);font-family:'Lora',serif;font-size:1rem}
+.log-lbl{font:.82rem 'IM Fell English SC',serif;letter-spacing:.05em;color:#626b80}
+.log-rate{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem}
+.log-edit{margin-left:auto;min-height:44px;padding:0 .3rem;border:0;background:none;color:var(--burgundy);font:600 .9rem 'Lora',serif;cursor:pointer}
+.log-save{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--burgundy);color:var(--parchment);font:600 1rem 'Playfair Display',serif;letter-spacing:.03em;cursor:pointer}
+.log-end{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .55rem;margin-top:.9rem;padding-top:.75rem;border-top:1px solid var(--line)}.log-end .log-lbl{grid-column:1/-1}
+.log-end button{min-height:48px;padding:0 .4rem;border:1px solid var(--parchment-dark);border-radius:24px;background:none;color:var(--ink-light);font:600 .92rem 'Lora',serif;cursor:pointer}
+.log-end .fin{border-color:var(--sage);color:var(--sage);background:#eef5ee}
 .log-apos{display:block;width:100%;min-height:48px;margin:0 0 .6rem;border:1px dashed var(--parchment-dark);border-radius:10px;background:none;color:var(--burgundy);font-family:'Lora',serif;font-size:.92rem;cursor:pointer}
 .ap-row{display:flex;gap:.6rem}.ap-row .fg{flex:1;min-width:0}
 .ap-row input{width:100%;min-height:48px;font-size:1.05rem}
@@ -1008,6 +1015,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .yr-nav{display:flex;gap:.4rem;margin-left:auto}
 .yr-fold{width:100%;min-height:52px;border:0;color:inherit;text-align:left;cursor:pointer;gap:.6rem}
 .yr-fold .list-count,#yearNow .list-count{white-space:nowrap}.yr-fold .list-count{margin-left:auto}
+.yr-fold h3 small{display:block;margin-top:.15rem;font:400 .84rem 'Lora',serif;color:#626b80}
 .yr-chev{font-size:1.3rem;line-height:1;color:var(--ink-faint);transition:transform .15s}.yr-fold[aria-expanded="true"] .yr-chev{transform:rotate(90deg)}
 .yr-tools{display:flex;align-items:center;padding:.6rem .9rem;border-bottom:1px solid var(--line)}.yr-tools .btn{min-height:44px}.yr-tools .mcal-nav{width:40px;height:40px}
 .yc{position:fixed;inset:0;z-index:8300;background:#0f1a2e;color:#f5efe0;display:flex;flex-direction:column;align-items:center;padding:calc(1.1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))}
@@ -5384,7 +5392,7 @@ const BE_SECTIONS={
     const kids=[beStars(b)];
     if(_be.form.startsWith('review')){
       const t=beInput('beReview',b.notes||'',{area:9,focus:1,placeholder:'Your overall take. It shows on the book’s card.'});
-      const f=beForm([_be.form==='review-final'&&vEl('p','final-review-tip','🎉 Finished! Your final review — what will you want to remember?'),t],
+      const f=beForm([_be.form==='review-final'&&vEl('p','final-review-tip',b.status==='dnf'?`Set aside${stoppedAt(b.id)?` at ${stoppedAt(b.id)}`:''}. Why did you stop? A line is plenty, or leave it blank.`:'🎉 Finished! Your final review — what will you want to remember?'),t],
         ()=>{beChange({notes:t.value.trim()},'Review saved');});
       t.setAttribute('aria-label','Your review');
       kids.push(f);
@@ -5987,6 +5995,7 @@ function logProgressAndJournalInline(id, prefix='rp', suppressToast=false){
     return;
   }
 
+  if(!saved&&suppressToast)return;
   if(!saved){toast('Fill in a page, check "read today", write a note, or check Finished.','err');return;}
   logDay(sessionDate);updateHdrStreak();
 
@@ -6839,9 +6848,10 @@ function listRow(b,key,adding,n=0){
   const extra=[];
   if(key==='reading'&&progressPct(b)){const bar=vEl('span','be-bar-t'),i=vEl('i');i.style.width=progressPct(b)+'%';bar.append(i);t.append(bar);extra.push(`${progressPct(b)}%`);}
   if(['finished','fav','dnf'].includes(key)){if(b.rating)extra.push('★'.repeat(b.rating));if(b.yearOnly||b.date)extra.push(b.yearOnly?String(b.yearOnly):fmtDate(b.date));}
+  if(key==='dnf'&&stoppedAt(b.id))extra.push(`stopped at ${stoppedAt(b.id)}`);
   if(key==='articles'&&b.publication)extra.push(b.publication);
   if(extra.length)t.append(vEl('span','ls-x',extra.join(' · ')));
-  if(key==='wishlist'&&b.notes)t.append(vEl('span','ls-x be-clip',b.notes));
+  if((key==='wishlist'||key==='dnf')&&b.notes)t.append(vEl('span','ls-x be-clip',b.notes));
   const cov=listCover(b);if(n)cov.append(vEl('span','ls-tag',String(n)));
   open.append(cov,t);li.append(open);
   const act=(txt,label,fn)=>{const a=beBtn('be-add',txt,fn);a.setAttribute('aria-label',`${label}: ${b.title}`);li.append(a);};
@@ -6925,7 +6935,7 @@ function yearCard(thisYear,ys){
   const arrows=ys&&ys.length>1?`<span class="yr-nav">${nav(-1,'‹','Earlier year',at<=0)}${nav(1,'›','Later year',at>=ys.length-1)}</span>`:'';
   const title=`📅 ${thisYear} Reading Year`;
   const head=past
-    ?`<button type="button" class="list-card-head lh-month yr-fold" aria-expanded="${open}" onclick="foldPastYear()"><h3>${title}</h3><span class="list-count">${count}</span><span class="yr-chev" aria-hidden="true">›</span></button>`
+    ?`<button type="button" class="list-card-head lh-month yr-fold" aria-expanded="${open}" onclick="foldPastYear()"><h3>${title}${open?'':'<small>By month · 🖼 Year in covers</small>'}</h3><span class="list-count">${count}</span><span class="yr-chev" aria-hidden="true">›</span></button>`
     :`<div class="list-card-head lh-month" style="cursor:default"><h3>${title}</h3><span class="list-count">${count}</span></div>`;
   const tools=past&&totalReadThisYear?`<div class="yr-tools"><button type="button" class="btn btn-secondary btn-sm" id="yearCoversBtn" onclick="openYearCovers(${thisYear})">🖼 Year in covers</button>${arrows}</div>`:'';
   return {n:totalReadThisYear,books:monthBuckets.flatMap(m=>m.bks.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))),
@@ -7768,20 +7778,25 @@ function buildLogCard(b){
       ${showPct?`<button type="button" class="log-apos" data-book="${b.id}">⏱ Enter the time from your player</button>`:''}
       <div id="ls-pagewarn-${b.id}" style="display:none;align-items:center;gap:.35rem;color:var(--burgundy);font-size:.80rem;margin-bottom:.4rem">⚠ Page number exceeds total — double-check before saving</div>
       <textarea id="ls-journal-${b.id}" placeholder="What are you thinking about this book…" rows="4" style="${iStyle};resize:none;margin-bottom:.7rem;line-height:1.6;min-height:80px"></textarea>
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.55rem">
-        <div style="display:flex;gap:.12rem">${stars}</div>
-        <div style="display:flex;gap:.5rem;align-items:center">
-          <button onclick="openBookEdit('${b.id}')" style="padding:.35rem .8rem;border:1px solid var(--parchment-dark);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--ink-light);cursor:pointer;white-space:nowrap">✏︎ Edit</button>
-          <button onclick="logSessionFinish('${b.id}',this)" style="padding:.35rem .8rem;border:1px solid var(--sage);border-radius:5px;background:transparent;font-family:'Lora',serif;font-size:.84rem;color:var(--sage);cursor:pointer;white-space:nowrap">🏁 Finished this book</button>
-        </div>
+      <div class="log-rate">
+        <span class="log-lbl">Rating</span><div style="display:flex;gap:.12rem">${stars}</div>
+        <button type="button" class="log-edit" onclick="openBookEdit('${b.id}')">✎ Edit book</button>
       </div>
-      <button id="logsave-${b.id}" onclick="logSessionSave('${b.id}')" style="width:100%;padding:.68rem;background:var(--burgundy);color:var(--parchment);border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;cursor:pointer;letter-spacing:.03em">Save Session</button>
+      <button type="button" class="log-save" id="logsave-${b.id}" onclick="logSessionSave('${b.id}')">Save Session</button>
+      <div class="log-end" role="group" aria-label="Done with this book?">
+        <span class="log-lbl">Done with this book?</span>
+        <button type="button" class="fin" onclick="logSessionFinish('${b.id}',this)">🏁 Finished</button>
+        <button type="button" onclick="logSessionDnf('${b.id}')">✕ Did not finish</button>
+      </div>
     </div>
     <input type="hidden" id="ls-note-${b.id}" value="">
     <input type="checkbox" id="ls-done-${b.id}" style="display:none">
     <input type="checkbox" id="ls-nocount-${b.id}" style="display:none">
   </div>`;
 }
+
+// How far a book got, for one that was set aside: "13%", or "" if not known.
+function stoppedAt(id){const p=bestProgress(id);return p&&p.total?Math.min(100,Math.round(p.cur/p.total*100))+'%':'';}
 
 // Which day a Today card is logging. Everything saved from the card (pages,
 // note, "read", finished) goes on that day; the buttons say so when it isn't today.
@@ -7898,6 +7913,16 @@ function logSessionFinish(id, el){
   },950);
 }
 
+// Set aside for good: keep the page and note just typed, mark it did not
+// finish on the day chosen, then ask why while it's fresh. Undo brings it back.
+function logSessionDnf(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  const day=document.getElementById('ls-date-'+id)?.value||localDateStr(),rating=_logRatings[id]||0;
+  logProgressAndJournalInline(id,'ls',true);
+  beChange({...statusPatch(b,'dnf',day),date:day,...(rating?{rating}:{})},`“${ddShort(b.title)}” set aside`,undefined,id);
+  renderLibrary();renderLists();renderLogSession();
+  openFinalReview(id);
+}
 
 // The book's editor, opened at the review, ready to type.
 // Closing it is the moment to offer the next one.

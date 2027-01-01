@@ -63,6 +63,8 @@ one with a line on its own card; two or fewer left (`TBR_LOW`) says "Running low
 Inside it, "Your TBR" (his choices, Start) and "Suggested by Claude" (`nextIdeas`, from the
 last "What should I read next?", with the reason and ＋ TBR) are separate groups. Never fill
 either with books from anywhere else: Chris couldn't tell which were his.
+A Today card ends with Save, then "Done with this book?": Finished or Did not finish
+(`logSessionDnf`), which asks why. Lists → Did not finish shows how far he got and the reason.
 The picks refresh by themselves once after each finish (`refreshIdeas`, a Settings toggle).
 
 Stats shows this year's months so far, then an earlier year folded below (`yearCard`; his
