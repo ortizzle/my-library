@@ -2353,13 +2353,15 @@ test('markup from the model is shown as text, not run', async () => {
   await ctx.close();
 });
 
-test('the map button is only for finished books, on the card', async () => {
+test('the Breakdown button is only for finished books, on the card', async () => {
   const { ctx, page } = await openApp(browser, base);
   await seedFinished(page, { status: 'reading' });
   await page.evaluate(() => showView('library'));
   assert.equal(await page.locator('#booksGrid .mm-cardbtn').count(), 0);
   await page.evaluate(() => { books[0].status = 'read'; save(SK.books, books); renderLibrary(); });
   assert.equal(await page.locator('#booksGrid .mm-cardbtn').count(), 1);
+  await page.click('#booksGrid .mm-cardbtn:has-text("Breakdown")');
+  assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Breakdown');
   await ctx.close();
 });
 
@@ -3963,12 +3965,15 @@ test('Year in covers: one screen with every cover of the year, saved as a pictur
     const c = document.createElement('canvas'); c.width = 40; c.height = 60; const g = c.getContext('2d'); g.fillStyle = '#c00'; g.fillRect(0, 0, 40, 60);
     books = Array.from({ length: 49 }, (_, i) => ({ id: 'p' + i, title: 'Book ' + i, author: 'X', status: 'read', lists: [], loans: [], addedAt: 1, updatedAt: 1, date: `${y}-${String(12 - i % 12).padStart(2, '0')}-05` }));
     books.forEach(b => { coversDB[b.id] = c.toDataURL(); });
+    books[3].rating = 5; books[4].rating = 5; books.forEach((b, i) => { if (i) b.pages = 300; });
     coversDB.p11 = 'https://covers.example.test/blocked-cover.png'; delete coversDB.p23;
     save(SK.books, books); localStorage.setItem(YEAR_OPEN, '1'); showView('stats');
   }, y);
   await page.click('#yearCoversBtn');
   await page.waitForFunction(() => !document.getElementById('ycSave').disabled, null, { timeout: 15000 });
   assert.equal(await page.locator('.yc-c').count(), 49);
+  assert.equal(await page.textContent('.yc-n'), '49 books · 14,400+ pages · ★ 2 five-star', 'the + because one book has no page count');
+  assert.equal(await page.locator('.yc-c.best').count(), 2);
   assert.equal(await page.locator('.yc-c').first().getAttribute('title'), 'Book 11', 'January first');
   const fit = await page.evaluate(() => { const w = document.querySelector('.yc-wall').getBoundingClientRect(), c = [...document.querySelectorAll('.yc-c')].map(x => x.getBoundingClientRect());
     return c.every(r => r.top >= w.top - 1 && r.bottom <= w.bottom + 1 && r.left >= w.left - 1 && r.right <= w.right + 1); });

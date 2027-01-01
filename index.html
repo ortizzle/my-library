@@ -1015,7 +1015,8 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .yc-n{margin:.15rem 0 .8rem;color:#d4af4f;font:1rem 'IM Fell English SC',serif;letter-spacing:.06em}
 .yc-x{position:absolute;right:.7rem;top:calc(.7rem + env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.05rem;cursor:pointer}
 .yc-wall{flex:1;min-height:0;width:100%;max-width:620px;display:grid;gap:5px;justify-content:center;align-content:center}
-.yc-c{aspect-ratio:2/3;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.yc-c.best::after{content:'★';position:absolute;inset:0;border:2px solid #e0b94f;border-radius:3px;font-size:1.5em;line-height:1;text-align:right;padding:.12em .15em;color:#ffd766;text-shadow:0 0 3px #000,0 0 5px #000}
+.yc-c{position:relative;aspect-ratio:2/3;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .yc-c img{width:100%;height:100%;object-fit:cover;display:block}.yc-c span{padding:.3em;font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 .yc-acts{display:flex;gap:.6rem;margin-top:.9rem}.yc-acts .btn{min-height:48px}
 .yc-say{margin:.5rem 0 0;min-height:2.6em;font-size:.85rem;line-height:1.4;text-align:center;color:#c9cfdc;max-width:34rem}
@@ -2711,7 +2712,7 @@ function bookCard(b){
         ${showProg?`<button class="btn btn-sage btn-sm" onclick="toggleLibraryPanel('${b.id}')">📖 Progress</button>`:''}
         ${b.itemType!=='article'?`<button class="btn btn-gold btn-sm" onclick="openDisc('${b.id}')">${cacheQ[b.id]?'💬 Questions':'✨ Discuss'}</button>`:''}
         <button class="btn btn-teal btn-sm" onclick="openBookJournal('${b.id}')">📓${hasJournal?` (${(journalDB[b.id]||[]).length})`:'+'}</button>
-        ${b.status==='read'&&b.itemType!=='article'?`<button class="btn btn-primary btn-sm mm-cardbtn" onclick="openMindmap('${b.id}')">🧠 Map</button>`:''}
+        ${b.status==='read'&&b.itemType!=='article'?`<button class="btn btn-primary btn-sm mm-cardbtn" onclick="openBookHome('${b.id}','breakdown')">📖 Breakdown</button>`:''}
       </div>
     </div>
     ${showProg?`<div class="lib-panel" id="lp-${b.id}" style="display:none">${buildProgressPanel(b,'lp')}</div>`:''}
@@ -6967,13 +6968,19 @@ async function posterImage(url){
     return bmp.width>10?bmp:null;
   }catch(e){return null;}
 }
+// The line under the title: books, pages (a + when some books have no count)
+// and how many earned five stars. Those covers get a gold edge and a star.
+function yearSummary(items){
+  const pp=items.map(b=>pageTotal(b.id)),pages=pp.reduce((n,p)=>n+p,0),best=items.filter(b=>+b.rating===5).length;
+  return [plural(items.length,'book'),pages?`${pages.toLocaleString('en-US')}${pp.some(p=>!p)?'+':''} pages`:'',best?`★ ${best} five-star`:''].filter(Boolean).join(' · ');
+}
 async function drawYearPoster(year,items){
   const W=1080,H=1920,M=60,top=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#0f1a2e';ctx.fillRect(0,0,W,H);
   try{await Promise.all([document.fonts.load("700 84px 'Playfair Display'"),document.fonts.load("34px 'IM Fell English SC'")]);}catch(e){}
   ctx.textAlign='center';ctx.fillStyle='#f5efe0';ctx.font="700 84px 'Playfair Display',serif";ctx.fillText(`My ${year} in books`,W/2,142);
-  ctx.fillStyle='#d4af4f';ctx.font="34px 'IM Fell English SC',serif";ctx.fillText(plural(items.length,'book'),W/2,200);
+  ctx.fillStyle='#d4af4f';ctx.font="34px 'IM Fell English SC',serif";ctx.fillText(yearSummary(items),W/2,200,W-2*M);
   const gap=14,g=posterGrid(items.length,W-2*M,H-top-M,gap),w=g.w,h=w*1.5;
   const x0=(W-(g.cols*w+(g.cols-1)*gap))/2,y0=top+Math.max(0,(H-top-M-(g.rows*h+(g.rows-1)*gap))/2);
   const imgs=await Promise.all(items.map(b=>coversDB[b.id]?posterImage(coversDB[b.id]):null));
@@ -6990,6 +6997,14 @@ async function drawYearPoster(year,items){
       const ls=posterLines(ctx,ddShort(b.title),w*.84,6);ls.forEach((t,k)=>ctx.fillText(t,x+w/2,y+h/2+(k-(ls.length-1)/2)*fs*1.2+fs*.3,w*.9));
     }
     ctx.restore();
+    if(+b.rating===5){
+      const lw=Math.max(4,w*.035),q=w*.13,cx=x+w-q-lw,cy=y+q+lw;
+      ctx.strokeStyle='#e0b94f';ctx.lineWidth=lw;ctx.beginPath();ctx.roundRect(x+lw/2,y+lw/2,w-lw,h-lw,Math.max(4,w*.04));ctx.stroke();
+      ctx.fillStyle='#e0b94f';ctx.beginPath();ctx.arc(cx,cy,q,0,7);ctx.fill();
+      ctx.fillStyle='#0f1a2e';ctx.beginPath();
+      for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,d=q*(k%2?.3:.72);ctx[k?'lineTo':'moveTo'](cx+Math.cos(a)*d,cy+Math.sin(a)*d);}
+      ctx.closePath();ctx.fill();
+    }
   });
   return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),missed};
 }
@@ -7004,7 +7019,7 @@ function openYearCovers(year){
   const h=vEl('h2',null,`My ${year} in books`);h.id='ycTitle';
   const wall=vEl('div','yc-wall'),say=vEl('p','yc-say','Getting the picture ready…'),acts=vEl('div','yc-acts');
   for(const b of items){
-    const c=vEl('div','yc-c');c.title=b.title||'';c.style.background=bookGradient(b.title,b.author);
+    const c=vEl('div','yc-c'+(+b.rating===5?' best':''));c.title=b.title||'';c.style.background=bookGradient(b.title,b.author);
     const name=()=>c.replaceChildren(vEl('span',null,ddShort(b.title)));
     if(coversDB[b.id]){const im=document.createElement('img');im.alt=b.title||'';im.addEventListener('error',name);im.src=coversDB[b.id];c.append(im);}else name();
     wall.append(c);
@@ -7012,7 +7027,7 @@ function openYearCovers(year){
   const save=vEl('button','btn btn-gold','⬇ Save picture'),share=vEl('button','btn btn-secondary','Share');
   save.type=share.type='button';save.id='ycSave';share.id='ycShare';save.disabled=share.disabled=true;
   acts.append(save,share);
-  v.append(x,h,vEl('p','yc-n',plural(items.length,'book')),wall,acts,say);document.body.append(v);
+  v.append(x,h,vEl('p','yc-n',yearSummary(items)),wall,acts,say);document.body.append(v);
   // Fit every cover on the one screen, whatever the count.
   const g=posterGrid(items.length,wall.clientWidth,wall.clientHeight,5);
   wall.style.gridTemplateColumns=`repeat(${g.cols},${Math.floor(g.w*10)/10}px)`;
