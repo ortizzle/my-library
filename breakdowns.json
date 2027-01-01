@@ -4287,6 +4287,291 @@
      }
     ]
    }
+  },
+  {
+   "title": "Mestra",
+   "author": "Madeline Miller",
+   "at": 1798798994270,
+   "bd": {
+    "kind": "fiction",
+    "hook": "The curse says Erysichthon is the hungry one, but I think the story is about Mestra's hunger: for a father who would love her, and for long enough that she lets him sell her to get it.",
+    "intro": [
+     "In Ovid, this is a story about a greedy king. Erysichthon cuts down a goddess's sacred trees, is cursed with a hunger that can't be filled, sells his daughter for food and finally eats himself. The daughter is a detail. Ovid doesn't even give her a name.",
+     "Madeline Miller turns it round. Mestra is fifteen and tells it herself, and her father's famous punishment becomes the thing she has to survive. It's a short story, and I think its shortness is part of how it works: it goes straight to the sale and lets you work out how a family got there."
+    ],
+    "turns": [
+     {
+      "title": "Sold for a meal",
+      "text": "Erysichthon, once King of Thessaly, sells Mestra to a merchant for seven roast chickens. The price tells you at once what she is worth to him."
+     },
+     {
+      "title": "What Poseidon did",
+      "text": "Three months earlier the god raped her on a beach. Afterwards she can change into any being she can picture. The gift came out of the harm, and the story doesn't pretend otherwise."
+     },
+     {
+      "title": "Her own idea",
+      "text": "Mestra suggests using the power to help her father. He can sell her, she can change and slip away, and then they can do it again."
+     },
+     {
+      "title": "Sold, and sold again",
+      "text": "It works, so it never stops. She escapes one buyer after another, and each time she goes back to him."
+     },
+     {
+      "title": "The knife",
+      "text": "Selling her is no longer enough. Erysichthon decides her flesh, touched by a god, is food fit for gods, and comes to her with a knife."
+     },
+     {
+      "title": "The horse",
+      "text": "She becomes a great horse, kicks over the table and gallops out of the palace into the dark. For once she uses the gift to save herself."
+     },
+     {
+      "title": "His end",
+      "text": "Her father dies having eaten his own flesh. One reviewer notes that she hears of it secondhand. The most famous part of the myth happens offstage."
+     },
+     {
+      "title": "Arete",
+      "text": "The story closes with Mestra going to her cousin Arete, the person who has loved her without wanting anything for it."
+     }
+    ],
+    "sections": [
+     {
+      "title": "The idea was hers",
+      "paras": [
+       "For me this is the most painful choice in the book. It would have been simpler to have Erysichthon come up with the scheme. Instead Mestra offers it, because she is a devoted daughter and he is starving.",
+       "It makes her kindness the thing he uses. A plot summary describes her realising that her father has always been good at getting people to hand him things, piece by piece. He doesn't have to force her at first. He only has to need something, and let her be the one who can provide it."
+      ],
+      "pull": "He doesn't have to force her at first. He only has to need something."
+     },
+     {
+      "title": "What the changing means",
+      "paras": [
+       "Shapeshifting is usually a fantasy of freedom. Here it takes longer to become one, and I think you can follow the whole story by asking who each change is for."
+      ],
+      "points": [
+       {
+        "label": "At first, for him",
+        "text": "Each transformation gets her out of a buyer's house and back to her father's. She can be anyone, and she keeps choosing to be his daughter."
+       },
+       {
+        "label": "Then, for herself",
+        "text": "The horse is different. She isn't escaping a stranger so that she can go home. She's escaping home."
+       },
+       {
+        "label": "At last, for its own sake",
+        "text": "By the end she can be whatever she likes with nobody profiting from it. It's the same power, and it finally belongs to her."
+       }
+      ]
+     },
+     {
+      "title": "A gift that began as a crime",
+      "paras": [
+       "Ovid treats Poseidon's gift as a kind of payment for what he took from her. Miller calls it what it is. One reviewer points out that the rape is given only a short paragraph, and wondered at how little room it gets.",
+       "I read the brevity as Mestra's own. She tells us what happened, and then she has to get on with feeding her father, who doesn't seem to have made room for it either. It's a fair thing to disagree about. A reader could also feel that something so large needed more than a few lines."
+      ]
+     },
+     {
+      "title": "Whose hunger is it?",
+      "paras": [
+       "The curse is real in the story, and I also think it's a picture of a kind of person. Erysichthon was taking before Demeter punished him. That's how he came to cut down the trees. The hunger only makes visible what he was like already.",
+       "Mestra is hungry too. She has lived on scraps of his attention, and she mistakes being useful to him for being loved by him. What ends it isn't his getting better. It's her seeing that there is no amount of her that would be enough."
+      ],
+      "pull": "There is no amount of her that would be enough."
+     },
+     {
+      "title": "The ending, and what I'm less sure of",
+      "paras": [
+       "Readers agree on the large shape: he comes for her flesh, she gets away, he consumes himself, and Arete is where she goes. They disagree about what it amounts to. Some see a young woman who finally leaves. Others point out that she stayed until staying would have killed her, and that it's his death that truly sets her free.",
+       "I come down on the side of her leaving. She runs before he dies, and that matters. I should say that the last image, in which she flies to Arete as a bird and settles on her hand, comes from a single summary I read, so trust your own copy over me on that."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Mestra",
+      "role": "fifteen, the narrator, who can become anyone"
+     },
+     {
+      "name": "Erysichthon",
+      "role": "her father, cursed with endless hunger"
+     },
+     {
+      "name": "Arete",
+      "role": "her cousin, who asks nothing of her"
+     },
+     {
+      "name": "Poseidon",
+      "role": "the god who raped her and left her the power"
+     },
+     {
+      "name": "Demeter",
+      "role": "the goddess whose trees he cut down"
+     },
+     {
+      "name": "The merchant",
+      "role": "who buys her for seven roast chickens"
+     }
+    ],
+    "links": [
+     {
+      "a": "Mestra",
+      "b": "Erysichthon",
+      "text": "Devotion he turns into income"
+     },
+     {
+      "a": "Mestra",
+      "b": "Arete",
+      "text": "Love with no price on it"
+     },
+     {
+      "a": "Poseidon",
+      "b": "Mestra",
+      "text": "A crime, and a power left behind"
+     },
+     {
+      "a": "Demeter",
+      "b": "Erysichthon",
+      "text": "Punishes him with hunger"
+     },
+     {
+      "a": "Erysichthon",
+      "b": "The merchant",
+      "text": "Trades his daughter for a meal"
+     },
+     {
+      "a": "The merchant",
+      "b": "Mestra",
+      "text": "Buys a girl he can't keep"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Duty and being used",
+      "text": "Mestra has been raised to think a good daughter gives. The story asks when giving becomes being eaten, and then makes the question literal."
+     },
+     {
+      "title": "Owning a body",
+      "text": "A god takes her, a father sells her, buyers pay for her. The power to change shape is the one thing about her body that she controls."
+     },
+     {
+      "title": "Who the myth is about",
+      "text": "Ovid's story warns against offending the gods. Told by the daughter, it becomes a warning about serving someone who will never have had enough."
+     },
+     {
+      "title": "Love that doesn't ask",
+      "text": "Arete matters because she is the contrast. She shows Mestra, and us, what it looks like when someone is simply glad you came."
+     }
+    ],
+    "praised": [
+     "Its turn to horror: the New York Times found the final turn both shocking and inevitable.",
+     "How much it does in few pages; one reader review praises Miller for conveying so much in so few words.",
+     "Giving a voice to a daughter whom Ovid leaves unnamed."
+    ],
+    "criticized": [
+     "Many readers wanted more. One critic argued it should have been a full novel.",
+     "Some found it less powerful than they had hoped from Miller.",
+     "One reviewer felt Mestra stays a victim of her father until his death, so that it isn't really a story of freedom."
+    ],
+    "questions": [
+     {
+      "q": "Does Mestra free herself, or is she freed by her father's death?",
+      "deeper": "She puts up with a great deal and leaves only when he comes for her flesh. Still, she goes while he is alive. I lean towards her freeing herself, late and at the last possible moment.",
+      "options": [
+       {
+        "label": "She frees herself",
+        "holds": "She runs before he dies. Nobody rescues her, and she uses a power that had always served him to save herself.",
+        "hard": "She runs from a knife. That may be survival more than a decision."
+       },
+       {
+        "label": "His death frees her",
+        "holds": "As long as he lives, she could be called back, as she has been every time before. Only his end closes that door.",
+        "hard": "It hands the ending back to him, when the story takes care to keep his death at a distance."
+       },
+       {
+        "label": "Arete frees her",
+        "holds": "Escaping is easier when there is somewhere to go. Arete offers a love that shows up how little her father's was worth.",
+        "hard": "Arete was always there, so something in Mestra had to change first."
+       }
+      ]
+     },
+     {
+      "q": "Is Poseidon's power a gift?",
+      "deeper": "It saves her more than once, and she would never have needed it without him and her father. I lean towards saying that it isn't a gift from him at all. It's something she made hers.",
+      "options": [
+       {
+        "label": "Yes, whatever its source",
+        "holds": "Without it she would be trapped with the first man who bought her. It gives her a way out that few girls in myth ever get.",
+        "hard": "Calling it a gift lets Poseidon look generous."
+       },
+       {
+        "label": "No, it's part of the harm",
+        "holds": "It comes from the assault, and its first result is that her father can sell her again and again. It makes her more useful to men.",
+        "hard": "In the end it's also what gets her out."
+       },
+       {
+        "label": "It becomes one when she claims it",
+        "holds": "The power doesn't change, but its purpose does. Once she uses it for herself, where it came from stops defining it.",
+        "hard": "That can sound too neat for something that began in violence."
+       }
+      ]
+     },
+     {
+      "q": "Should this have been a longer book?",
+      "deeper": "The most common complaint is that there isn't more of it. I lean towards it being the right length, because the story moves like a trap closing, though I'd have liked more time with Arete.",
+      "options": [
+       {
+        "label": "Yes. There's a novel here",
+        "holds": "Her childhood, the buyers, and life afterwards are all only touched on. Circe shows what Miller can do with more room.",
+        "hard": "More sales and escapes might have repeated the same point."
+       },
+       {
+        "label": "No. The speed is the point",
+        "holds": "It starts with the sale and hardly lets you breathe. Any longer, and the horror would have had time to soften.",
+        "hard": "Some of the most serious moments go by very quickly."
+       },
+       {
+        "label": "A little longer, at the end",
+        "holds": "The harm is vivid and the healing is brief. A few more pages with Arete would have let the freedom feel as real as the danger.",
+        "hard": "Stopping early leaves her future open, which may be the kinder choice."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "I think this is a story about the moment a good daughter realises that her goodness is being eaten. The myth gave Miller a father who would literally do it, and she had the sense not to soften him.",
+     "It's brief, and there are places where I wanted it to stay longer. But the idea at its centre is hard to shake. Mestra can become anything in the world, and for a long time what she wants most is to be enough for one man who can't be filled.",
+     "What I'd keep from it is the difference between the two people she goes back to. One always needs something. The other is just pleased to see her."
+    ],
+    "sources": [
+     {
+      "url": "https://www.supersummary.com/mestra/summary/",
+      "title": "SuperSummary: Mestra"
+     },
+     {
+      "url": "https://booksthatslay.com/mestra-a-short-story-summary-characters-and-themes/",
+      "title": "Books That Slay: summary and themes"
+     },
+     {
+      "url": "https://newuniversity.org/2026/10/13/mestra-madeline-millers-dialogue-with-ovid/",
+      "title": "New University: a dialogue with Ovid"
+     },
+     {
+      "url": "https://theaggie.org/2026/11/18/review-madeline-millers-mestra-puts-a-modern-twist-on-ovids-greek-tale",
+      "title": "The Aggie review"
+     },
+     {
+      "url": "https://pawntoplayer.com/2026/11/08/two-stories-of-transformation-mestra-galatea-by-madeline-miller/",
+      "title": "Pawn to Player: Mestra and Galatea"
+     },
+     {
+      "url": "https://www.bookishelf.com/mestra-by-madeline-miller/",
+      "title": "Bookish Elf review"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mestra",
+      "title": "Wikipedia: Mestra in myth"
+     }
+    ]
+   }
   }
  ]
 }
