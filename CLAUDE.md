@@ -65,8 +65,12 @@ last "What should I read next?", with the reason and ＋ TBR) are separate group
 either with books from anywhere else: Chris couldn't tell which were his.
 The picks refresh by themselves once after each finish (`refreshIdeas`, a Settings toggle).
 
-Stats shows this year's months so far, then a whole earlier year (`yearCard`, arrows):
-the covers-by-month list is one of Chris's favourite views, so keep last year visible.
+Stats shows this year's months so far, then an earlier year folded below (`yearCard`; his
+choice, remembered): the covers-by-month list is one of his favourite views, so keep it.
+Opened, it has arrows and "Year in covers" (`openYearCovers`), one picture to save or share.
+
+A finished book has three tabs: Report, Breakdown, Your notes (his final review first).
+The mind map, review cards and book club are lines under the Breakdown (`bookExtras`).
 
 ## Breakdowns
 

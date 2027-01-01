@@ -180,18 +180,7 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .bh-body{max-width:620px;margin:0 auto;padding:1.1rem 1.1rem calc(2rem + env(safe-area-inset-bottom))}
 .bh-empty{color:var(--ink-light);line-height:1.6;margin:.2rem 0 1rem}
 .bh-btn{width:100%;min-height:48px;justify-content:center;margin-bottom:.6rem}
-.bh-row{display:flex;gap:.6rem}.bh-row .bh-btn{flex:1}
 .bh-gap{height:1.2rem}
-.bh-maptile{border-radius:16px;padding:1.1rem;color:#fff;margin-bottom:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.bh-emblem{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fffaf2;font-size:1.8rem;box-shadow:0 0 0 3px rgba(255,255,255,.4)}
-.bh-thesis{font-family:'Playfair Display',serif;font-size:1.1rem;line-height:1.45;margin:.8rem 0}
-.bh-chips{display:flex;flex-wrap:wrap;gap:.35rem}
-.bh-chip{font-size:.8rem;padding:.25rem .6rem;border-radius:12px;background:rgba(255,255,255,.16)}
-.bh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:.7rem}
-.bh-stat{text-align:center;padding:.7rem .3rem;border-radius:12px;background:var(--cream);border:1px solid var(--parchment-dark)}
-.bh-stat b{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink)}
-.bh-stat span{font-size:.76rem;color:var(--ink-light)}
-.bh-note{font-size:.88rem;color:var(--ink-light);line-height:1.5;margin:0 0 .9rem}
 .bh-body .cp-sec{scroll-margin-top:4.5rem}
 .copy-ico{font-size:.9rem}
 .b-borrowed{letter-spacing:-.15em}
@@ -206,7 +195,7 @@ main{max-width:1060px;margin:0 auto;padding:1.75rem;position:relative;z-index:2}
 .copy-review-row .next-text{flex:1;min-width:0}
 .copy-review-go{color:var(--burgundy);font-size:.9rem;white-space:nowrap}
 .yn-empty{color:var(--ink-light);font-style:italic}
-.yn-review{padding:.75rem .9rem;border-radius:12px;background:#fdf6e3;border-left:4px solid var(--gold)}
+.yn-review{position:relative;padding:.75rem .9rem;border-radius:12px;background:#fdf6e3;border-left:4px solid var(--gold)}
 .yn-review p{margin:0;line-height:1.6;white-space:pre-wrap}
 .yn-stars{color:var(--gold);letter-spacing:.1em;margin-bottom:.3rem}
 .yn-list{display:grid;gap:.75rem}
@@ -1016,7 +1005,23 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .ls-blank{width:34px;height:50px;border:1.5px dashed var(--parchment-dark);border-radius:3px}.ls-aa{display:grid;place-items:center;width:34px;height:50px;border-radius:3px;background:var(--parchment-mid);font:600 1rem 'Playfair Display',serif}
 .ls-t{display:grid;gap:.15rem;min-width:0;text-align:left}.ls-t b{font:600 1.05rem/1.25 'Playfair Display',serif;overflow-wrap:anywhere}
 .ls-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}.be-none .ls-sub{white-space:normal}.ls-n{font-size:1.05rem;color:var(--ink-light)}
-.yr-nav{display:flex;gap:.4rem;margin-left:.6rem}
+.yr-nav{display:flex;gap:.4rem;margin-left:auto}
+.yr-fold{width:100%;min-height:52px;border:0;color:inherit;text-align:left;cursor:pointer;gap:.6rem}
+.yr-fold .list-count,#yearNow .list-count{white-space:nowrap}.yr-fold .list-count{margin-left:auto}
+.yr-chev{font-size:1.3rem;line-height:1;color:var(--ink-faint);transition:transform .15s}.yr-fold[aria-expanded="true"] .yr-chev{transform:rotate(90deg)}
+.yr-tools{display:flex;align-items:center;padding:.6rem .9rem;border-bottom:1px solid var(--line)}.yr-tools .btn{min-height:44px}.yr-tools .mcal-nav{width:40px;height:40px}
+.yc{position:fixed;inset:0;z-index:8300;background:#0f1a2e;color:#f5efe0;display:flex;flex-direction:column;align-items:center;padding:calc(1.1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))}
+.yc h2{margin:.2rem 3rem 0;font:700 1.7rem 'Playfair Display',serif;text-align:center}
+.yc-n{margin:.15rem 0 .8rem;color:#d4af4f;font:1rem 'IM Fell English SC',serif;letter-spacing:.06em}
+.yc-x{position:absolute;right:.7rem;top:calc(.7rem + env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.05rem;cursor:pointer}
+.yc-wall{flex:1;min-height:0;width:100%;max-width:620px;display:grid;gap:5px;justify-content:center;align-content:center}
+.yc-c{aspect-ratio:2/3;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.yc-c img{width:100%;height:100%;object-fit:cover;display:block}.yc-c span{padding:.3em;font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.yc-acts{display:flex;gap:.6rem;margin-top:.9rem}.yc-acts .btn{min-height:48px}
+.yc-say{margin:.5rem 0 0;min-height:2.6em;font-size:.85rem;line-height:1.4;text-align:center;color:#c9cfdc;max-width:34rem}
+.bx-lbl{margin-top:1.8rem}.bx{border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}
+.bx-line{display:flex;align-items:center;gap:.8rem;width:100%;min-height:58px;padding:.5rem .9rem;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-family:'Lora',serif;cursor:pointer}
+.bx-line:first-child{border-top:0}.bx-t{flex:1}.bx-t b{display:block;font-size:.95rem}.bx-t small{font-size:.84rem;color:var(--ink-light)}.bx-go{color:var(--ink-faint);font-size:1.3rem}
 .next-up{margin:1.4rem 0;font-size:1rem;background:var(--cream);border:1px solid var(--parchment-dark);border-radius:var(--r-sm)}
 .next-up summary{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:.8rem 1rem;cursor:pointer;list-style:none}
 .next-up summary::-webkit-details-marker{display:none}
@@ -5160,7 +5165,7 @@ function bePair(...kids){const d=vEl('div','be-pair');d.append(...kids);return d
 function beForm(kids,commit,del){
   const f=vEl('div','be-form'),foot=vEl('div','be-foot');
   if(del)foot.append(beBtn('be-del',del.label||'Delete',()=>{_be.commit=null;_be.form='';del.fn();if(_be)renderBookEdit();}));
-  foot.append(beBtn('btn btn-primary be-done','Done',()=>{if(beCommit())renderBookEdit();},'beDone'));
+  foot.append(beBtn('btn btn-primary be-done','Done',()=>{if(beCommit()){if(_be.once)beBack();else renderBookEdit();}},'beDone'));
   f.append(...kids.filter(Boolean),foot);
   _be.commit=commit;
   return f;
@@ -6915,14 +6920,114 @@ function yearCard(thisYear,ys){
   const at=ys?ys.indexOf(thisYear):-1,goal=past?+goals[thisYear]||0:0;
   const count=`${totalReadThisYear}${goal?`/${goal}`:''} book${(goal||totalReadThisYear)!==1?'s':''}`;
   const nav=(step,ch,label,off)=>`<button type="button" class="mcal-nav" onclick="shiftPastYear(${step})" aria-label="${label}" ${off?'disabled':''}>${ch}</button>`;
+  const open=!past||localStorage.getItem(YEAR_OPEN)==='1';
   const arrows=ys&&ys.length>1?`<span class="yr-nav">${nav(-1,'‹','Earlier year',at<=0)}${nav(1,'›','Later year',at>=ys.length-1)}</span>`:'';
-  return {n:totalReadThisYear,html:`<div class="list-card" id="${past?'yearPast':'yearNow'}" style="grid-column:1/-1">
-    <div class="list-card-head lh-month" style="cursor:default">
-      <h3>📅 ${thisYear} Reading Year</h3>
-      <span class="list-count" style="white-space:nowrap">${count}</span>${arrows}
-    </div>
-    <div>${yearRows}</div>
-  </div>`};
+  const title=`📅 ${thisYear} Reading Year`;
+  const head=past
+    ?`<button type="button" class="list-card-head lh-month yr-fold" aria-expanded="${open}" onclick="foldPastYear()"><h3>${title}</h3><span class="list-count">${count}</span><span class="yr-chev" aria-hidden="true">›</span></button>`
+    :`<div class="list-card-head lh-month" style="cursor:default"><h3>${title}</h3><span class="list-count">${count}</span></div>`;
+  const tools=past&&totalReadThisYear?`<div class="yr-tools"><button type="button" class="btn btn-secondary btn-sm" id="yearCoversBtn" onclick="openYearCovers(${thisYear})">🖼 Year in covers</button>${arrows}</div>`:'';
+  return {n:totalReadThisYear,books:monthBuckets.flatMap(m=>m.bks.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))),
+    html:`<div class="list-card" id="${past?'yearPast':'yearNow'}" style="grid-column:1/-1">${head}${open?`${tools}<div class="yr-rows">${yearRows}</div>`:''}</div>`};
+}
+// An earlier year stays folded until opened, so Stats is about this one.
+// The choice is remembered on this device.
+const YEAR_OPEN='trr_v1_year_open';
+function foldPastYear(){
+  localStorage.setItem(YEAR_OPEN,localStorage.getItem(YEAR_OPEN)==='1'?'0':'1');renderYear();
+  const h=document.querySelector('#yearPast .yr-fold');if(h)h.focus({preventScroll:true});
+}
+
+// ══ YEAR IN COVERS ══
+// Every cover of a year as one picture to keep or share. The page shows the
+// covers themselves. The saved picture is drawn on a canvas, which only takes
+// images their site lets us copy; any other cover is drawn with its title.
+function posterGrid(n,W,H,gap){
+  let best={cols:1,w:0};
+  for(let cols=1;cols<=Math.max(1,n);cols++){
+    const rows=Math.ceil(n/cols),w=Math.min((W-gap*(cols-1))/cols,(H-gap*(rows-1))/rows/1.5);
+    if(w>best.w)best={cols,rows,w};
+  }
+  return best;
+}
+function posterLines(ctx,text,max,limit){
+  const out=[];let cur='';
+  for(const w of String(text||'').split(/\s+/)){
+    const t=cur?cur+' '+w:w;
+    if(cur&&ctx.measureText(t).width>max){out.push(cur);cur=w;}else cur=t;
+  }
+  if(cur)out.push(cur);
+  return out.slice(0,limit);
+}
+async function posterImage(url){
+  try{
+    const res=await fetch(url,{mode:'cors',cache:'reload',signal:AbortSignal.timeout(9000)});
+    if(!res.ok)return null;
+    const bmp=await createImageBitmap(await res.blob());
+    return bmp.width>10?bmp:null;
+  }catch(e){return null;}
+}
+async function drawYearPoster(year,items){
+  const W=1080,H=1920,M=60,top=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#0f1a2e';ctx.fillRect(0,0,W,H);
+  try{await Promise.all([document.fonts.load("700 84px 'Playfair Display'"),document.fonts.load("34px 'IM Fell English SC'")]);}catch(e){}
+  ctx.textAlign='center';ctx.fillStyle='#f5efe0';ctx.font="700 84px 'Playfair Display',serif";ctx.fillText(`My ${year} in books`,W/2,142);
+  ctx.fillStyle='#d4af4f';ctx.font="34px 'IM Fell English SC',serif";ctx.fillText(plural(items.length,'book'),W/2,200);
+  const gap=14,g=posterGrid(items.length,W-2*M,H-top-M,gap),w=g.w,h=w*1.5;
+  const x0=(W-(g.cols*w+(g.cols-1)*gap))/2,y0=top+Math.max(0,(H-top-M-(g.rows*h+(g.rows-1)*gap))/2);
+  const imgs=await Promise.all(items.map(b=>coversDB[b.id]?posterImage(coversDB[b.id]):null));
+  let missed=0;
+  items.forEach((b,i)=>{
+    const x=x0+(i%g.cols)*(w+gap),y=y0+Math.floor(i/g.cols)*(h+gap),im=imgs[i];
+    ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,Math.max(4,w*.04));ctx.clip();
+    if(im){const k=Math.max(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);}
+    else{
+      if(coversDB[b.id])missed++;
+      const c=bookGradient(b.title,b.author).match(/#[0-9a-f]{6}/gi),gr=ctx.createLinearGradient(x,y,x+w,y+h);
+      gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);ctx.fillStyle=gr;ctx.fillRect(x,y,w,h);
+      const fs=Math.max(13,w*.13);ctx.font=`600 ${fs}px 'Playfair Display',serif`;ctx.fillStyle='#f5efe0';
+      const ls=posterLines(ctx,ddShort(b.title),w*.84,6);ls.forEach((t,k)=>ctx.fillText(t,x+w/2,y+h/2+(k-(ls.length-1)/2)*fs*1.2+fs*.3,w*.9));
+    }
+    ctx.restore();
+  });
+  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),missed};
+}
+function openYearCovers(year){
+  const items=yearCard(year,pastYears()).books;if(!items.length)return;
+  const old=document.getElementById('yearCovers');if(old)old.remove();
+  const v=vEl('div','yc');v.id='yearCovers';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-labelledby','ycTitle');
+  const key=e=>{if(e.key==='Escape')close();};
+  const close=()=>{v.remove();document.removeEventListener('keydown',key);document.body.style.overflow='';};
+  document.addEventListener('keydown',key);document.body.style.overflow='hidden';
+  const x=vEl('button','yc-x','✕');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',close);
+  const h=vEl('h2',null,`My ${year} in books`);h.id='ycTitle';
+  const wall=vEl('div','yc-wall'),say=vEl('p','yc-say','Getting the picture ready…'),acts=vEl('div','yc-acts');
+  for(const b of items){
+    const c=vEl('div','yc-c');c.title=b.title||'';c.style.background=bookGradient(b.title,b.author);
+    const name=()=>c.replaceChildren(vEl('span',null,ddShort(b.title)));
+    if(coversDB[b.id]){const im=document.createElement('img');im.alt=b.title||'';im.addEventListener('error',name);im.src=coversDB[b.id];c.append(im);}else name();
+    wall.append(c);
+  }
+  const save=vEl('button','btn btn-gold','⬇ Save picture'),share=vEl('button','btn btn-secondary','Share');
+  save.type=share.type='button';save.id='ycSave';share.id='ycShare';save.disabled=share.disabled=true;
+  acts.append(save,share);
+  v.append(x,h,vEl('p','yc-n',plural(items.length,'book')),wall,acts,say);document.body.append(v);
+  // Fit every cover on the one screen, whatever the count.
+  const g=posterGrid(items.length,wall.clientWidth,wall.clientHeight,5);
+  wall.style.gridTemplateColumns=`repeat(${g.cols},${Math.floor(g.w*10)/10}px)`;
+  wall.style.fontSize=Math.max(6,g.w*.13)+'px';
+  x.focus();
+  drawYearPoster(year,items).then(({blob,missed})=>{
+    if(!v.isConnected)return;
+    if(!blob)throw new Error('no picture');
+    const name=`my-${year}-in-books.png`,file=new File([blob],name,{type:'image/png'});
+    say.textContent=missed?`${plural(missed,'cover')} can’t be copied into the picture, so ${missed===1?'it shows its title':'they show their titles'} there. A screenshot of this page has them all.`:'';
+    save.disabled=false;save.addEventListener('click',()=>{dl(blob,'image/png',name);toast('Picture saved to your downloads','ok');});
+    let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[file]});}catch(e){}
+    if(!can){share.remove();return;}
+    share.disabled=false;share.addEventListener('click',()=>navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')toast('Couldn’t share it. Save it instead.','err');}));
+  }).catch(e=>{console.warn('Year in covers',e);say.textContent='The picture couldn’t be made. A screenshot of this page works too.';});
 }
 
 function buildGoalCard(year,read){
@@ -9089,13 +9194,15 @@ function showMindmapNotes(){
 }
 // The notes sections for a book. withReview: include the review (the book
 // home shows it in its header instead).
-function bookNotesKids(b,withReview){
+function bookNotesKids(b,withReview,editReview){
   const {highlights,notes,words}=bookNotesFor(b.id,journalDB,vocabDB);
   const review=withReview?String(b.notes||'').trim():'';
   const counts=[highlights.length&&plural(highlights.length,'highlight'),notes.length&&plural(notes.length,'journal entry').replace('entrys','entries'),words.length&&plural(words.length,'word')].filter(Boolean);
   const kids=[];
   if(counts.length)kids.push(vEl('p','mm-s-sub',counts.join(' · ')));
+  const addReview=()=>bhButton('＋ Write your final review','ynAddReview',editReview,true);
   if(!review&&!counts.length){
+    if(editReview)kids.push(addReview());
     kids.push(vEl('p','mm-s-p yn-empty','Nothing yet. Your highlights, journal entries and the words you save from this book will gather here.'));
     return kids;
   }
@@ -9104,8 +9211,10 @@ function bookNotesKids(b,withReview){
     const box=vEl('div','yn-review');
     if(b.rating)box.append(vEl('div','yn-stars','★'.repeat(b.rating)+'☆'.repeat(5-b.rating)));
     if(review)box.append(vEl('p',null,review));
+    if(review&&editReview){const e=vEl('button','entry-edit','✎ Edit');e.type='button';e.id='ynEditReview';e.setAttribute('aria-label','Edit your review');e.addEventListener('click',editReview);box.append(e);}
     sec('YOUR REVIEW',box);
   }
+  if(editReview&&!review)kids.push(addReview());
   if(highlights.length){
     const list=vEl('div','yn-list');
     for(const e of highlights){
@@ -9144,8 +9253,8 @@ function bookNotesKids(b,withReview){
 // ══════════════════════════════════════════
 // BOOK HOME
 // ══════════════════════════════════════════
-// A finished book's own page: a slim bar, then its Report, Breakdown, map,
-// your notes and review practice as tabs. Tapping a finished
+// A finished book's own page: a slim bar, then its Report, Breakdown and your
+// notes as tabs. The mind map and its review cards sit under the Breakdown. Tapping a finished
 // book anywhere opens this; the editor is a tap away (✏️ Edit).
 
 function openBook(id){
@@ -9154,7 +9263,7 @@ function openBook(id){
   else openBookEdit(id);
 }
 let _bh=null; // {bookId, tab}
-const BH_TABS=[['report','Report'],['breakdown','Breakdown'],['map','Map'],['notes','Your notes'],['review','Review']];
+const BH_TABS=[['report','Report'],['breakdown','Breakdown'],['notes','Your notes']];
 function openBookHome(id,tab){
   if(!books.some(b=>b.id===id))return;
   _bh={bookId:id,tab:tab||'report',fresh:true}; // a book opens on its Report; the open-book animation plays once
@@ -9250,25 +9359,10 @@ function bookReportKids(b){
 }
 function bookHomeTab(b,map,tab){
   const has=!!localStorage.getItem(SK.api);
-  const openMap=then=>()=>{openMindmap(b.id);if(then)then();};
   if(tab==='report')return bookReportKids(b);
-  if(tab==='map'){
-    if(!map)return [vEl('p','bh-empty',has?'No mind map yet. Claude can make one — the people, themes and story of the book, at a glance.':'No mind map yet. Add an Anthropic key in Settings and Claude can make one.'),
-      bhButton('🧠 Make the mind map','bhOpenMap',openMap(),true)];
-    const tile=vEl('div','bh-maptile');
-    tile.style.background=`linear-gradient(135deg,${map.palette[0]},${map.palette[1]||map.palette[0]})`;
-    tile.append(vEl('span','bh-emblem',map.emblem),vEl('p','bh-thesis',map.thesis||''));
-    const chips=vEl('div','bh-chips');
-    for(const br of map.branches)chips.append(vEl('span','bh-chip',`${br.label} · ${br.nodes.length}`));
-    tile.append(chips);
-    tile.setAttribute('role','button');tile.tabIndex=0;tile.addEventListener('click',openMap());
-    const row=vEl('div','bh-row');
-    row.append(bhButton('📜 Summary','bhSummary',openMap(()=>showMindmapSummary())),bhButton('🕰 Chronology','bhChron',openMap(()=>showMindmapTimeline())));
-    return [tile,bhButton('🧠 Open the mind map','bhOpenMap',openMap(),true),row];
-  }
   if(tab==='breakdown'){
     const c=map&&map.companion;
-    if(breakdownDB[b.id]||!c)return breakdownKids(b);
+    if(breakdownDB[b.id]||!c)return [...breakdownKids(b),...bookExtras(b,map)];
     // A book from before the Breakdown keeps its Companion until one is written.
     const out=[...breakdownKids(b),vEl('div','bh-gap'),vEl('div','cp-kicker',`THE EARLIER COMPANION · ${CP_FORM_LABEL[c.form].toUpperCase()}`)];
     companionSections(c.form).filter(([f])=>Array.isArray(c[f])?c[f].length:c[f]).forEach(([f,label],i)=>{
@@ -9276,24 +9370,33 @@ function bookHomeTab(b,map,tab){
       out.push(hd,companionBlock(f,c));
     });
     if(c.sources.length){const hd=vEl('div','cp-sec');hd.append(vEl('span','cp-num','·'),vEl('h3','cp-sec-t','Sources'));out.push(hd,mmSourceList(c.sources));}
-    if(has)out.push(vEl('div','bh-gap'),bhButton('💬 Discuss it, book-club style','bhTalk',()=>openBookClub(b.id),true));
+    out.push(...bookExtras(b,map));
     return out;
   }
-  if(tab==='notes')return bookNotesKids(b,false);
-  // review
-  const cards=map?deckCards(map):[];
-  if(!cards.length)return [vEl('p','bh-empty','Review cards come from the book’s Companion or mind map. Make the map first.'),
-    bhButton('🧠 Make the mind map','bhOpenMap',openMap(),true)];
-  const st=deckDB[b.id]||{},today=localDateStr();
-  const seen=cards.filter(c=>st[c.key]),due=seen.filter(c=>st[c.key].due<=today),strong=seen.filter(c=>st[c.key].box>=3);
-  const stats=vEl('div','bh-stats');
-  for(const [n,l] of [[cards.length,'cards'],[seen.length,'started'],[strong.length,'well known'],[due.length,'due today']]){
-    const d=vEl('div','bh-stat');d.append(vEl('b',null,String(n)),vEl('span',null,l));stats.append(d);
+  if(tab==='notes'){
+    // Your final review comes first, then everything you saved while reading.
+    const edit=()=>{openBookEdit(b.id,'review');beEdit('review');if(_be)_be.once=true;}; // Done comes straight back here
+    return bookNotesKids(b,true,edit);
   }
-  const out=[stats,vEl('p','bh-note',seen.length<cards.length?'Each review brings in up to five new cards; the rest come back on a spaced schedule.':'Every card has been started; they come back on a spaced schedule.'),
-    bhButton(due.length?`🃏 Review ${plural(due.length,'card')} due`:'🃏 Review','bhReview',()=>startDeck([b.id],true),true)];
-  if(has&&map.companion)out.push(bhButton('💬 Discuss it, book-club style','bhTalk',()=>openBookClub(b.id)));
-  return out;
+  return [];
+}
+// The mind map, its review cards and the book club: a line each, for when wanted.
+function bookExtras(b,map){
+  const has=!!localStorage.getItem(SK.api),box=vEl('div','bx');
+  const line=(ico,t,sub,id,fn)=>{
+    const x=vEl('button','bx-line');x.type='button';x.id=id;x.addEventListener('click',fn);
+    const m=vEl('span','bx-t');m.append(vEl('b',null,t),vEl('small',null,sub));
+    x.append(vEl('span','bx-i',ico),m,vEl('span','bx-go','›'));box.append(x);
+  };
+  const cards=map?deckCards(map):[];
+  if(cards.length){
+    const st=deckDB[b.id]||{},today=localDateStr(),seen=cards.filter(c=>st[c.key]),due=seen.filter(c=>st[c.key].due<=today).length;
+    line('🃏','Review cards',due?`${due} due today`:seen.length?`${seen.length} of ${cards.length} started`:plural(cards.length,'card'),'bhReview',()=>startDeck([b.id],true));
+  }
+  if(has&&map&&map.companion)line('💬','Discuss it','Book-club style, with Claude','bhTalk',()=>openBookClub(b.id));
+  if(map)line('🧠','Mind map','People, themes and chronology','bhOpenMap',()=>openMindmap(b.id));
+  else if(has)line('🧠','Make a mind map','It also makes this book’s review cards','bhOpenMap',()=>openMindmap(b.id));
+  return box.children.length?[vEl('div','mm-s-lbl bx-lbl','MORE FROM THIS BOOK'),box]:[];
 }
 
 function showMindmapTimeline(){

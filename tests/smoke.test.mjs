@@ -2722,7 +2722,7 @@ test('the Breakdown is written on request from the book’s page, with no mind m
   await seedFinished(page);
   await stubClaudeScript(page, [textReply('```json\n' + JSON.stringify(BREAKDOWN) + '\n```'), { status: 529, body: { error: { message: 'Overloaded' } } }]);
   await page.evaluate(() => openBook('b1'));
-  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Map', 'Your notes', 'Review']);
+  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Your notes']);
   await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   await page.click('#bdCreate');
   await page.locator('#bookHome .bd-hook').waitFor();
@@ -3905,13 +3905,17 @@ test('Stats keeps last year’s months on screen after New Year, with arrows to 
     goals[y - 1] = 2; save(SK.books, books); showView('stats');
   }, y);
   await page.waitForSelector('#yearPast');
-  const rows = id => page.locator(`#${id} > div:nth-child(2) > div`).count();
+  assert.equal(await page.locator('#yearPast .yr-rows').count(), 0, 'folded to begin with, so this year leads');
+  await page.click('#yearPast .yr-fold');
+  const rows = id => page.locator(`#${id} .yr-rows > div`).count();
   assert.equal(await rows('yearNow'), new Date().getMonth() + 1, 'no empty months to come');
   assert.match(await page.textContent('#yearPast'), new RegExp(`${y - 1} Reading Year[^]*3\\/2 books[^]*JAN[^]*DEC[^]*ANY`));
   assert.equal(await rows('yearPast'), 13);
   assert.equal(await page.isDisabled('#yearPast [aria-label="Later year"]'), true);
   await page.click('#yearPast [aria-label="Earlier year"]');
   assert.match(await page.textContent('#yearPast h3'), new RegExp(String(y - 3)), 'skips a year with nothing in it');
+  await page.evaluate(() => { showView('library'); showView('stats'); });
+  assert.equal(await page.locator('#yearPast .yr-rows').count(), 1, 'stays as it was left');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -3947,6 +3951,34 @@ test('finishing a book refreshes Claude’s suggestions once, after the review, 
   await page.evaluate(async () => { saveBooks(books.find(b => b.id === 'G')); await refreshIdeas(); });
   assert.equal(await asked(), 2, 'editing another book finished that day asks nothing');
   assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Year in covers: one screen with every cover of the year, saved as a picture', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const y = new Date().getFullYear() - 1;
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await page.route('**/blocked-cover.png', r => r.fulfill({ contentType: 'image/png', body: png })); // no CORS header
+  await page.evaluate(y => {
+    const c = document.createElement('canvas'); c.width = 40; c.height = 60; const g = c.getContext('2d'); g.fillStyle = '#c00'; g.fillRect(0, 0, 40, 60);
+    books = Array.from({ length: 49 }, (_, i) => ({ id: 'p' + i, title: 'Book ' + i, author: 'X', status: 'read', lists: [], loans: [], addedAt: 1, updatedAt: 1, date: `${y}-${String(12 - i % 12).padStart(2, '0')}-05` }));
+    books.forEach(b => { coversDB[b.id] = c.toDataURL(); });
+    coversDB.p11 = 'https://covers.example.test/blocked-cover.png'; delete coversDB.p23;
+    save(SK.books, books); localStorage.setItem(YEAR_OPEN, '1'); showView('stats');
+  }, y);
+  await page.click('#yearCoversBtn');
+  await page.waitForFunction(() => !document.getElementById('ycSave').disabled, null, { timeout: 15000 });
+  assert.equal(await page.locator('.yc-c').count(), 49);
+  assert.equal(await page.locator('.yc-c').first().getAttribute('title'), 'Book 11', 'January first');
+  const fit = await page.evaluate(() => { const w = document.querySelector('.yc-wall').getBoundingClientRect(), c = [...document.querySelectorAll('.yc-c')].map(x => x.getBoundingClientRect());
+    return c.every(r => r.top >= w.top - 1 && r.bottom <= w.bottom + 1 && r.left >= w.left - 1 && r.right <= w.right + 1); });
+  assert.equal(fit, true, 'every cover fits on the screen');
+  assert.match(await page.textContent('.yc-say'), /^1 cover can’t be copied/, 'and it says so when a cover can’t go in the picture');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('#ycSave')]);
+  assert.equal(d.suggestedFilename(), `my-${y}-in-books.png`);
+  await page.click('.yc-x');
+  assert.equal(await page.locator('#yearCovers').count(), 0);
+  assert.deepEqual(errors.filter(e => !/CORS|ERR_FAILED/.test(e)), []);
   await ctx.close();
 });
 
@@ -4201,7 +4233,7 @@ test('“Your notes” says so when there’s nothing yet', async () => {
 
 // ── Book home ────────────────────────────────────────────────────────────
 
-test('a finished book opens its home page: a slim bar, and Report / Breakdown / Map / Your notes / Review tabs', async () => {
+test('a finished book opens its home page: a slim bar, and Report / Breakdown / Your notes tabs', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
   await seedFinished(page);
   await page.evaluate(raw => {
@@ -4217,29 +4249,34 @@ test('a finished book opens its home page: a slim bar, and Report / Breakdown / 
   assert.equal(await page.isVisible('#bookModal'), false);
   assert.match(await page.textContent('#bookHome .bh-bar'), /The House in the Cerulean Sea/, 'a slim bar carries the title');
   assert.equal(await page.locator('#bookHome .bh-head').count(), 0, 'the tall header is gone');
-  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Map', 'Your notes', 'Review']);
+  assert.deepEqual(await page.locator('#bookHome .bh-tab').allTextContents(), ['Report', 'Breakdown', 'Your notes']);
   assert.equal(await page.textContent('#bookHome .bh-tab.on'), 'Report', 'a book opens on its Report');
   const report = await page.textContent('#bookHome .bh-body');
   assert.match(report, /BOOK REPORT/);
   assert.match(report, /★★★★☆/);
   assert.match(report, /FINISHEDJun 20, 2026/);
   assert.match(report, /MY TAKELovely and kind\./, 'the review is "my take"');
-  await page.click('#bookHome .bh-tab:text-is("Map")');
-  assert.match(await page.textContent('#bookHome .bh-thesis'), /\S/);
   await page.click('#bookHome .bh-tab:text-is("Breakdown")');
   assert.equal(await page.isVisible('#bdCreate'), true, 'a Breakdown can be written');
   assert.match(await page.textContent('#bookHome .bh-body'), /THE EARLIER COMPANION[\s\S]*Central moments[\s\S]*Lucy’s records/, 'and the Companion it already has is still there');
   await page.click('#bookHome .bh-tab:text-is("Your notes")');
   assert.match(await page.textContent('#bookHome .bh-body'), /Lucy danced to another record/);
-  assert.doesNotMatch(await page.textContent('#bookHome .bh-body'), /YOUR REVIEW/, 'the review isn’t repeated');
-  await page.click('#bookHome .bh-tab:text-is("Review")');
-  assert.match(await page.textContent('#bookHome .bh-stats'), /2cards0started/);
+  assert.match(await page.textContent('#bookHome .bh-body'), /YOUR REVIEW★★★★☆Lovely and kind\./, 'the final review leads the notes');
+  await page.click('#ynEditReview');
+  await page.fill('#beReview', 'Lovely, kind, and funny.');
+  await page.click('#beDone');
+  await page.waitForFunction(() => !bookEditOpen());
+  assert.match(await page.textContent('#bookHome .yn-review'), /Lovely, kind, and funny\./, 'edited from the Notes tab');
+  await page.evaluate(() => { books[0].notes = ''; renderBookHome(); });
+  assert.equal(await page.isVisible('#ynAddReview'), true, 'with none written, it offers to');
+  // The map and its cards are two lines under the Breakdown.
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
+  assert.match(await page.textContent('#bhReview'), /2 cards/);
   await page.click('#bhReview');
   assert.equal(await page.isVisible('#deckSheet'), true);
   await page.evaluate(() => closeDeck());
   assert.equal(await page.isVisible('#bookHome'), true, 'back on the home page');
   // The map opens over it, and closing returns here.
-  await page.click('#bookHome .bh-tab:text-is("Map")');
   await page.click('#bhOpenMap');
   assert.equal(await page.isVisible('#mindmapView'), true);
   await page.evaluate(() => closeMindmap());
@@ -4409,7 +4446,7 @@ test('a note is edited from a book’s Notes tab, and the same button is in the 
   await seedFinished(page);
   await page.evaluate(([h, n]) => { journalDB = { b1: [{ ...h }, { ...n }] }; save(SK.journal, journalDB); openBook('b1'); }, [EDIT_HL, EDIT_NOTE]);
   await page.click('#bookHome .bh-tab:text-is("Your notes")');
-  assert.equal(await page.locator('#bookHome .bh-body .entry-edit').count(), 2, 'one on the highlight, one on the note');
+  assert.equal(await page.locator('#bookHome .yn-list .entry-edit').count(), 2, 'one on the highlight, one on the note');
   await page.locator('#bookHome .yn-entry .entry-edit').click();
   assert.match(await page.textContent('#entryEdit .ee-head'), /Edit note/);
   assert.equal(await page.locator('#eePage').count(), 0, 'a plain note has no page field');
@@ -5057,10 +5094,9 @@ test('a finished book with no map yet offers to make one from its home page', as
   const { ctx, page } = await openApp(browser, base);
   await seedFinished(page);
   await page.evaluate(() => { mindmapDB = {}; openBook('b1'); });
-  await page.click('#bookHome .bh-tab:text-is("Map")');
-  assert.match(await page.textContent('#bookHome .bh-body'), /No mind map yet/);
-  await page.click('#bookHome .bh-tab:text-is("Review")');
-  assert.match(await page.textContent('#bookHome .bh-body'), /Make the map first/);
+  await page.click('#bookHome .bh-tab:text-is("Breakdown")');
+  assert.match(await page.textContent('#bhOpenMap'), /Make a mind map/);
+  assert.equal(await page.locator('#bhReview').count(), 0, 'no cards without a map');
   await ctx.close();
 });
 
