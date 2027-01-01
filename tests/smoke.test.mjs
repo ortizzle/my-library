@@ -3896,6 +3896,60 @@ test('a Breakdown written ahead stays hidden while a book is being read, and arr
   await ctx.close();
 });
 
+test('Stats keeps last year’s months on screen after New Year, with arrows to the others', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const y = new Date().getFullYear();
+  await page.evaluate(y => {
+    const mk = (id, x) => ({ id, title: 'Book ' + id, author: 'X', status: 'read', lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('now', { date: `${y}-01-01` }), mk('a', { date: `${y - 1}-03-05` }), mk('b', { date: `${y - 1}-12-30` }), mk('any', { yearOnly: y - 1, date: '' }), mk('old', { date: `${y - 3}-07-01` })];
+    goals[y - 1] = 2; save(SK.books, books); showView('stats');
+  }, y);
+  await page.waitForSelector('#yearPast');
+  const rows = id => page.locator(`#${id} > div:nth-child(2) > div`).count();
+  assert.equal(await rows('yearNow'), new Date().getMonth() + 1, 'no empty months to come');
+  assert.match(await page.textContent('#yearPast'), new RegExp(`${y - 1} Reading Year[^]*3\\/2 books[^]*JAN[^]*DEC[^]*ANY`));
+  assert.equal(await rows('yearPast'), 13);
+  assert.equal(await page.isDisabled('#yearPast [aria-label="Later year"]'), true);
+  await page.click('#yearPast [aria-label="Earlier year"]');
+  assert.match(await page.textContent('#yearPast h3'), new RegExp(String(y - 3)), 'skips a year with nothing in it');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('finishing a book refreshes Claude’s suggestions once, after the review, and can be turned off', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const reply = id => textReply(JSON.stringify({ picks: [{ id, why: 'Because of Book G.', caution: '' }] }));
+  await page.evaluate(() => { localStorage.setItem(SK.api, 'sk-ant-test'); localStorage.setItem(SK.mmAuto, 'off'); });
+  await stubClaudeScript(page, [reply('S'), reply('U')]);
+  await page.evaluate(() => {
+    const mk = (id, x) => ({ id, title: 'Book ' + id, author: 'X', status: 'unread', lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = [mk('G', { status: 'reading', startDate: '2026-01-02' }), mk('H', { status: 'reading', startDate: '2026-01-02' }), mk('S'), mk('U'),
+      ...['R1', 'R2', 'R3'].map(i => mk(i, { status: 'read', rating: 5, date: '2025-01-01' }))];
+    save(SK.books, books); showView('log'); renderLogSession();
+  });
+  const asked = () => page.evaluate(() => window.__reqs.length);
+  await page.evaluate(() => refreshIdeas());
+  assert.equal(await asked(), 0, 'nothing finished lately');
+  // While the review is open it waits; then the rating is in the request.
+  await page.evaluate(async () => { markDone('G'); openFinalReview('G'); await refreshIdeas(); });
+  assert.equal(await asked(), 0);
+  await page.evaluate(async () => { closeBookEdit(); books.find(b => b.id === 'G').rating = 4; renderLogSession(); await refreshIdeas(); });
+  assert.match(await page.evaluate(() => window.__reqs[0].messages[0].content), /Book G — X — 4\/5/);
+  assert.match(await page.textContent('.next-ideas'), /updated after Book G[^]*Book S/);
+  await page.evaluate(() => refreshIdeas());
+  assert.equal(await asked(), 1, 'once per finish');
+  // Off means off.
+  await page.evaluate(async () => { localStorage.setItem(NEXT_AUTO, 'off'); markDone('H'); await refreshIdeas(); });
+  assert.equal(await asked(), 1);
+  // On, the finish alone sets it going.
+  await page.evaluate(() => { localStorage.setItem(NEXT_AUTO, 'on'); saveBooks(books.find(b => b.id === 'H')); });
+  await page.waitForFunction(() => window.__reqs.length === 2 && _nextPicks.after === 'H', null, { timeout: 15000 });
+  await page.evaluate(async () => { saveBooks(books.find(b => b.id === 'G')); await refreshIdeas(); });
+  assert.equal(await asked(), 2, 'editing another book finished that day asks nothing');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('What to read next explains itself without a key or enough history', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));

@@ -1016,6 +1016,7 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .ls-blank{width:34px;height:50px;border:1.5px dashed var(--parchment-dark);border-radius:3px}.ls-aa{display:grid;place-items:center;width:34px;height:50px;border-radius:3px;background:var(--parchment-mid);font:600 1rem 'Playfair Display',serif}
 .ls-t{display:grid;gap:.15rem;min-width:0;text-align:left}.ls-t b{font:600 1.05rem/1.25 'Playfair Display',serif;overflow-wrap:anywhere}
 .ls-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}.be-none .ls-sub{white-space:normal}.ls-n{font-size:1.05rem;color:var(--ink-light)}
+.yr-nav{display:flex;gap:.4rem;margin-left:.6rem}
 .next-up{margin:1.4rem 0;font-size:1rem;background:var(--cream);border:1px solid var(--parchment-dark);border-radius:var(--r-sm)}
 .next-up summary{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:.8rem 1rem;cursor:pointer;list-style:none}
 .next-up summary::-webkit-details-marker{display:none}
@@ -1394,6 +1395,7 @@ button.be-row::after{content:'›';font-size:1.4rem;color:#626b80}button.be-row:
     <label class="mm-auto"><input type="checkbox" id="mmAutoToggle"> 🧠 Make a mind map when I finish a book</label>
     <p class="hint" id="mmAutoStatus"></p>
     <label class="mm-auto"><input type="checkbox" id="cpAutoToggle"> 📖 Also write its Companion (about 10–20¢ a book)</label>
+    <label class="mm-auto"><input type="checkbox" id="nextAutoToggle"> ✦ Refresh Claude’s suggestions when I finish a book (a few cents)</label>
   </div>
   <div class="settings-card" id="usageCard">
     <h3>🧮 Claude Usage <span class="usage-sub">on this device</span></h3>
@@ -1828,7 +1830,7 @@ function save(k,v){
 // the other device's older copy.
 function saveBooks(...changed){
   const now=Date.now();
-  for(const b of changed)if(b&&typeof b==='object'){b.updatedAt=now;if(b.status==='read'&&!breakdownDB[b.id])shippedSoon();}
+  for(const b of changed)if(b&&typeof b==='object'){b.updatedAt=now;if(b.status==='read'){if(!breakdownDB[b.id])shippedSoon();ideasSoon();}}
   return save(SK.books,books);
 }
 
@@ -2430,6 +2432,7 @@ function renderView(n){
     document.getElementById('apiKeyInput').value=localStorage.getItem(SK.api)||'';
     document.getElementById('mmAutoToggle').checked=localStorage.getItem(SK.mmAuto)!=='off';
     document.getElementById('cpAutoToggle').checked=localStorage.getItem(SK.cpAuto)==='on';
+    document.getElementById('nextAutoToggle').checked=localStorage.getItem(NEXT_AUTO)!=='off';
     renderMindmapAutoStatus();
     renderStorageCheck();renderCopyReview();renderUsage();
     document.getElementById('gbKeyInput').value=localStorage.getItem(SK.gbkey)||'';
@@ -6042,7 +6045,7 @@ const USAGE_FEATURES=[
   ['requestBreakdown','Breakdowns'],['requestMindmap','Mind maps'],['requestCompanion','Companions'],['generateSummary','Book summaries'],
   ['claudeByIsbn','ISBN lookup'],['clubReply','Book club'],['defineWithClaude','Word definitions'],
   ['pronounceWithClaude','Pronunciation'],['transcribePassage','Passage photos'],['readPlayerShot','Audio player photos'],
-  ['generateQs','Discussion questions'],['openNextReads','What to read next'],['openConnections','Connections']];
+  ['generateQs','Discussion questions'],['refreshIdeas','Suggestions (automatic)'],['openNextReads','What to read next'],['openConnections','Connections']];
 function usageFeature(stack){
   const st=String(stack||'');
   for(const [fn,label] of USAGE_FEATURES)if(new RegExp('\\b'+fn+'\\b').test(st))return label;
@@ -6634,6 +6637,38 @@ function nextPicks(){
   if(!S||!Array.isArray(S.picks)||!(Date.now()-S.at<30*864e5))return _nextPicks=null;
   return S.picks.some(p=>books.some(b=>b.id===p.id&&(b.status==='unread'||b.status==='wishlist')))?S:null;
 }
+async function askNextPicks(P){
+  const ids=recentFinishes().map(b=>b.id),was=new Set(_nextPicks&&_nextPicks.seen||[]);
+  const {text}=await askClaude(nextReadPrompt(P),1500,{search:false});
+  const picks=normalizeNextPicks(parseMindmapReply(text),new Set(P.cand.map(b=>b.id)));
+  if(!picks.length)throw new Error('no usable picks came back');
+  _nextPicks={at:Date.now(),picks,seen:ids,after:ids.find(id=>!was.has(id))||(_nextPicks&&_nextPicks.after)||''};
+  localStorage.setItem(NEXT_PICKS,JSON.stringify(_nextPicks));refreshNextUp();
+}
+// Fresh picks after each finish, unasked (Settings can turn it off). It waits
+// until Undo is gone and the final review is closed, so the rating counts.
+// Once per finish; a failure is tried again when the app opens, three times at most.
+const NEXT_AUTO='trr_v1_next_auto',NEXT_TRIES='trr_v1_next_tries';
+function recentFinishes(){
+  const d=new Date();d.setDate(d.getDate()-6);const from=localDateStr(d),today=localDateStr();
+  return books.filter(b=>b.status==='read'&&b.itemType!=='article'&&!b.yearOnly&&b.date>=from&&b.date<=today)
+    .sort((a,b)=>b.date.localeCompare(a.date)||(b.updatedAt||0)-(a.updatedAt||0));
+}
+let _ideasTimer=0,_ideasBusy=false;
+function ideasSoon(ms=8000){clearTimeout(_ideasTimer);_ideasTimer=setTimeout(refreshIdeas,ms);}
+async function refreshIdeas(){
+  if(_ideasBusy||localStorage.getItem(NEXT_AUTO)==='off'||!localStorage.getItem(SK.api)||!navigator.onLine)return;
+  nextPicks();const seen=_nextPicks&&_nextPicks.seen||[],done=recentFinishes().find(b=>!seen.includes(b.id));
+  if(!done)return; // every recent finish is already in the picks
+  if(_be||document.getElementById('nextSheet')){ideasSoon();return;}
+  const P=nextReadPool(books);if(P.cand.length<2||P.read.length<3)return;
+  let tries={};try{tries=JSON.parse(localStorage.getItem(NEXT_TRIES))||{};}catch(e){}
+  const n=tries.id===done.id?+tries.n||0:0;if(n>=3)return;
+  localStorage.setItem(NEXT_TRIES,JSON.stringify({id:done.id,n:n+1}));
+  _ideasBusy=true;
+  try{await askNextPicks(P);}catch(e){console.warn('Suggestions not refreshed',e);}
+  finally{_ideasBusy=false;}
+}
 async function openNextReads(again=false){
   const old=document.getElementById('nextSheet');if(old)old.remove();
   const wrap=vEl('div','sheet-backdrop');wrap.id='nextSheet';wrap.style.zIndex='8600';
@@ -6652,10 +6687,7 @@ async function openNextReads(again=false){
   if(again||!nextPicks()){
     say(`Thinking about ${plural(P.cand.length,'book')} on your shelf and wishlist…`);
     try{
-      const {text}=await askClaude(nextReadPrompt(P),1500,{search:false});
-      const picks=normalizeNextPicks(parseMindmapReply(text),new Set(P.cand.map(b=>b.id)));
-      if(!picks.length)throw new Error('no usable picks came back');
-      _nextPicks={at:Date.now(),picks};localStorage.setItem(NEXT_PICKS,JSON.stringify(_nextPicks));refreshNextUp();
+      await askNextPicks(P);
     }catch(e){if(wrap.isConnected)say(`Couldn’t get suggestions (${e.message}). Try again in a moment.`);return;}
   }
   if(!wrap.isConnected)return;
@@ -6824,20 +6856,37 @@ function initLists(){
   $('listSearch').addEventListener('input',()=>{_list.q=$('listSearch').value;renderList();});
 }
 
+// This year so far, then a whole earlier year below it (last year to begin
+// with, arrows for the others), so January doesn't take the old one away.
+let _pastYear=0;
+function pastYears(){
+  const now=new Date().getFullYear();
+  return [...new Set(books.filter(b=>b.status==='read').map(b=>+(b.yearOnly||String(b.date||'').slice(0,4))))].filter(y=>y>1900&&y<now).sort((a,b)=>a-b);
+}
+function shiftPastYear(step){
+  const ys=pastYears(),y=ys[ys.indexOf(_pastYear)+step];
+  if(y){_pastYear=y;renderYear();}
+}
 function renderYear(){
-  const now=new Date();
-  const thisYear=now.getFullYear();
-  const currentMonth=now.getMonth();
+  const thisYear=new Date().getFullYear(),ys=pastYears(),now=yearCard(thisYear);
+  if(!ys.includes(_pastYear))_pastYear=ys[ys.length-1]||0;
+  document.getElementById('yearGrid').innerHTML=buildGoalCard(thisYear,now.n)+now.html+(_pastYear?yearCard(_pastYear,ys).html:'');
+}
+function yearCard(thisYear,ys){
+  const now=new Date(),past=thisYear<now.getFullYear();
+  const currentMonth=past?12:now.getMonth();
   const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const monthBuckets=monthNames.map((name,mi)=>{
     const key=`${thisYear}-${String(mi+1).padStart(2,'0')}`;
     const bks=books.filter(b=>b.status==='read'&&b.date&&b.date.startsWith(key));
     return {name,key,mi,bks};
   });
+  // Finished that year, month unknown: still part of the year.
+  const loose=past?books.filter(b=>b.status==='read'&&+b.yearOnly===thisYear&&!monthBuckets.some(m=>m.bks.includes(b))):[];
+  if(loose.length)monthBuckets.push({name:'Any',mi:-1,bks:loose});
   const totalReadThisYear=monthBuckets.reduce((n,m)=>n+m.bks.length,0);
-  const yearRows=monthBuckets.map(({name,mi,bks})=>{
+  const yearRows=monthBuckets.filter(m=>m.mi<=currentMonth).map(({name,mi,bks})=>{
     const isCurrent=mi===currentMonth;
-    const isFuture=mi>currentMonth;
     const monthLabel=name.slice(0,3).toUpperCase();
     // Show every book for the month. The row already wraps, and ~10 covers fit
     // per line at this size, so a cap of 3 was hiding books for no reason.
@@ -6849,7 +6898,7 @@ function renderYear(){
         :`<div onclick="openBook('${b.id}')" title="${t}" style="width:32px;height:46px;border-radius:3px;background:var(--parchment-dark);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.84rem">📗</div>`;
     }).join('');
 
-    return `<div style="display:flex;align-items:flex-start;gap:.75rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);${isFuture?'opacity:.4':''}">
+    return `<div style="display:flex;align-items:flex-start;gap:.75rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);">
       <div style="width:36px;flex-shrink:0;text-align:center">
         <div style="font-family:'IM Fell English SC',serif;font-size:.74rem;letter-spacing:.07em;color:${isCurrent?'var(--sage)':'var(--ink-faint)'};font-weight:${isCurrent?'600':'400'}">${monthLabel}</div>
         <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:${bks.length?'var(--burgundy)':'var(--parchment-dark)'};line-height:1.1">${bks.length||''}</div>
@@ -6857,21 +6906,23 @@ function renderYear(){
       <div style="flex:1;min-width:0">
         ${bks.length
           ?`<div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">${bookPreviews}</div>`
-          :`<div style="font-size:.82rem;color:var(--ink-faint);font-style:italic;padding-top:.3rem">${isFuture?'—':'Nothing logged yet'}</div>`
+          :`<div style="font-size:.82rem;color:var(--ink-faint);font-style:italic;padding-top:.3rem">${past?'—':'Nothing logged yet'}</div>`
         }
       </div>
       ${isCurrent?`<div style="font-family:'IM Fell English SC',serif;font-size:.71rem;letter-spacing:.07em;color:var(--sage);padding-top:.3rem;flex-shrink:0">NOW</div>`:''}
     </div>`;
   }).join('');
-  const goalCard=buildGoalCard(thisYear,totalReadThisYear);
-  const yearCard=`<div class="list-card" style="grid-column:1/-1">
+  const at=ys?ys.indexOf(thisYear):-1,goal=past?+goals[thisYear]||0:0;
+  const count=`${totalReadThisYear}${goal?`/${goal}`:''} book${(goal||totalReadThisYear)!==1?'s':''}`;
+  const nav=(step,ch,label,off)=>`<button type="button" class="mcal-nav" onclick="shiftPastYear(${step})" aria-label="${label}" ${off?'disabled':''}>${ch}</button>`;
+  const arrows=ys&&ys.length>1?`<span class="yr-nav">${nav(-1,'‹','Earlier year',at<=0)}${nav(1,'›','Later year',at>=ys.length-1)}</span>`:'';
+  return {n:totalReadThisYear,html:`<div class="list-card" id="${past?'yearPast':'yearNow'}" style="grid-column:1/-1">
     <div class="list-card-head lh-month" style="cursor:default">
       <h3>📅 ${thisYear} Reading Year</h3>
-      <span class="list-count">${totalReadThisYear} book${totalReadThisYear!==1?'s':''}</span>
+      <span class="list-count" style="white-space:nowrap">${count}</span>${arrows}
     </div>
     <div>${yearRows}</div>
-  </div>`;
-  document.getElementById('yearGrid').innerHTML=goalCard+yearCard;
+  </div>`};
 }
 
 function buildGoalCard(year,read){
@@ -7465,7 +7516,8 @@ function nextUpCard(reading){
     if(len)li.querySelector('.ls-t').append(vEl('span','ls-x',plural(len,'page')));
     return li;
   }));
-  if(ideas.length)group('next-ideas','✦ Suggested by Claude','From your unread books, going by your ratings.',ideas.map(({b,why})=>{
+  const fresh=_nextPicks&&books.find(b=>b.id===_nextPicks.after);
+  if(ideas.length)group('next-ideas','✦ Suggested by Claude',fresh?`From your unread books, updated after ${ddShort(fresh.title)}.`:'From your unread books, going by your ratings.',ideas.map(({b,why})=>{
     const li=listRow(b,'tbr',true),add=li.querySelector('.be-add');
     li.querySelector('.ls-t').append(vEl('span','ls-x next-because',why));
     add.textContent='＋ TBR';add.setAttribute('aria-label',`Add to your TBR: ${b.title}`);add.addEventListener('click',refreshNextUp);
@@ -8275,7 +8327,7 @@ async function clearAll(){
     }
   }
   Object.values(SK).forEach(k=>localStorage.removeItem(k));
-  localStorage.removeItem(NEXT_HIDE);localStorage.removeItem(NEXT_PICKS);_nextPicks=null;
+  localStorage.removeItem(NEXT_HIDE);localStorage.removeItem(NEXT_PICKS);localStorage.removeItem(NEXT_TRIES);_nextPicks=null;
   if(connected&&!wipeRemote){
     [GIST_TOKEN_KEY,GIST_ID_KEY,GIST_SYNC_KEY].forEach(k=>localStorage.removeItem(k));
   }
@@ -8845,6 +8897,7 @@ function initMindmaps(){
   $('linksBtn').addEventListener('click',()=>openConnections());
   $('mmReviewBtn').addEventListener('click',()=>{if(_mm)startDeck([_mm.bookId],true);});
   $('mmNotesBtn').addEventListener('click',()=>showMindmapNotes());
+  $('nextAutoToggle').addEventListener('change',e=>localStorage.setItem(NEXT_AUTO,e.target.checked?'on':'off'));
   $('cpAutoToggle').addEventListener('change',e=>{localStorage.setItem(SK.cpAuto,e.target.checked?'on':'off');if(e.target.checked)toast('Finished books will get a Companion with their map','ok');});
 }
 
@@ -10982,7 +11035,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
   initDrive();
   scheduleMindmaps(20000); // after the first sync has had time to land
   scheduleCoverFill();
-  loadShippedBreakdowns();
+  loadShippedBreakdowns();ideasSoon();
   if(localStorage.getItem(GIST_TOKEN_KEY)&&localStorage.getItem(GIST_ID_KEY)){
     setGistDot('pushing');
     await gistPull();
