@@ -1828,7 +1828,7 @@ function save(k,v){
 // the other device's older copy.
 function saveBooks(...changed){
   const now=Date.now();
-  for(const b of changed)if(b&&typeof b==='object')b.updatedAt=now;
+  for(const b of changed)if(b&&typeof b==='object'){b.updatedAt=now;if(b.status==='read'&&!breakdownDB[b.id])shippedSoon();}
   return save(SK.books,books);
 }
 
@@ -9876,6 +9876,10 @@ function takeShippedBreakdowns(items,list,db){
   }
   return added;
 }
+// Breakdowns for books in progress ship early and wait here unseen. Look again
+// after a finish, once its Undo is gone, so a slip of the finger spoils nothing.
+let _bdSoon=0;
+function shippedSoon(){clearTimeout(_bdSoon);_bdSoon=setTimeout(loadShippedBreakdowns,6000);}
 async function loadShippedBreakdowns(){
   try{
     const res=await fetch('breakdowns.json',{cache:'no-cache'});

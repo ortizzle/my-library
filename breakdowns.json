@@ -3411,6 +3411,882 @@
      }
     ]
    }
+  },
+  {
+   "title": "What Made Maddy Run",
+   "author": "Kate Fagan",
+   "at": 1798785947906,
+   "bd": {
+    "kind": "nonfiction",
+    "hook": "The title promises an answer, but I think the book is really about the distance between how someone looks and how she is, and about how many kind people can stand close to that distance without seeing it.",
+    "intro": [
+     "Madison Holleran was 19, a runner at the University of Pennsylvania, when she died by suicide in January 2014. She was talented, well liked and loved by her family, and her Instagram looked like a happy life. Kate Fagan first wrote about her for espnW in a piece called “Split Image”, and this book grew out of it.",
+     "It would be easy to read it as a mystery with a solution at the end. I don't think it is one, and I don't think Fagan believes it is either. She keeps circling the question because it can't be closed, and she is honest that there is no single reason."
+    ],
+    "turns": [
+     {
+      "title": "The girl everyone saw",
+      "text": "Maddy arrives at Penn as a star: a gifted high school athlete, a strong student and a popular friend. Everything about her life so far says she'll be fine."
+     },
+     {
+      "title": "College doesn't fit",
+      "text": "In her first semester the things that used to hold her up stop working. Running becomes a job, the work is harder, and she starts to withdraw."
+     },
+     {
+      "title": "Telling people, partly",
+      "text": "She lets some people know she is unhappy. But what she says is smaller than what she feels, and her friends and family are left reading hints."
+     },
+     {
+      "title": "To quit or not to quit",
+      "text": "She goes back and forth about leaving the team and raises it with her coach. Quitting looks like relief and also like failure."
+     },
+     {
+      "title": "The picture stays perfect",
+      "text": "Online, nothing changes. She keeps posting attractive, filtered photographs while privately comparing herself with everyone else's."
+     },
+     {
+      "title": "January",
+      "text": "She goes back for the spring semester, and her father, Jim, remembers her holding on to him a little longer than usual. Shortly afterwards she dies, having bought gifts for her family that day."
+     },
+     {
+      "title": "Fagan's own thread",
+      "text": "Alongside Maddy's story, Fagan tells her own, as a college athlete who knew what it was to want to stop and be ashamed of wanting it."
+     },
+     {
+      "title": "No single answer",
+      "text": "The book ends without a cause. What it offers is a clearer picture of the pressures around her, and a plea for talking sooner and more plainly."
+     }
+    ],
+    "sections": [
+     {
+      "title": "The split image",
+      "paras": [
+       "The idea that made the original article travel so far is a simple one. Maddy's Instagram showed one person and her messages showed another. Fagan puts them side by side, and the gap is the most upsetting thing in the book.",
+       "What I like is that she doesn't treat the pictures as lies. Most of us post the good parts. The harm is in what happens next: we know our own photographs are edited, and we still believe everyone else's. Maddy seems to have looked at her friends' feeds and concluded that she was the only one struggling."
+      ],
+      "pull": "We know our own pictures are edited, and we still believe everyone else's."
+     },
+     {
+      "title": "Why quitting felt impossible",
+      "paras": [
+       "To someone outside sport, the answer seems obvious: if running is making you miserable, stop. The best part of the book explains why it wasn't obvious to her, and Fagan can explain it because she has been there."
+      ],
+      "points": [
+       {
+        "label": "Identity",
+        "text": "She had been an athlete for most of her life. Giving up the team meant working out who she was without it."
+       },
+       {
+        "label": "Training",
+        "text": "Athletes are taught that wanting to stop is the weakness you push through. That is useful in a race and dangerous everywhere else."
+       },
+       {
+        "label": "Everyone's hopes",
+        "text": "Being recruited by an Ivy League school was an achievement shared by a lot of people. Walking away could feel like letting all of them down."
+       }
+      ]
+     },
+     {
+      "title": "Should Fagan be in this book?",
+      "paras": [
+       "This is the point readers argue about most. Fagan gives a good deal of space to her own years as a college athlete, and plenty of reviewers wanted less of her and more of Maddy.",
+       "I understand the complaint, but I come down on her side, just. Maddy can't tell us what it was like from the inside, and a book that pretended to know would be worse. By using her own experience, Fagan marks it as hers. The cost is that Maddy sometimes slips out of view in her own story."
+      ]
+     },
+     {
+      "title": "The people who loved her",
+      "paras": [
+       "What stays with me is that nobody here is a villain. Her parents noticed a change. Her friends were in touch. She had talked about leaving the team. The help was nearby, and it still didn't reach her.",
+       "I don't read that as blame, and I don't think the book means it as blame. I read it as a warning about how well a capable person can hide, and how easy it is to accept “I'm okay” from someone who has always been okay before."
+      ],
+      "pull": "Help was nearby, and it still didn't reach her."
+     },
+     {
+      "title": "What the title means",
+      "paras": [
+       "It works two ways. It asks what drove her as an athlete, and it asks what she was running from. One reviewer's complaint is that the book never fully answers its own title.",
+       "I think that's true, and I think it's right. A neat answer would be a comfort to us and unfair to her."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Maddy",
+      "role": "a Penn runner who died at 19"
+     },
+     {
+      "name": "Kate Fagan",
+      "role": "the author, and a former college athlete"
+     },
+     {
+      "name": "Jim Holleran",
+      "role": "Maddy's father"
+     },
+     {
+      "name": "Her friends",
+      "role": "who saw part of it, by text"
+     },
+     {
+      "name": "The team",
+      "role": "the thing she couldn't leave"
+     },
+     {
+      "name": "Instagram",
+      "role": "the version of her life on show"
+     }
+    ],
+    "links": [
+     {
+      "a": "Maddy",
+      "b": "Jim Holleran",
+      "text": "Close, and still hard to tell"
+     },
+     {
+      "a": "Maddy",
+      "b": "Her friends",
+      "text": "Hints in place of the whole truth"
+     },
+     {
+      "a": "Maddy",
+      "b": "The team",
+      "text": "An identity that became a burden"
+     },
+     {
+      "a": "Maddy",
+      "b": "Instagram",
+      "text": "A happy life, carefully chosen"
+     },
+     {
+      "a": "Kate Fagan",
+      "b": "Maddy",
+      "text": "Recognition, and its limits"
+     },
+     {
+      "a": "Kate Fagan",
+      "b": "The team",
+      "text": "She knew the fear of quitting too"
+     },
+     {
+      "a": "Her friends",
+      "b": "Instagram",
+      "text": "Everyone comparing, nobody saying so"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Image and reality",
+      "text": "The filtered photographs and the private messages tell different stories. The book asks what it does to a person to look after both."
+     },
+     {
+      "title": "Perfection as pressure",
+      "text": "Maddy had rarely failed at anything visible. That left her with little practice at struggling, and the idea that struggling meant something was wrong with her."
+     },
+     {
+      "title": "The culture of toughness",
+      "text": "Sport praises pushing through pain. Fagan shows how that lesson can stop athletes from noticing, or saying, that they are in trouble."
+     },
+     {
+      "title": "How we talk about suicide",
+      "text": "The book tries to be frank without being sensational, and it refuses a single cause. That restraint is part of its argument."
+     }
+    ],
+    "praised": [
+     "Its care with Maddy and her family, which reviewers often describe as respectful and unsensational.",
+     "Fagan's understanding of college sport; the CU Independent's review called her the right person to tell the story.",
+     "It opens conversations about mental health, especially for students and athletes."
+    ],
+    "criticized": [
+     "Many readers feel Fagan's own story takes up too much of the book.",
+     "Some wanted a fuller picture of Maddy herself, or felt parts rested on guesswork.",
+     "One reviewer argued that it never fully answers the question in its title."
+    ],
+    "questions": [
+     {
+      "q": "Does Fagan's own story belong in the book?",
+      "deeper": "Her experience explains the fear of quitting better than any expert could. It also takes up room in a book about someone who can't speak for herself. I lean towards yes, with a wish that there were less of it.",
+      "options": [
+       {
+        "label": "Yes. It's how we understand Maddy",
+        "holds": "Fagan knows what it is to be a college athlete who wants to stop. Being open about that is more honest than claiming to know what Maddy thought.",
+        "hard": "Having a similar experience isn't the same as having the same one, and the book can blur the two."
+       },
+       {
+        "label": "No. It takes the focus off Maddy",
+        "holds": "Readers came for Maddy's life, and at times she disappears from it. Her friends and family could have filled that space.",
+        "hard": "There may have been limits to what could be known or shared, and padding it out would be worse."
+       },
+       {
+        "label": "Yes, but there's too much of it",
+        "holds": "The parallel is useful when it explains something, above all about quitting. It's weaker when it becomes a second memoir.",
+        "hard": "It's hard to say where the line falls, since each part may help a different reader."
+       }
+      ]
+     },
+     {
+      "q": "How much should we blame social media?",
+      "deeper": "The contrast between the feed and the messages is the book's strongest image. But the pressure on Maddy came from sport, school and her own standards too. I lean towards social media making things worse rather than being the cause.",
+      "options": [
+       {
+        "label": "A lot. It hid her and hurt her",
+        "holds": "It gave her a place to look fine, so others believed it. It also surrounded her with other people who looked fine, so she felt alone.",
+        "hard": "Many people live with the same apps without coming to this kind of harm."
+       },
+       {
+        "label": "Not much. It's the easy target",
+        "holds": "Perfectionism, a hard move to college and the strain of her sport would all have been there without a phone. Illness isn't caused by an app.",
+        "hard": "It overlooks how effectively the pictures reassured the people who might have worried."
+       },
+       {
+        "label": "It made everything else worse",
+        "holds": "The pressures were real and older than Instagram. What it added was constant comparison and a convincing disguise.",
+        "hard": "“It made it worse” is hard to prove and easy to agree with."
+       }
+      ]
+     },
+     {
+      "q": "Is it right that the book gives no clear answer?",
+      "deeper": "Some readers finish it frustrated. I think the lack of an answer is the honest part, because suicide rarely has one cause and saying otherwise can do harm. The fair criticism is that the title sets up a promise.",
+      "options": [
+       {
+        "label": "Yes. Anything else would be false",
+        "holds": "No one can know what she was thinking. Fagan shows the pressures and lets them stand, without turning them into a formula.",
+        "hard": "A reader looking for how to help someone may want more than uncertainty."
+       },
+       {
+        "label": "No. It should have pushed further",
+        "holds": "The title asks a direct question. More from doctors, or from the people closest to her, might have brought us nearer to an answer.",
+        "hard": "Pushing further could have meant speculating about a real person whose family is still grieving."
+       },
+       {
+        "label": "It answers a different question",
+        "holds": "It may not tell us why she died, but it shows how someone can suffer in plain sight. That is the more useful thing to know.",
+        "hard": "It can feel like a way of excusing the book for not doing what it set out to do."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "I think this is a book about noticing. Maddy was surrounded by people who cared, and she managed to look well enough that the worry never quite became alarm.",
+     "It isn't a perfect book. It wanders, and there is sometimes more of Fagan than I wanted. But it treats a real young woman with care, and it refuses to turn her into a lesson with a tidy ending.",
+     "What stays with me is how ordinary the advice turns out to be. Ask again. Don't take the picture for the person. And if it's you who is struggling, tell someone the full size of it. In the US, calling or texting 988 reaches someone at any hour."
+    ],
+    "sources": [
+     {
+      "url": "https://www.espn.com/espn/feature/story/_/id/12833146/instagram-account-university-pennsylvania-runner-showed-only-part-story",
+      "title": "ESPN: Split Image, by Kate Fagan"
+     },
+     {
+      "url": "https://www.supersummary.com/what-made-maddy-run/summary/",
+      "title": "SuperSummary: What Made Maddy Run"
+     },
+     {
+      "url": "https://www.cuindependent.com/2017/10/28/review-made-maddy-run-kate-fagan/",
+      "title": "CU Independent review"
+     },
+     {
+      "url": "https://historynerdsunited.com/2020/04/what-made-maddy-run-by-kate-fagan-book-review/",
+      "title": "History Nerds United review"
+     },
+     {
+      "url": "https://www.womensrunning.com/culture/what-made-maddy-run-suicide/",
+      "title": "Women's Running"
+     },
+     {
+      "url": "https://www.goodreads.com/en/book/show/33296283-what-made-maddy-run",
+      "title": "Goodreads reader reviews"
+     }
+    ]
+   }
+  },
+  {
+   "title": "The Four Heavens",
+   "author": "David Stuart",
+   "at": 1798785947906,
+   "bd": {
+    "kind": "nonfiction",
+    "hook": "I read this as an argument against the word “collapse”: David Stuart wants the Maya to stop being a mystery that vanished and become what their own writing says they were, people with a long, messy, recorded history.",
+    "intro": [
+     "Most of us meet the Maya as a riddle. There are pyramids in the jungle, a strange calendar and a sudden end. Stuart has spent his career helping to read Maya writing, and his book starts from the fact that the riddle can now, in large part, be read.",
+     "That changes what kind of story it is. Once there are names, dates, wars and family ties, this stops being archaeology about a lost people and becomes history about particular ones. I think that shift is the real subject of the book. I could find less about its individual chapters than about its argument, so this Breakdown stays with the argument."
+    ],
+    "turns": [
+     {
+      "title": "Start with the writing",
+      "text": "Stuart builds his account on Maya texts, the oldest indigenous writing of the Americas, together with recent archaeology. The Maya get to be witnesses to their own past."
+     },
+     {
+      "title": "A settled world appears",
+      "text": "Permanent settlements spread through the rainforest and give rise to monumental building and cities, well before the period most people picture."
+     },
+     {
+      "title": "The Classic age",
+      "text": "From around the middle of the second century CE, royal dynasties take hold. Much of the book follows their births, marriages, wars and monuments."
+     },
+     {
+      "title": "Newcomers",
+      "text": "Chapters on dynasties, arrivals and expansions show a world that was connected and contested, not sealed off in the jungle."
+     },
+     {
+      "title": "Two great houses",
+      "text": "The rivalry between the Kanul and Mutul dynasties pulls surrounding kingdoms into its orbit. In 695, Jasaw Chan K'awiil of Tikal wins a famous victory over Kanul."
+     },
+     {
+      "title": "The Great Rupture",
+      "text": "In the ninth century the royal political order breaks apart in many places. Stuart suggests that the long rivalry may have helped to set this up."
+     },
+     {
+      "title": "Abandonments and revivals",
+      "text": "People leave, and people also begin again. The story carries on past the point where popular versions stop."
+     },
+     {
+      "title": "Rises and falls, plural",
+      "text": "The conclusion is in the last chapter's title. There was no single rise and fall, but a series of them across nearly three thousand years."
+     }
+    ],
+    "sections": [
+     {
+      "title": "Why “collapse” is the wrong word",
+      "paras": [
+       "The popular story is that the Maya rose, peaked and disappeared. Stuart's answer is that this happened many times, in different places, and that it was usually a political order that ended, not a people.",
+       "I find this the most persuasive part of the book. “Collapse” makes the ending the most interesting thing about the Maya. If you count births as well as deaths, the ninth century is a terrible break in a long story, and not its last page."
+      ],
+      "pull": "It was usually a political order that ended, not a people."
+     },
+     {
+      "title": "What the title means",
+      "paras": [
+       "The four heavens are the four sides of the sky in Maya thought, tied to the movement of the sun."
+      ],
+      "points": [
+       {
+        "label": "A map",
+        "text": "The four directions organise the world, and the book uses them too: its central chapters are called East, West, South and North."
+       },
+       {
+        "label": "A politics",
+        "text": "Reviewers note that the scheme also shaped how kingdoms understood their place among each other. Geography and power were part of the same picture."
+       },
+       {
+        "label": "A point of view",
+        "text": "Arranging the book this way is a quiet statement. It asks us to see the Maya world on its own terms before fitting it into ours."
+       }
+      ]
+     },
+     {
+      "title": "Reading changes everything",
+      "paras": [
+       "It's hard to overstate what decipherment did. Before it, scholars had buildings and guesses. Now they have a king's name, the date of his victory and the title he claimed. Stuart was one of the people who made that possible, and the book carries the authority of someone working from the source.",
+       "There is a catch, and I think it's the most useful question to take away. Royal inscriptions were commissioned by royals. They tell us what rulers wanted remembered. A history built on them will naturally be a history of the people at the top."
+      ],
+      "pull": "Inscriptions tell us what rulers wanted remembered."
+     },
+     {
+      "title": "The rivalry at the centre",
+      "paras": [
+       "If the book has a plot, it's the contest between the Kanul and Mutul houses. Smaller kingdoms were drawn to one side or the other, and local quarrels became part of something larger.",
+       "What interests me is the suggestion that the rivalry helped cause the later breakdown. It would mean the Classic world wasn't simply struck from outside. It had spent generations wearing itself down. Stuart puts this forward as a possibility, and I think that's how it should be held."
+      ]
+     },
+     {
+      "title": "Where it leaves gaps",
+      "paras": [
+       "The American Scholar's review is the one to read beside this book. It calls the book dry, says the narrative lacks drive, and points out how little there is on the economy and everyday cultural life for something subtitled “a new history”.",
+       "I think that's a fair hit, and it follows from the method. The stones talk about kings. The farmers, traders and builders who kept those kings fed have left much less writing behind."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "David Stuart",
+      "role": "the author, a leading reader of Maya glyphs"
+     },
+     {
+      "name": "Kanul",
+      "role": "the dynasty at the head of one alliance"
+     },
+     {
+      "name": "Mutul",
+      "role": "the royal house of Tikal"
+     },
+     {
+      "name": "Jasaw Chan K'awiil",
+      "role": "the Tikal king who beat Kanul in 695"
+     },
+     {
+      "name": "The inscriptions",
+      "role": "the Maya's own written record"
+     },
+     {
+      "name": "The Great Rupture",
+      "role": "the ninth-century break in royal rule"
+     },
+     {
+      "name": "The four heavens",
+      "role": "the four-sided Maya sky"
+     }
+    ],
+    "links": [
+     {
+      "a": "David Stuart",
+      "b": "The inscriptions",
+      "text": "A career spent learning to read them"
+     },
+     {
+      "a": "Kanul",
+      "b": "Mutul",
+      "text": "The rivalry that shapes the age"
+     },
+     {
+      "a": "Jasaw Chan K'awiil",
+      "b": "Mutul",
+      "text": "He restores his house's standing"
+     },
+     {
+      "a": "Jasaw Chan K'awiil",
+      "b": "Kanul",
+      "text": "His victory in 695"
+     },
+     {
+      "a": "The inscriptions",
+      "b": "Jasaw Chan K'awiil",
+      "text": "Why we know his name and date"
+     },
+     {
+      "a": "Kanul",
+      "b": "The Great Rupture",
+      "text": "The rivalry may have set it up"
+     },
+     {
+      "a": "Mutul",
+      "b": "The Great Rupture",
+      "text": "Great houses lose their hold"
+     },
+     {
+      "a": "The four heavens",
+      "b": "The inscriptions",
+      "text": "A worldview written into the record"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Cycles, not a single fall",
+      "text": "The book replaces one dramatic collapse with many births and endings. It makes the Maya past look more like everybody else's history."
+     },
+     {
+      "title": "Who gets to tell it",
+      "text": "For centuries outsiders explained the Maya. Reading their texts lets Maya voices back in, even if they are mostly royal ones."
+     },
+     {
+      "title": "Power and rivalry",
+      "text": "Alliances and grudges between dynasties shaped whole regions. The book treats Maya politics as real politics, and not as ritual and mystery."
+     },
+     {
+      "title": "Space and meaning",
+      "text": "The four sides of the sky are a map, a belief and a way of ordering kingdoms. The book's own structure follows them."
+     }
+    ],
+    "praised": [
+     "Its scope: the Wall Street Journal's critic called it a superb, sprawling account of Maya civilization.",
+     "It fills a gap. The Latin American Review of Books notes that no general history of the Maya for the public had appeared in over two decades.",
+     "Its grounding in the texts themselves, with many illustrations by Stuart, which the Forbes review admired."
+    ],
+    "criticized": [
+     "The American Scholar found it dry and short of narrative drive.",
+     "The same review said it gives little attention to the economy and cultural life.",
+     "Some readers struggled to keep the many names and dates straight."
+    ],
+    "questions": [
+     {
+      "q": "Is “collapse” ever the right word for the ninth century?",
+      "deeper": "Stuart prefers many births and collapses to a single fall, and the evidence of later revivals supports him. But cities did empty and royal histories were cut off. I lean towards his view, as long as it doesn't make the break sound gentle.",
+      "options": [
+       {
+        "label": "No. It misleads more than it explains",
+        "holds": "The word suggests that a people vanished, which is wrong. What ended was a system of royal rule in particular places.",
+        "hard": "For those who lived through it, an empty city may well have felt like the end of the world."
+       },
+       {
+        "label": "Yes. Something enormous did end",
+        "holds": "Dynasties that had ruled for centuries disappeared and great centres were left. Avoiding the word risks playing that down.",
+        "hard": "It brings back the old picture of a mystery people, which the book works hard to undo."
+       },
+       {
+        "label": "Only in the plural",
+        "holds": "Stuart's own phrase keeps the word but multiplies it. It allows for real endings without making any of them final.",
+        "hard": "“Many collapses” can sound like a way of having it both ways."
+       }
+      ]
+     },
+     {
+      "q": "Can royal inscriptions give us a true history?",
+      "deeper": "They offer names, dates and events that nothing else can. They were also made to glorify the people who paid for them. I lean towards yes, if they're read as evidence of what rulers claimed and checked against what's in the ground.",
+      "options": [
+       {
+        "label": "Yes. They're the best evidence there is",
+        "holds": "They were written at the time, by the Maya, in their own words. Every other kind of evidence has to be interpreted from outside.",
+        "hard": "Being contemporary doesn't make a victory monument honest."
+       },
+       {
+        "label": "No. It's propaganda in stone",
+        "holds": "Kings recorded triumphs more readily than disasters. Most of the population hardly appears at all.",
+        "hard": "Rivals recorded events too, so claims can sometimes be compared."
+       },
+       {
+        "label": "Yes, for some questions",
+        "holds": "They're strong on who ruled, who fought and when. They're weak on how most people lived, and that needs other evidence.",
+        "hard": "It concedes that “a new history of the Maya” is mostly a history of their rulers."
+       }
+      ]
+     },
+     {
+      "q": "Is the book too much about kings?",
+      "deeper": "The criticism is that it covers the elite and leaves out the economy and ordinary life. The defence is that this is what the writing records, and the writing is what's new. I lean towards it being a fair trade that the subtitle should have admitted.",
+      "options": [
+       {
+        "label": "Yes. Most of the Maya are missing",
+        "holds": "A general history ought to explain how people ate, worked and traded. Dynasties sat on top of all of that.",
+        "hard": "Stuart's expertise is the texts, and another book might do that job better."
+       },
+       {
+        "label": "No. It does what it's best at",
+        "holds": "The royal history is exactly what couldn't be told until recently. Telling it properly is a full book's work.",
+        "hard": "A reader who wants to know the Maya, and not only their rulers, may feel short-changed."
+       },
+       {
+        "label": "The subject is right, the label is wrong",
+        "holds": "As a political history it's an achievement. Calling it a new history of the ancient Maya promises something wider.",
+        "hard": "Titles are often broader than books, and that may be a small complaint to end on."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "I come away from this thinking about how different a people look once you can read what they wrote. The Maya in this book aren't mysterious. They're ambitious, quarrelsome, proud of their families and careful about dates.",
+     "It asks for patience. The names pile up, and the people who built the cities stay mostly out of sight. But it's the work of someone who helped to make this history readable, and that comes with an authority few general histories have.",
+     "What stays with me is the change in the question. I used to wonder what happened to the Maya. After this, the better question is why we were so sure the story had ended."
+    ],
+    "sources": [
+     {
+      "url": "https://theamericanscholar.org/the-great-decipherment/",
+      "title": "The American Scholar: The Great Decipherment"
+     },
+     {
+      "url": "https://latamrob.com/mayan-lessons-for-the-world/",
+      "title": "Latin American Review of Books"
+     },
+     {
+      "url": "https://www.forbes.com/sites/grrlscientist/2026/11/24/review-the-four-heavens-a-new-history-of-the-ancient-maya-by-david-stuart/",
+      "title": "Forbes: GrrlScientist review"
+     },
+     {
+      "url": "https://art.utexas.edu/news/david-stuart-publishes-new-book-history-ancient-maya",
+      "title": "UT Austin on the book"
+     },
+     {
+      "url": "https://princetonuniversitypress.substack.com/p/david-stuart-on-a-new-history-of",
+      "title": "Princeton University Press: Q&A with David Stuart"
+     },
+     {
+      "url": "https://www.goodreads.com/en/book/show/241371963-the-four-heavens",
+      "title": "Goodreads reader reviews"
+     }
+    ]
+   }
+  },
+  {
+   "title": "The One Thing",
+   "author": "Gary Keller",
+   "at": 1798785947906,
+   "bd": {
+    "kind": "nonfiction",
+    "hook": "It's sold as a book about getting more done, but I think its real subject is permission: permission to let most things go undone so that one thing can be done properly.",
+    "intro": [
+     "Gary Keller, who co-founded the real estate company Keller Williams, and his co-author Jay Papasan build the whole book on one question: “What's the ONE Thing I can do such that by doing it everything else will be easier or unnecessary?” Nearly every page either leads up to that sentence or works out what follows from it.",
+     "That makes it an easy book to summarise and a harder one to live by. Most people already know they should concentrate. What they lack is a reason to disappoint everyone else while they do it, and I think that's what Keller is really offering."
+    ],
+    "turns": [
+     {
+      "title": "Go small",
+      "text": "Results come from narrowing down. Doing fewer things, chosen better, beats doing more things."
+     },
+     {
+      "title": "The domino effect",
+      "text": "One small domino can knock over a slightly larger one, and so on. Get the order right and modest effort builds into something big."
+     },
+     {
+      "title": "Six lies",
+      "text": "The book clears away beliefs it says hold us back: that everything matters equally, that we can multitask, that success needs constant discipline, that willpower is always available, that life should be balanced, and that big is bad."
+     },
+     {
+      "title": "The focusing question",
+      "text": "What's the one thing that makes everything else easier or unnecessary? You ask it about your life, this year, this week and right now."
+     },
+     {
+      "title": "Purpose, priority, productivity",
+      "text": "Know why you're doing it, choose what comes first, then act on it. Long-term goals are traced back to what you should do today."
+     },
+     {
+      "title": "Block the time",
+      "text": "Put your one thing in the calendar first, in a large block that often means about four hours, and protect it from everything else."
+     },
+     {
+      "title": "Commitments and thieves",
+      "text": "Commit to mastery, to better ways of working and to being accountable. Watch for four thieves: not being able to say no, fear of chaos, poor health habits, and surroundings that don't support you."
+     }
+    ],
+    "sections": [
+     {
+      "title": "Why the question works",
+      "paras": [
+       "The focusing question sounds like a slogan until you look at how it's built. Each part does something."
+      ],
+      "points": [
+       {
+        "label": "One",
+        "text": "You can't answer with a list. It makes you choose, and choosing is the part most of us avoid."
+       },
+       {
+        "label": "Can do",
+        "text": "It asks for an action, not a wish. “Get fit” isn't an answer, and “walk after dinner tonight” is."
+       },
+       {
+        "label": "Easier or unnecessary",
+        "text": "This is the clever part. It looks for the task that removes other tasks, which is rarely the one that feels most urgent."
+       }
+      ],
+      "pull": "It looks for the task that removes other tasks."
+     },
+     {
+      "title": "The lies, from strongest to weakest",
+      "paras": [
+       "The attack on multitasking is the strongest. Switching between tasks has a cost, and reviewers note that this is where the book's research holds up best. “Everything matters equally” is nearly as good, because it's how most to-do lists quietly behave.",
+       "Willpower is shakier. The book treats it as a supply that runs down through the day, so you should do your one thing early. Doing it early is good advice, but one critic points out that the famous marshmallow study the book uses doesn't really show that willpower runs out daily."
+      ]
+     },
+     {
+      "title": "The trouble with “a balanced life is a lie”",
+      "paras": [
+       "This is the chapter to argue with. Keller says that extraordinary results need time out of balance, and that you should counterbalance: go long at work if you must, but never go long without your family or your health.",
+       "I think the distinction is a good one and easy to miss. Critics worry that readers will take the headline and skip the rest, and use it to excuse neglecting the people around them. The advice also fits someone who sets their own hours much better than someone who doesn't."
+      ],
+      "pull": "The headline is easier to remember than the warning under it."
+     },
+     {
+      "title": "Who the book is written for",
+      "paras": [
+       "Blocking four hours every morning is realistic if you run the company. It's much harder if you have a manager, a shift or small children. Some reviewers say so directly, and I think it's the book's biggest blind spot.",
+       "The idea survives the objection, though. If four hours is impossible, the question still works on forty minutes. I'd keep the question and treat the schedule as an ideal."
+      ]
+     },
+     {
+      "title": "Does it need to be a whole book?",
+      "paras": [
+       "The joke makes itself: a book about one thing that says it many times. Repetition is the most common complaint, and it's fair.",
+       "I have some sympathy all the same. This isn't a book of information. It's an attempt to change a habit, and habits change through repetition. You could learn the idea in ten minutes. The rest is there to make you believe it."
+      ]
+     }
+    ],
+    "people": [
+     {
+      "name": "Gary Keller",
+      "role": "co-author, and co-founder of Keller Williams"
+     },
+     {
+      "name": "Jay Papasan",
+      "role": "co-author"
+     },
+     {
+      "name": "The focusing question",
+      "role": "the sentence the book is built on"
+     },
+     {
+      "name": "The domino effect",
+      "role": "small actions that build on each other"
+     },
+     {
+      "name": "Time blocking",
+      "role": "protecting hours for what matters most"
+     },
+     {
+      "name": "The six lies",
+      "role": "beliefs that scatter our attention"
+     },
+     {
+      "name": "The four thieves",
+      "role": "what steals the time you protected"
+     },
+     {
+      "name": "Counterbalance",
+      "role": "the book's replacement for balance"
+     }
+    ],
+    "links": [
+     {
+      "a": "Gary Keller",
+      "b": "Jay Papasan",
+      "text": "Partners in making the case"
+     },
+     {
+      "a": "Gary Keller",
+      "b": "The focusing question",
+      "text": "The habit he credits for his results"
+     },
+     {
+      "a": "The focusing question",
+      "b": "The domino effect",
+      "text": "Find the first domino to push"
+     },
+     {
+      "a": "The focusing question",
+      "b": "Time blocking",
+      "text": "An answer needs hours to live in"
+     },
+     {
+      "a": "The six lies",
+      "b": "The focusing question",
+      "text": "Clear the ground, then ask"
+     },
+     {
+      "a": "The four thieves",
+      "b": "Time blocking",
+      "text": "What breaks into protected time"
+     },
+     {
+      "a": "The six lies",
+      "b": "Counterbalance",
+      "text": "“Balance” is one of the lies"
+     },
+     {
+      "a": "Counterbalance",
+      "b": "Time blocking",
+      "text": "Long hours need a limit at home"
+     }
+    ],
+    "themes": [
+     {
+      "title": "Choosing is refusing",
+      "text": "Saying yes to one thing means saying no to many. The book is most useful when it treats that as the work itself."
+     },
+     {
+      "title": "Order matters",
+      "text": "The domino image is about sequence as much as effort. A small thing at the right moment does more than a big one at the wrong time."
+     },
+     {
+      "title": "Focus and its cost",
+      "text": "Concentration leaves mess behind. Keller names fear of chaos as a thief, because some things will go undone and you have to let them."
+     },
+     {
+      "title": "Who controls the day",
+      "text": "The method assumes you can decide how your hours are spent. For many readers that's the real obstacle, and the book says little about it."
+     }
+    ],
+    "praised": [
+     "The focusing question, which readers find memorable and easy to use straight away.",
+     "Its clear, simple case against multitasking.",
+     "Its reach: it has won a number of awards and been translated into more than two dozen languages."
+    ],
+    "criticized": [
+     "It repeats its central idea many times, and some readers find little that's new.",
+     "Critics say it leans on experience more than evidence, especially about willpower.",
+     "The advice on long blocks and unbalanced time is hard to follow for people who don't control their schedule."
+    ],
+    "questions": [
+     {
+      "q": "Is a balanced life really a lie?",
+      "deeper": "Keller's point is that important work needs uneven stretches of time, and that you should correct for it, quickly when it comes to family and health. Critics think the slogan invites burnout. I lean towards the idea being right and the wording being careless.",
+      "options": [
+       {
+        "label": "Yes. Great work is never balanced",
+        "holds": "Anything done really well takes more than its fair share for a while. Dividing your time evenly usually means doing everything to the same middling standard.",
+        "hard": "“For a while” has a way of becoming years."
+       },
+       {
+        "label": "No. It's an excuse for overwork",
+        "holds": "People who are told balance is a lie will hear permission to neglect everything but work. Relationships don't always wait to be counterbalanced.",
+        "hard": "The book does say that family and health shouldn't be left for long, so this argues with the slogan more than the chapter."
+       },
+       {
+        "label": "It's true in seasons",
+        "holds": "Short periods out of balance can be healthy if they end. The skill is in knowing when to swing back.",
+        "hard": "It depends on noticing in time, and busy people are often the last to notice."
+       }
+      ]
+     },
+     {
+      "q": "Can this work for someone who doesn't control their schedule?",
+      "deeper": "The book's examples lean towards people who can close the door. Most workers can't. I lean towards the question being useful to anybody, and the four-hour block being useful to a few.",
+      "options": [
+       {
+        "label": "Yes. Anyone can ask the question",
+        "holds": "You can pick one thing for the next half hour as easily as for the next decade. The habit is in choosing, and that doesn't need a private office.",
+        "hard": "Choosing is less help when somebody else can overrule the choice."
+       },
+       {
+        "label": "No. It assumes too much freedom",
+        "holds": "Blocking a whole morning and turning people away is a privilege of seniority. For an employee it can look like not doing the job.",
+        "hard": "It may underrate how much room people have and don't ask for."
+       },
+       {
+        "label": "In part: keep the question, shrink the block",
+        "holds": "Forty protected minutes is still better than none. The principle scales down even if the results scale down with it.",
+        "hard": "The book's promise is extraordinary results, and this version only offers better ones."
+       }
+      ]
+     },
+     {
+      "q": "Is there always one thing?",
+      "deeper": "The method depends on there being a single best next step. Work often looks like that, and life often doesn't. I lean towards treating it as a tool for getting unstuck, and not as a law about the world.",
+      "options": [
+       {
+        "label": "Yes. We just avoid naming it",
+        "holds": "Most people, asked honestly, know which task would change the most. Calling everything important is a way of not starting.",
+        "hard": "That may be hindsight. The right domino is much easier to spot once it has fallen."
+       },
+       {
+        "label": "No. Some lives have several",
+        "holds": "A parent with a job and an ill relative doesn't have one priority. Insisting on one could be unkind, or simply wrong.",
+        "hard": "Even then, only one thing can be done at a time, which is the book's basic point."
+       },
+       {
+        "label": "One at a time, not one for ever",
+        "holds": "The question is meant to be asked again and again. Different parts of life can each have an answer, and the answers will change.",
+        "hard": "If every area has its own one thing, you're back to having a list."
+       }
+      ]
+     }
+    ],
+    "final": [
+     "I think this is a good idea in a slightly baggy book. The question at its centre is excellent: it's short, it's practical, and it's harder to answer than it looks.",
+     "I'd hold the science loosely and the schedule more loosely still. What I'd keep is the permission. Most things on the list can wait, some can be dropped, and a bit of chaos at the edges is the price of doing something well.",
+     "The test is simple enough. If you finish the book and can say what your one thing is for tomorrow morning, it has done its job. If you've made a longer list, it hasn't."
+    ],
+    "sources": [
+     {
+      "url": "https://www.supersummary.com/the-one-thing/summary/",
+      "title": "SuperSummary: The One Thing"
+     },
+     {
+      "url": "https://www.supersummary.com/the-one-thing/part-3-chapters-13-18-summary",
+      "title": "SuperSummary: Part 3"
+     },
+     {
+      "url": "https://readingraphics.com/book-summary-the-one-thing/",
+      "title": "Readingraphics summary"
+     },
+     {
+      "url": "https://nielsbohrmann.com/the-one-thing-summary/",
+      "title": "Niels Bohrmann: summary and critique"
+     },
+     {
+      "url": "https://toddhagopian.com/blog/podcast/gary-kellers-focus-gospel-is-half-right/",
+      "title": "Todd Hagopian: Half right"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/The_One_Thing_(book)",
+      "title": "Wikipedia: The One Thing"
+     }
+    ]
+   }
   }
  ]
 }

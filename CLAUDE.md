@@ -81,7 +81,8 @@ checks every shipped entry.
 ## Finding books that need a Breakdown
 
 A scheduled task, **Daily Breakdown check** (3:17 AM Arizona), writes and publishes
-one for each book Chris finishes from 2026-12-22 on, without asking. It wakes the
+one for each book Chris finishes from 2026-12-22 on, and (his idea, Jan 2027) for each
+book in progress, so it's waiting when he finishes, without asking. It wakes the
 existing session that already has this repo, push access and Google Drive. The first
 version (Dec 22) started a fresh session with neither the repo nor Drive attached,
 so it could not work; don't go back to that setup. If that session is archived or
@@ -97,7 +98,11 @@ To find which finished books still lack one, with the Google Drive connector:
 2. `python3 -I tools/backup_books.py <that saved file> --since YYYY-MM-DD`
    prints the books finished on or after that date that have no Breakdown (not in
    `breakdowns.json`, none written in the app). It reads only titles, authors,
-   dates and ratings.
+   dates and ratings. `--reading` in place of `--since …` lists the books in progress.
+
+The app gives a shipped Breakdown only to a *finished* book (on opening, and a few seconds
+after a finish: `shippedSoon`), so one written ahead never spoils the ending. Don't put
+spoilers from a book in progress in messages to Chris.
 
 Writing one: research the book (WebSearch: plot, ending, reviews) and shape it
 exactly like the entries in `breakdowns.json` (see `BREAKDOWN_SHAPE` in

@@ -11,6 +11,9 @@ Prints a JSON list of books that were finished on or after --since (the
 finish date the reader set) and are not yet in breakdowns.json and have no
 Breakdown written in the app (the backup's "bd" section). Only titles, authors,
 dates and ratings are read: never the reader's notes or journal.
+
+With --reading, lists the books in progress instead, so a Breakdown can be
+waiting when each is finished (the app only shows it then).
 """
 import json, re, sys, os, argparse
 
@@ -51,18 +54,22 @@ def key(title, author):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('saved'); ap.add_argument('--since', required=True)
+    ap.add_argument('saved'); ap.add_argument('--since')
+    ap.add_argument('--reading', action='store_true')
     ap.add_argument('--breakdowns', default=os.path.join(os.path.dirname(__file__), '..', 'breakdowns.json'))
     a = ap.parse_args()
+    if not a.reading and not a.since:
+        ap.error('give --since YYYY-MM-DD or --reading')
     raw = json.load(open(a.saved, encoding='utf-8'))
     text = unescape(raw['fileContent'] if isinstance(raw, dict) else raw)
     shipped = {key(i['title'], i['author']) for i in json.load(open(a.breakdowns, encoding='utf-8'))['items']}
     in_app = in_app_breakdown_ids(text)
     books = books_in(text)
-    todo = [b for b in books if b['status'] == 'read' and b['type'] != 'article' and b['date'] >= a.since
+    todo = [b for b in books if b['type'] != 'article'
+            and (b['status'] == 'reading' if a.reading else b['status'] == 'read' and b['date'] >= a.since)
             and key(b['title'], b['author']) not in shipped and b['id'] not in in_app]
     todo.sort(key=lambda b: b['date'])
-    print(f"{len(books)} books in the backup; {len(todo)} finished since {a.since} without a Breakdown", file=sys.stderr)
+    print(f"{len(books)} books in the backup; {len(todo)} {'in progress' if a.reading else 'finished since ' + a.since} without a Breakdown", file=sys.stderr)
     print(json.dumps([{k: b[k] for k in ('title', 'author', 'date', 'rating', 'genre')} for b in todo], indent=1, ensure_ascii=False))
 
 if __name__ == '__main__':

@@ -3875,6 +3875,27 @@ test('Today keeps Claude’s suggestions apart from the TBR, and one tap adds on
   await ctx.close();
 });
 
+test('a Breakdown written ahead stays hidden while a book is being read, and arrives once it is finished', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  const item = { title: 'Salt Road', author: 'A. Writer', at: 5, bd: { kind: 'fiction', hook: 'A claim.', turns: [{ title: 'End', text: 'It ends.' }] } };
+  await page.route('**/breakdowns.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ v: 1, items: [item] }) }));
+  await page.evaluate(() => {
+    books = [{ id: 'sr', title: 'Salt Road', author: 'A. Writer', status: 'reading', lists: [], loans: [], addedAt: 1, updatedAt: 1 }];
+    save(SK.books, books);
+  });
+  await page.evaluate(() => loadShippedBreakdowns());
+  assert.equal(await page.evaluate(() => 'sr' in breakdownDB), false, 'no spoilers while reading');
+  // A finish that is undone gets nothing; one that stands gets it without reopening the app.
+  await page.evaluate(() => markDone('sr'));
+  await page.click('.toast button');
+  await page.waitForTimeout(6600);
+  assert.equal(await page.evaluate(() => 'sr' in breakdownDB), false, 'an undone finish gives nothing away');
+  await page.evaluate(() => markDone('sr'));
+  await page.waitForFunction(() => breakdownDB.sr && breakdownDB.sr.from === 'shipped', null, { timeout: 15000 });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('What to read next explains itself without a key or enough history', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));
