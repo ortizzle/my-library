@@ -1029,10 +1029,10 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .yc-x{position:absolute;right:.7rem;top:calc(.7rem + env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.05rem;cursor:pointer}
 .yc-wall{flex:1;min-height:0;width:100%;max-width:620px;display:grid;gap:5px;justify-content:center;align-content:center}
 .yc-c.best::after{content:'★';position:absolute;inset:0;border:2px solid #e0b94f;border-radius:3px;font-size:1.5em;line-height:1;text-align:right;padding:.12em .15em;color:#ffd766;text-shadow:0 0 3px #000,0 0 5px #000}
-.yc-c{position:relative;aspect-ratio:2/3;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.yc-c{padding:0;border:0;font-size:inherit;color:#f5efe0;cursor:pointer;position:relative;aspect-ratio:2/3;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .yc-c img{width:100%;height:100%;object-fit:cover;display:block}.yc-c span{padding:.3em;font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 .yc-acts{display:flex;gap:.6rem;margin-top:.9rem}.yc-acts .btn{min-height:48px}
-.yc-say{margin:.5rem 0 0;min-height:2.6em;font-size:.85rem;line-height:1.4;text-align:center;color:#c9cfdc;max-width:34rem}
+.yc-say{margin:.5rem 0 .6rem;min-height:2.6em;font-size:.92rem;line-height:1.4;text-align:center;color:#f0dca6;max-width:34rem}
 .bx-lbl{margin-top:1.8rem}.bx{border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}
 .bx-line{display:flex;align-items:center;gap:.8rem;width:100%;min-height:58px;padding:.5rem .9rem;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-family:'Lora',serif;cursor:pointer}
 .bx-line:first-child{border-top:0}.bx-t{flex:1}.bx-t b{display:block;font-size:.95rem}.bx-t small{font-size:.84rem;color:var(--ink-light)}.bx-go{color:var(--ink-faint);font-size:1.3rem}
@@ -1084,7 +1084,8 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .be-top{display:grid;grid-template-columns:78px minmax(0,1fr) 48px;gap:1rem;align-items:center;padding:1.25rem .5rem 1.25rem 1rem;background:#0f1a2e;color:var(--parchment)}
 .be-top h2{font-size:1.45rem;line-height:1.15;font-weight:700;overflow-wrap:anywhere}.be-top p{margin-top:.25rem;color:#cfd3dc}
 .be-cover{width:78px;height:117px;object-fit:cover;border-radius:4px;box-shadow:0 5px 14px rgba(0,0,0,.45);padding:.5rem .4rem;color:#fff;font:700 .78rem/1.15 'Playfair Display',serif;overflow:hidden}
-img.be-cover{padding:0}.be-cover-lg{display:block;width:120px;height:180px;margin:0 auto;box-shadow:0 6px 18px var(--shadow-deep)}
+img.be-cover{padding:0}.cv-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}.cv-pick button{padding:0;border:0;border-radius:5px;background:var(--parchment-dark);aspect-ratio:2/3;overflow:hidden;cursor:pointer;box-shadow:0 3px 9px var(--shadow-deep)}.cv-pick img{display:block;width:100%;height:100%;object-fit:cover}
+.be-cover-lg{display:block;width:120px;height:180px;margin:0 auto;box-shadow:0 6px 18px var(--shadow-deep)}
 .be-x{align-self:start;width:48px;height:48px;border:0;background:none;color:inherit;font-size:1.2rem}
 .be-menu{list-style:none;background:var(--cream);padding-bottom:env(safe-area-inset-bottom,0)}
 .be-menu li{border-bottom:1px solid var(--line)}
@@ -5456,6 +5457,7 @@ const BE_SECTIONS={
       const t=dl.map(([k,v])=>{const s=vEl('span','be-fact');s.append(vEl('span','be-card-k',k),beVal(String(v)));return s;});
       const url=coversDB[b.id];
       if(url){const i=vEl('img','be-cover be-cover-lg');i.src=url;i.alt='Cover';kids.push(i);}
+      if(!art)kids.push(_be.form==='cover'?coverForm(b):beBtn('btn btn-secondary be-wide',url?'Change cover':'＋ Add a cover',()=>beEdit('cover'),'beCoverPick'));
       kids.push(beCard('',t,'details','beDetails'));
       if(!art)kids.push(pagesCard(b));
       if(art&&/^https?:\/\//i.test(b.articleUrl||'')){const a=vEl('a','btn btn-secondary be-wide','Open the article ↗');a.href=b.articleUrl;a.target='_blank';a.rel='noopener';kids.push(a);}
@@ -5644,6 +5646,26 @@ function detailsForm(b){
     beChange({title:title.value.trim(),author:author.value.trim(),genre:genre.value,itemType:kind,isbn:isbn.value.replace(/[-\s]/g,''),
       publication:pub.value.trim(),wordCount:+wc.value||null,articleUrl:link.value.trim()},'Details saved',cover.value.trim());
   });
+}
+
+// Pick from the covers the catalogues have. One tap saves it, with Undo.
+function coverForm(b){
+  const say=vEl('p','be-hint','Finding covers…'),box=vEl('div','cv-pick');say.setAttribute('role','status');
+  coverChoices(b).then(({urls,error})=>{
+    if(!box.isConnected)return;
+    const now=coversDB[b.id]||'',list=urls.filter(u=>u!==now);let left=list.length;
+    const none=()=>{say.textContent=error?'Couldn’t reach the book catalogues. Try again in a little while.':'No other covers found. You can paste a link to one: tap the details below.';};
+    if(!left){none();return;}
+    say.textContent='Tap the right cover.';
+    box.append(...list.map((u,n)=>{
+      const i=vEl('img'),c=beBtn('','',()=>{_be.commit=null;_be.form='';beChange({},'Cover changed',u);renderBookEdit();});
+      c.setAttribute('aria-label',`Use cover ${n+1}`);i.alt='';
+      const drop=()=>{c.remove();if(!--left)none();};
+      i.addEventListener('error',drop);i.addEventListener('load',()=>{if(i.naturalWidth<10)drop();});i.src=u;
+      c.append(i);return c;
+    }));
+  });
+  return beForm([say,box],()=>true);
 }
 
 // Look the book up again by title or ISBN, and pick the right match.
@@ -6165,7 +6187,7 @@ function gbNormalize(item){
     pages:v.pageCount||null,
     subjects:v.categories||[],
     isbn:String((pick&&pick.identifier)||'').replace(/[-\s]/g,''),
-    cover:gbCover(v),
+    cover:gbCover(v),publisher:v.publisher||'',
     source:'google'
   };
 }
@@ -6240,7 +6262,7 @@ async function olByIsbn(isbn){
 
 async function olSearch(q,limit=8){
   try{
-    const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&fields=title,author_name,isbn,cover_i,first_publish_year,number_of_pages_median&limit=${limit}`);
+    const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&fields=key,title,author_name,isbn,cover_i,first_publish_year,number_of_pages_median&limit=${limit}`);
     if(!r.ok)return {hits:[],error:httpErr(r)};
     const d=await r.json();
     return {hits:(d.docs||[]).filter(x=>x&&x.title).map(doc=>({
@@ -6250,7 +6272,7 @@ async function olSearch(q,limit=8){
       pages:doc.number_of_pages_median||null,
       subjects:[],
       isbn:String((doc.isbn||[])[0]||'').replace(/[-\s]/g,''),
-      cover:doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:'',
+      cover:doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:'',key:doc.key||'',
       source:'openlibrary'
     })),error:null};
   }catch(e){return {hits:[],error:netErr(e)};}
@@ -6295,18 +6317,44 @@ async function fetchCoverByISBN(isbn){
   return probeImage(amazonCoverUrl(isbn),50);
 }
 
+// Study guides and summaries turn up beside the book itself, with covers of their own.
+const GUIDE_RE=/study guide|super ?summary|sparknotes|cliffs ?notes|bookrags|litcharts|instaread|conversation starters|lesson plans?|teacher['’]?s?['’]? guide|teaching unit|novel[- ]ties|\b(summary|analysis|workbook) (of|and|for|&)\b/i;
+// Is this search result really the book? Same title (a subtitle may differ), same author, not a guide. Pure.
+function sameBook(h,title,author){
+  const about=[h.title,h.publisher,(h.authors||[])[0]].join(' '); // a real entry can list SparkNotes among its later authors
+  if(GUIDE_RE.test(about)&&!GUIDE_RE.test(title||''))return false;
+  const [t,a]=bdKey(title,author).split('|'),ht=bdKey(h.title,'').split('|')[0];
+  if(!t||ht!==t)return false;
+  return !a||!(h.authors||[]).length||h.authors.some(x=>bdKey('',x).split('|')[1]===a);
+}
+// Open Library's hits for one book. Its general search can miss (a hyphen in the
+// author's name is enough), so when no hit will do, ask by title alone.
+async function olFind(title,author,good,limit=5){
+  const t=ddShort(title),a=await olSearch(`${t} ${author||''}`.trim(),limit);
+  if(a.error||a.hits.some(good))return a;
+  const b=await olSearch(`title:"${t.replace(/["\\]/g,' ')}"`,10);
+  return {hits:[...b.hits.filter(good),...a.hits],error:b.error};
+}
 async function fetchCoverByTitle(title,author){
-  const q=`${title||''} ${author||''}`.trim();
+  const q=`${ddShort(title)} ${author||''}`.trim();
   if(!q)return null;
-  try{
-    const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=1&fields=cover_i`);
-    if(r.ok){
-      const d=await r.json();const coverId=d.docs?.[0]?.cover_i;
-      if(coverId)return `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`;
-    }
-  }catch{}
-  const withCover=(await gbQuery(q,3)).hits.find(h=>h.cover);
-  return withCover?withCover.cover:null;
+  const good=x=>x.cover&&sameBook(x,title,author),pick=r=>{const h=r.hits.find(good);return h?h.cover:null;};
+  return pick(await olFind(title,author,good))||pick(await gbQuery(q,8));
+}
+// Every cover the catalogues have for a book, its own editions first.
+async function coverChoices(b){
+  const q=`${ddShort(b.title)} ${b.author||''}`.trim(),isbn=String(b.isbn||'').replace(/[-\s]/g,'');
+  const [ol,gb]=await Promise.all([olFind(b.title,b.author,h=>h.cover&&sameBook(h,b.title,b.author),10),gbQuery(q,20)]);
+  const mine=ol.hits.filter(h=>sameBook(h,b.title,b.author)),out=[];
+  if(isbn)out.push(`https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`,amazonCoverUrl(isbn));
+  out.push(...mine.map(h=>h.cover));
+  const work=mine.find(h=>/^\/works\/\w+$/.test(h.key));
+  if(work)try{
+    const r=await fetch(`https://openlibrary.org${work.key}/editions.json?limit=60`);
+    if(r.ok)for(const e of (await r.json()).entries||[]){const n=(e.covers||[]).find(c=>c>0);if(n)out.push(`https://covers.openlibrary.org/b/id/${n}-M.jpg`);}
+  }catch(e){}
+  out.push(...gb.hits.filter(h=>sameBook(h,b.title,b.author)).map(h=>h.cover));
+  return {urls:[...new Set(out.filter(Boolean))].slice(0,24),error:ol.error&&gb.error};
 }
 
 // ══════════════════════════════════════════
@@ -6882,7 +6930,7 @@ function initLists(){
 let _pastYear=0;
 function pastYears(){
   const now=new Date().getFullYear();
-  return [...new Set(books.filter(b=>b.status==='read').map(b=>+(b.yearOnly||String(b.date||'').slice(0,4))))].filter(y=>y>1900&&y<now).sort((a,b)=>a-b);
+  return [...new Set(books.filter(b=>b.status==='read'&&b.itemType!=='article').map(b=>+(b.yearOnly||String(b.date||'').slice(0,4))))].filter(y=>y>1900&&y<now).sort((a,b)=>a-b);
 }
 function shiftPastYear(step){
   const ys=pastYears(),y=ys[ys.indexOf(_pastYear)+step];
@@ -6904,13 +6952,14 @@ function yearCard(thisYear,ys){
   const now=new Date(),past=thisYear<now.getFullYear();
   const currentMonth=past?12:now.getMonth();
   const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const done=books.filter(b=>b.status==='read'&&b.itemType!=='article'); // books only: articles don't count
   const monthBuckets=monthNames.map((name,mi)=>{
     const key=`${thisYear}-${String(mi+1).padStart(2,'0')}`;
-    const bks=books.filter(b=>b.status==='read'&&b.date&&b.date.startsWith(key));
+    const bks=done.filter(b=>b.date&&b.date.startsWith(key));
     return {name,key,mi,bks};
   });
   // Finished that year, month unknown: still part of the year.
-  const loose=past?books.filter(b=>b.status==='read'&&+b.yearOnly===thisYear&&!monthBuckets.some(m=>m.bks.includes(b))):[];
+  const loose=past?done.filter(b=>+b.yearOnly===thisYear&&!monthBuckets.some(m=>m.bks.includes(b))):[];
   if(loose.length)monthBuckets.push({name:'Any',mi:-1,bks:loose});
   const totalReadThisYear=monthBuckets.reduce((n,m)=>n+m.bks.length,0);
   const yearRows=monthBuckets.filter(m=>m.mi<=currentMonth).map(({name,mi,bks})=>{
@@ -6988,7 +7037,7 @@ async function findPages(b){
   }
   const title=ddShort(b.title),who=String(b.author||'').split(',')[0].trim();
   if(!who)return {n:0,problems};
-  const o=await olSearch(`${title} ${who}`,5);if(o.error)problems.push('Open Library '+o.error);
+  const o=await olFind(b.title,who,h=>h.pages&&sameBook(h,b.title,who));if(o.error)problems.push('Open Library '+o.error);
   let n=typicalPages(o.hits,b.title,b.author);
   if(!n){const g=await gbQuery(`intitle:"${title}" inauthor:"${who}"`,8);if(g.error)problems.push('Google Books '+g.error);n=typicalPages(g.hits,b.title,b.author);}
   return n?{n,how:'A typical edition'}:{n:0,problems};
@@ -7088,6 +7137,17 @@ function yearSummary(items){
   const pp=items.map(b=>pageTotal(b.id)),pages=pp.reduce((n,p)=>n+p,0),best=items.filter(b=>+b.rating===5).length;
   return [plural(items.length,'book'),pages?`${pages.toLocaleString('en-US')}${pp.some(p=>!p)?'+':''} pages`:'',best?`★ ${best} five-star`:''].filter(Boolean).join(' · ');
 }
+// Some sites show a cover but won't let it be copied. Then the picture uses a
+// cover of the same book from a site that will (often another edition's).
+const _posterAlt=new Map(); // cover url -> the one that could be copied
+async function posterStandIn(b){
+  const own=coversDB[b.id],isbn=String(b.isbn||'').replace(/[-\s]/g,'');
+  const again=await posterImage(own);if(again)return {im:again};
+  const known=_posterAlt.get(own);if(known){const im=await posterImage(known);if(im)return {im,other:true};}
+  const tryAll=async urls=>{for(const u of urls){if(!u||u===own)continue;const im=await posterImage(u);if(im){_posterAlt.set(own,u);return {im,other:true};}}return null;};
+  return await tryAll(isbn?[`https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`,amazonCoverUrl(isbn)]:[])
+    ||await tryAll((await olFind(b.title,b.author,h=>h.cover&&sameBook(h,b.title,b.author))).hits.filter(h=>h.cover&&sameBook(h,b.title,b.author)).slice(0,2).map(h=>h.cover))||{};
+}
 async function drawYearPoster(year,items){
   const W=1080,H=1920,M=60,top=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
@@ -7098,13 +7158,16 @@ async function drawYearPoster(year,items){
   const gap=14,g=posterGrid(items.length,W-2*M,H-top-M,gap),w=g.w,h=w*1.5;
   const x0=(W-(g.cols*w+(g.cols-1)*gap))/2,y0=top+Math.max(0,(H-top-M-(g.rows*h+(g.rows-1)*gap))/2);
   const imgs=await Promise.all(items.map(b=>coversDB[b.id]?posterImage(coversDB[b.id]):null));
-  let missed=0;
+  const todo=items.map((b,i)=>i).filter(i=>!imgs[i]&&coversDB[items[i].id]),until=Date.now()+30000;let others=0;
+  const worker=async()=>{while(todo.length&&Date.now()<until){const i=todo.shift(),s=await posterStandIn(items[i]);if(s.im){imgs[i]=s.im;if(s.other)others++;}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  const missed=[];
   items.forEach((b,i)=>{
     const x=x0+(i%g.cols)*(w+gap),y=y0+Math.floor(i/g.cols)*(h+gap),im=imgs[i];
     ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,Math.max(4,w*.04));ctx.clip();
     if(im){const k=Math.max(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);}
     else{
-      if(coversDB[b.id])missed++;
+      if(coversDB[b.id])missed.push(ddShort(b.title));
       const c=bookGradient(b.title,b.author).match(/#[0-9a-f]{6}/gi),gr=ctx.createLinearGradient(x,y,x+w,y+h);
       gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);ctx.fillStyle=gr;ctx.fillRect(x,y,w,h);
       const fs=Math.max(13,w*.13);ctx.font=`600 ${fs}px 'Playfair Display',serif`;ctx.fillStyle='#f5efe0';
@@ -7120,7 +7183,7 @@ async function drawYearPoster(year,items){
       ctx.closePath();ctx.fill();
     }
   });
-  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),missed};
+  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),missed,others};
 }
 function openYearCovers(year){
   const items=yearCard(year,pastYears()).books;if(!items.length)return;
@@ -7133,7 +7196,8 @@ function openYearCovers(year){
   const h=vEl('h2',null,`My ${year} in books`);h.id='ycTitle';
   const wall=vEl('div','yc-wall'),say=vEl('p','yc-say','Getting the picture ready…'),acts=vEl('div','yc-acts');
   for(const b of items){
-    const c=vEl('div','yc-c'+(+b.rating===5?' best':''));c.title=b.title||'';c.style.background=bookGradient(b.title,b.author);
+    const c=vEl('button','yc-c'+(+b.rating===5?' best':''));c.type='button';c.title=b.title||'';c.setAttribute('aria-label',`${b.title}: change its cover`);
+    c.addEventListener('click',()=>{close();openBookEdit(b.id,'details','cover');});c.style.background=bookGradient(b.title,b.author);
     const name=()=>c.replaceChildren(vEl('span',null,ddShort(b.title)));
     if(coversDB[b.id]){const im=document.createElement('img');im.alt=b.title||'';im.addEventListener('error',name);im.src=coversDB[b.id];c.append(im);}else name();
     wall.append(c);
@@ -7141,17 +7205,25 @@ function openYearCovers(year){
   const save=vEl('button','btn btn-gold','⬇ Save picture'),share=vEl('button','btn btn-secondary','Share');
   save.type=share.type='button';save.id='ycSave';share.id='ycShare';save.disabled=share.disabled=true;
   acts.append(save,share);
-  v.append(x,h,vEl('p','yc-n',yearSummary(items)),wall,acts,say);document.body.append(v);
+  v.append(x,h,vEl('p','yc-n',yearSummary(items)),wall,say,acts);document.body.append(v);
   // Fit every cover on the one screen, whatever the count.
-  const g=posterGrid(items.length,wall.clientWidth,wall.clientHeight,5);
-  wall.style.gridTemplateColumns=`repeat(${g.cols},${Math.floor(g.w*10)/10}px)`;
-  wall.style.fontSize=Math.max(6,g.w*.13)+'px';
+  const fit=()=>{
+    wall.style.gridTemplateColumns='';wall.style.fontSize='0';[...wall.children].forEach(c=>c.style.display='none');
+    const g=posterGrid(items.length,wall.clientWidth,wall.clientHeight,5);
+    [...wall.children].forEach(c=>c.style.display='');
+    wall.style.gridTemplateColumns=`repeat(${g.cols},${Math.floor(g.w*10)/10}px)`;
+    wall.style.fontSize=Math.max(6,g.w*.13)+'px';
+  };
+  fit(); // and again once the note below is in
   x.focus();
-  drawYearPoster(year,items).then(({blob,missed})=>{
+  drawYearPoster(year,items).then(({blob,missed,others})=>{
     if(!v.isConnected)return;
     if(!blob)throw new Error('no picture');
     const name=`my-${year}-in-books.png`,file=new File([blob],name,{type:'image/png'});
-    say.textContent=missed?`${plural(missed,'cover')} can’t be copied into the picture, so ${missed===1?'it shows its title':'they show their titles'} there. A screenshot of this page has them all.`:'';
+    const n=missed.length,bits=[];
+    if(others)bits.push(`${plural(others,'cover')} swapped for another edition’s`);
+    if(n)bits.push(`${plural(n,'cover')} shown as ${n===1?'a title':'titles'} (${missed.slice(0,2).join(', ')}${n>2?` + ${n-2} more`:''})`);
+    say.textContent=bits.length?`Saved picture: ${bits.join(', ')}. For an exact copy, take a screenshot.`:'Tap a cover to change it.';fit();
     save.disabled=false;save.addEventListener('click',()=>{dl(blob,'image/png',name);toast('Picture saved to your downloads','ok');});
     let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[file]});}catch(e){}
     if(!can){share.remove();return;}
@@ -7493,7 +7565,8 @@ function renderMonthCal(){
     </div>
     <div class="mcal-lbls">${['S','M','T','W','T','F','S'].map(d=>`<div>${d}</div>`).join('')}</div>`;
   el.append(grid);
-  const sum=vEl('div',null,`${readCount} day${readCount!==1?'s':''} read in ${monthName}${monthBooks.size?` · ${monthBooks.size} book${monthBooks.size!==1?'s':''}`:''}`);
+  const nBooks=[...monthBooks].filter(id=>{const b=books.find(x=>x.id===id);return b&&b.itemType!=='article';}).length;
+  const sum=vEl('div',null,`${readCount} day${readCount!==1?'s':''} read in ${monthName}${nBooks?` · ${plural(nBooks,'book')}`:''}`);
   sum.style.cssText='font-size:.80rem;color:var(--ink-faint);font-style:italic;margin-top:.55rem';
   el.append(sum);
   if(monthBooks.size)el.append(vEl('div','mc-hint','Tap a cover to see what you read that day.'));

@@ -68,8 +68,11 @@ A Today card ends with Save, then "Done with this book?": Finished or Did not fi
 (`logSessionDnf`), which asks why. Lists → Did not finish shows how far he got and the reason.
 The picks refresh by themselves once after each finish (`refreshIdeas`, a Settings toggle).
 
+Articles never count as books (year cards, goal, Year in covers).
 Stats shows this year's months so far, then an earlier year folded below (`yearCard`; his
 choice, remembered): the covers-by-month list is one of his favourite views, so keep it.
+A cover picked by search must pass `sameBook` (never a study guide). Google's covers show but can't
+be copied into the saved picture, so `posterStandIn` finds another; tapping a cover there changes it.
 Opened, it has arrows and "Year in covers" (`openYearCovers`), one picture to save or share.
 
 A finished book has three tabs: Report, Breakdown, Your notes (his final review first).

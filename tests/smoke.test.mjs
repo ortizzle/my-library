@@ -282,7 +282,7 @@ test('OpenLibrary still wins when it has the book', async () => {
   const { ctx, page } = await openApp(browser, base);
   const calls = await stubCatalogues(page, {
     olBooks: { 'ISBN:9780441013593': { title: 'Dune', authors: [{ name: 'Frank Herbert' }], number_of_pages: 412, subjects: ['Science Fiction'] } },
-    olSearch: { docs: [{ cover_i: 123 }] },   // OpenLibrary also supplies the cover
+    olSearch: { docs: [{ title: 'Dune', author_name: ['Frank Herbert'], cover_i: 123 }] },   // OpenLibrary also supplies the cover
     gb: ALGORITHM_GB
   });
 
@@ -2555,21 +2555,21 @@ test('a file of mind maps imports into the matching books and says how many', as
 
 test('books imported from a file look up their own covers', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
-  await stubCatalogues(page, { olSearch: { docs: [{ cover_i: 4242 }] } });
+  await stubCatalogues(page, { olSearch: { docs: [{ title: 'Kindred', author_name: ['Octavia E. Butler'], cover_i: 4242 }, { title: 'Piranesi', author_name: ['Susanna Clarke'], cover_i: 4243 }] } });
   const file = JSON.stringify({ version: 2, books: [
     { id: 'k1', title: 'Kindred', author: 'Octavia Butler', status: 'read', rating: 5, date: '2026-02-21', addedAt: 1, updatedAt: 1 },
     { id: 'k2', title: 'Piranesi', author: 'Susanna Clarke', status: 'read', rating: 3, date: '2026-03-30', addedAt: 2, updatedAt: 2 }] });
   await page.evaluate(() => showView('settings'));
   await page.setInputFiles('#importFile', { name: 'reads.json', mimeType: 'application/json', buffer: Buffer.from(file) });
   await page.waitForFunction(() => coversDB.k1 && coversDB.k2, null, { timeout: 15000 });
-  assert.equal(await page.evaluate(() => coversDB.k1), 'https://covers.openlibrary.org/b/id/4242-M.jpg');
+  assert.deepEqual(await page.evaluate(() => [coversDB.k1, coversDB.k2]), ['https://covers.openlibrary.org/b/id/4242-M.jpg', 'https://covers.openlibrary.org/b/id/4243-M.jpg'], 'each its own');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
 
 test('books already in the library without a cover get one, and a miss is not retried every launch', async () => {
   const { ctx, page, errors } = await openApp(browser, base);
-  const calls = await stubCatalogues(page, { olSearch: { docs: [{ cover_i: 77 }] } });
+  const calls = await stubCatalogues(page, { olSearch: { docs: [{ title: 'Kindred', author_name: ['Octavia E. Butler'], cover_i: 77 }] } });
   await page.evaluate(() => {
     books = [{ id: 'c1', title: 'Kindred', author: 'Octavia Butler', status: 'read', addedAt: 1, updatedAt: 1 },
              { id: 'c2', title: 'Has One', author: 'A', status: 'read', addedAt: 2, updatedAt: 2 },
@@ -3993,27 +3993,36 @@ test('Year in covers: one screen with every cover of the year, saved as a pictur
   const y = new Date().getFullYear() - 1;
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
   await page.route('**/blocked-cover.png', r => r.fulfill({ contentType: 'image/png', body: png })); // no CORS header
+  // Book 12's cover can't be copied either, but another site has one that can.
+  await page.route('**://openlibrary.org/search.json**', r => r.fulfill({ json: { docs: /Book(%20|\+)12/.test(r.request().url()) ? [{ title: 'Study Guide: Book 12', author_name: ['X'], cover_i: 1 }, { title: 'Book 12', author_name: ['X'], cover_i: 12 }] : [] } }));
+  await page.route('**://covers.openlibrary.org/b/id/12-M.jpg', r => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: Buffer.from(wide, 'base64') }));
+  const wide = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 40; c.height = 60; return c.toDataURL().split(',')[1]; });
   await page.evaluate(y => {
     const c = document.createElement('canvas'); c.width = 40; c.height = 60; const g = c.getContext('2d'); g.fillStyle = '#c00'; g.fillRect(0, 0, 40, 60);
     books = Array.from({ length: 49 }, (_, i) => ({ id: 'p' + i, title: 'Book ' + i, author: 'X', status: 'read', lists: [], loans: [], addedAt: 1, updatedAt: 1, date: `${y}-${String(12 - i % 12).padStart(2, '0')}-05` }));
     books.forEach(b => { coversDB[b.id] = c.toDataURL(); });
     books[3].rating = 5; books[4].rating = 5; books.forEach((b, i) => { if (i) b.pages = 300; });
-    coversDB.p11 = 'https://covers.example.test/blocked-cover.png'; delete coversDB.p23;
+    coversDB.p11 = 'https://covers.example.test/blocked-cover.png'; coversDB.p12 = 'https://covers.example.test/b/blocked-cover.png'; delete coversDB.p23;
+    books.push({ id: 'art', title: 'An article', author: 'X', itemType: 'article', status: 'read', lists: [], loans: [], addedAt: 1, updatedAt: 1, date: `${y}-03-09` });
     save(SK.books, books); localStorage.setItem(YEAR_OPEN, '1'); showView('stats');
   }, y);
   await page.click('#yearCoversBtn');
   await page.waitForFunction(() => !document.getElementById('ycSave').disabled, null, { timeout: 15000 });
-  assert.equal(await page.locator('.yc-c').count(), 49);
+  assert.equal(await page.locator('.yc-c').count(), 49, 'the article is not a book');
   assert.equal(await page.textContent('.yc-n'), '49 books · 14,400+ pages · ★ 2 five-star', 'the + because one book has no page count');
   assert.equal(await page.locator('.yc-c.best').count(), 2);
   assert.equal(await page.locator('.yc-c').first().getAttribute('title'), 'Book 11', 'January first');
   const fit = await page.evaluate(() => { const w = document.querySelector('.yc-wall').getBoundingClientRect(), c = [...document.querySelectorAll('.yc-c')].map(x => x.getBoundingClientRect());
-    return c.every(r => r.top >= w.top - 1 && r.bottom <= w.bottom + 1 && r.left >= w.left - 1 && r.right <= w.right + 1); });
-  assert.equal(fit, true, 'every cover fits on the screen');
-  assert.match(await page.textContent('.yc-say'), /^1 cover can’t be copied/, 'and it says so when a cover can’t go in the picture');
+    return c.every((r, i) => c.every((q, j) => i === j || r.bottom <= q.top + 1 || q.bottom <= r.top + 1 || r.right <= q.left + 1 || q.right <= r.left + 1)) && c.every(r => r.top >= w.top - 1 && r.bottom <= w.bottom + 1 && r.left >= w.left - 1 && r.right <= w.right + 1); });
+  assert.equal(fit, true, 'every cover fits on the screen, none overlapping, with the note in place');
+  assert.match(await page.textContent('.yc-say'), /^Saved picture: 1 cover swapped for another edition’s, 1 cover shown as a title \(Book 11\)\./, 'and it says so when a cover can’t go in the picture');
   const [d] = await Promise.all([page.waitForEvent('download'), page.click('#ycSave')]);
   assert.equal(d.suggestedFilename(), `my-${y}-in-books.png`);
   await page.click('.yc-x');
+  assert.equal(await page.locator('#yearCovers').count(), 0);
+  await page.click('#yearCoversBtn');
+  await page.click('.yc-c[title="Book 12"]');
+  await page.waitForSelector('.cv-pick button');
   assert.equal(await page.locator('#yearCovers').count(), 0);
   assert.deepEqual(errors.filter(e => !/CORS|ERR_FAILED/.test(e)), []);
   await ctx.close();
@@ -4740,6 +4749,31 @@ test('copies read plainly and are edited in place; details and removal work too'
   await page.waitForFunction(() => !bookEditOpen());
   assert.deepEqual(await page.evaluate(() => books.map(b => b.id)), ['b1']);
   assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a study guide never stands in for the book, and a wrong cover is changed with one tap', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await seedEditor(page);
+  const img = n => `https://covers.openlibrary.org/b/id/${n}-M.jpg`;
+  await page.route('**://covers.openlibrary.org/**', async r => /-M\.jpg/.test(r.request().url()) && !/\/id\/9-/.test(r.request().url()) ? r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60"/>' }) : r.fulfill({ status: 404, body: '' }));
+  await page.route('**://openlibrary.org/**', r => r.fulfill({ json: r.request().url().includes('/works/OL1W/editions') ? { entries: [{ covers: [8] }, { covers: [-1] }, { covers: [9] }, {}] } : { docs: [{ key: '/works/OL1W', title: 'Dune', author_name: ['Frank Herbert'] }] } }));
+  await page.route('**://www.googleapis.com/books/**', r => r.fulfill({ json: { items: [
+    { volumeInfo: { title: 'Study Guide: Dune by Frank Herbert (SuperSummary)', authors: ['SuperSummary'], imageLinks: { thumbnail: img(1) } } },
+    { volumeInfo: { title: 'Dune', authors: ['Frank Herbert'], publisher: 'SuperSummary', imageLinks: { thumbnail: img(2) } } },
+    { volumeInfo: { title: 'Dune', authors: ['Someone Else'], imageLinks: { thumbnail: img(3) } } },
+    { volumeInfo: { title: 'Dune', subtitle: 'A Novel', authors: ['Frank Herbert'], imageLinks: { thumbnail: img(4) } } }] } }));
+  assert.equal(await page.evaluate(() => fetchCoverByTitle('Dune: Deluxe Edition', 'Frank Herbert')), img(4));
+  assert.equal(await page.evaluate(() => sameBook({ title: 'Kindred', authors: ['Octavia E. Butler', 'SparkNotes'] }, 'Kindred', 'Octavia Butler')), true, 'real entries list guides among later authors');
+  await page.evaluate(u => { coversDB.b1 = u; save(SK.covers, coversDB); openBookEdit('b1', 'details'); }, img(1));
+  await page.click('#beCoverPick');
+  await page.waitForFunction(() => document.querySelectorAll('.cv-pick button').length === 2);
+  assert.deepEqual(await page.locator('.cv-pick img').evaluateAll(l => l.map(i => i.src)), [img(8), img(4)], 'the book’s editions, no guides, no broken image');
+  await page.locator('.cv-pick button').first().click();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem(SK.covers)).b1), img(8));
+  await page.click('.toast button');
+  assert.equal(await page.evaluate(() => coversDB.b1), img(1));
+  assert.deepEqual(errors.filter(e => !/Failed to load resource|ERR_/.test(e)), []);
   await ctx.close();
 });
 
