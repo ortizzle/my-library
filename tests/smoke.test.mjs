@@ -3620,6 +3620,29 @@ test('removing a book asks in a sheet; Cancel keeps it, Remove removes it', asyn
   await ctx.close();
 });
 
+test('a new year offers a goal from last year’s books, set with one tap and Undo', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  assert.deepEqual(await page.evaluate(() => [[0, 0], [4, 0], [49, 1], [50, 0], [56, 3], [20, 30]].map(a => suggestGoal(...a))), [0, 5, 50, 55, 60, 0]);
+  const y = new Date().getFullYear();
+  await page.evaluate(y => {
+    books = Array.from({ length: 12 }, (_, i) => ({ id: 'g' + i, title: 'Book ' + i, author: 'X', status: 'read', itemType: i > 10 ? 'article' : 'book', lists: [], loans: [], addedAt: 1, updatedAt: 1, date: `${y - 1}-05-05` }));
+    save(SK.books, books); showView('stats');
+  }, y);
+  assert.match(await page.textContent('#goalAsk'), new RegExp(`15 books in ${y}\\?[^]*You finished 11 in ${y - 1}`), 'the article is not counted');
+  await page.click('#goalTake');
+  const stored = () => page.evaluate(y => JSON.parse(localStorage.getItem(SK.goals) || '{}')[y] || 0, y);
+  assert.equal(await stored(), 15);
+  assert.match(await page.textContent('#yearGrid'), /0 of 15/);
+  await page.click('.toast:has-text("Goal set") button');
+  assert.equal(await stored(), 0);
+  await page.evaluate(() => { window.__manualAsk = true; });
+  await page.click('#goalOwn');
+  await page.locator('#appAskInput').waitFor();
+  await page.keyboard.press('Escape');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('the reading goal is set in a sheet with a number field', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => { window.__manualAsk = true; });
