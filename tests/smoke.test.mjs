@@ -4019,6 +4019,53 @@ test('Year in covers: one screen with every cover of the year, saved as a pictur
   await ctx.close();
 });
 
+test('missing page counts are looked up, checked by hand, then saved together, with Undo', async () => {
+  const { ctx, page, errors } = await openApp(browser, base);
+  await page.route('**://openlibrary.org/**', r => {
+    const u = decodeURIComponent(r.request().url()), json = o => r.fulfill({ contentType: 'application/json', body: JSON.stringify(o) });
+    if (u.includes('/api/books')) return json(u.includes('9780000000001') ? { 'ISBN:9780000000001': { title: 'Whatever', number_of_pages: 321 } } : {});
+    if (u.includes('Typical')) return json({ docs: [{ title: 'Typical Study Guide', author_name: ['Someone Else'], number_of_pages_median: 60 }, { title: 'Typical: A Novel', author_name: ['Ann Author'], number_of_pages_median: 288 }] });
+    return json({ docs: [] });
+  });
+  let gb = 200;
+  await page.route('**://www.googleapis.com/books/**', r => gb === 200 ? r.fulfill({ contentType: 'application/json', body: '{}' }) : r.fulfill({ status: gb, body: '' }));
+  await page.evaluate(() => {
+    const mk = (id, x) => ({ id, title: id, author: 'Ann Author', status: 'read', date: '2026-02-0' + (books.length + 1), lists: [], loans: [], addedAt: 1, updatedAt: 1, ...x });
+    books = []; books.push(mk('Mine', { isbn: '978-0-00-000000-1' })); books.push(mk('Typical')); books.push(mk('Obscure')); books.push(mk('Known', { pages: 100 }));
+    books.push(mk('Wish', { status: 'wishlist' })); books.push(mk('Piece', { itemType: 'article' }));
+    save(SK.books, books); showView('stats');
+  });
+  assert.match(await page.textContent('#pagesBtn'), /3 missing page counts/);
+  await page.click('#pagesBtn');
+  await page.waitForSelector('#pagesSave');
+  await page.click('#pagesSheet .sheet-cancel');
+  assert.match(await page.textContent('#pagesBtn'), /3 missing/, 'closing without saving keeps the offer');
+  await page.click('#pagesBtn');
+  await page.waitForSelector('#pagesSave');
+  const rows = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.pf-list li')].map(l => [l.querySelector('b').textContent, l.querySelector('small').textContent + '|' + l.querySelector('input').value])));
+  assert.deepEqual(rows, { Mine: 'Your edition|321', Typical: 'A typical edition|288', Obscure: 'Not found|' }, 'not the study guide');
+  assert.deepEqual(await page.evaluate(() => books.map(b => b.pages || 0)), [0, 0, 0, 100, 0, 0], 'nothing saved yet');
+  await page.fill('[aria-label="Pages in Typical"]', '');
+  assert.equal(await page.textContent('#pagesSave'), 'Save 1 page count');
+  await page.fill('[aria-label="Pages in Obscure"]', '150');
+  await page.click('#pagesSave');
+  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem(SK.books)).map(b => b.pages || 0));
+  assert.deepEqual(await stored(), [321, 0, 150, 100, 0, 0]);
+  assert.equal(await page.locator('#pagesBtn').count(), 0, 'looked up already, so it stops asking');
+  await page.click('.toast:has-text("2 page counts saved") button');
+  assert.deepEqual(await stored(), [0, 0, 0, 100, 0, 0]);
+  await page.waitForSelector('#pagesBtn');
+  // A lookup that fails isn't "not found": it says so and can be tried again.
+  gb = 429;
+  await page.click('#pagesBtn');
+  await page.waitForSelector('#pagesSave');
+  assert.match(await page.textContent('#pagesSheet .next-msg'), /1 book couldn’t be checked just now[^]*Google Books API key/);
+  await page.click('#pagesSheet .sheet-cancel');
+  await page.waitForSelector('#pagesBtn');
+  assert.deepEqual(errors.filter(e => !/429/.test(e)), []);
+  await ctx.close();
+});
+
 test('What to read next explains itself without a key or enough history', async () => {
   const { ctx, page } = await openApp(browser, base);
   await page.evaluate(() => showView('lists'));

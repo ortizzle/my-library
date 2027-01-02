@@ -1012,6 +1012,11 @@ svg.chart{width:100%;overflow:visible;font-family:'Lora',Georgia,serif}
 .ls-blank{width:34px;height:50px;border:1.5px dashed var(--parchment-dark);border-radius:3px}.ls-aa{display:grid;place-items:center;width:34px;height:50px;border-radius:3px;background:var(--parchment-mid);font:600 1rem 'Playfair Display',serif}
 .ls-t{display:grid;gap:.15rem;min-width:0;text-align:left}.ls-t b{font:600 1.05rem/1.25 'Playfair Display',serif;overflow-wrap:anywhere}
 .ls-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}.be-none .ls-sub{white-space:normal}.ls-n{font-size:1.05rem;color:var(--ink-light)}
+.pf-line{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:52px;padding:.5rem 1.02rem;border:1px solid var(--line);border-radius:var(--r);background:var(--cream);color:var(--ink-light);font:.95rem 'Lora',serif;text-align:left;cursor:pointer}.pf-line b{color:var(--burgundy);white-space:nowrap}
+.pf-list{list-style:none;margin:0;padding:0}.pf-list li{display:flex;align-items:center;gap:.8rem;padding:.55rem .2rem;border-top:1px solid var(--line)}
+.pf-t{flex:1;min-width:0}.pf-t b{display:block;font:600 1rem/1.3 'Playfair Display',serif;overflow-wrap:anywhere}.pf-t small{font-size:.86rem;color:#626b80}
+.pf-list input{flex:none;width:86px;min-height:48px;padding:.4rem .6rem;border:1px solid #b9b3a3;border-radius:10px;background:#fff;color:var(--ink);font:1.05rem 'Lora',serif;text-align:right}
+.pf-save{position:sticky;bottom:0;margin-top:.8rem;justify-content:center;min-height:50px;box-shadow:0 -6px 14px var(--cream)}
 .yr-nav{display:flex;gap:.4rem;margin-left:auto}
 .yr-fold{width:100%;min-height:52px;border:0;color:inherit;text-align:left;cursor:pointer;gap:.6rem}
 .yr-fold .list-count,#yearNow .list-count{white-space:nowrap}.yr-fold .list-count{margin-left:auto}
@@ -6887,6 +6892,13 @@ function renderYear(){
   const thisYear=new Date().getFullYear(),ys=pastYears(),now=yearCard(thisYear);
   if(!ys.includes(_pastYear))_pastYear=ys[ys.length-1]||0;
   document.getElementById('yearGrid').innerHTML=buildGoalCard(thisYear,now.n)+now.html+(_pastYear?yearCard(_pastYear,ys).html:'');
+  // Only while there are some not looked up yet; then this line goes away.
+  const tried=pagesTried(),gaps=pagesMissing();
+  if(gaps.some(b=>!tried.has(b.id))){
+    const x=vEl('button','pf-line');x.type='button';x.id='pagesBtn';x.addEventListener('click',openPageFinder);
+    x.append(vEl('span',null,`📏 ${plural(gaps.length,'missing page count')}`),vEl('b',null,'Find them ›'));
+    document.getElementById('yearGrid').append(x);
+  }
 }
 function yearCard(thisYear,ys){
   const now=new Date(),past=thisYear<now.getFullYear();
@@ -6947,6 +6959,98 @@ const YEAR_OPEN='trr_v1_year_open';
 function foldPastYear(){
   localStorage.setItem(YEAR_OPEN,localStorage.getItem(YEAR_OPEN)==='1'?'0':'1');renderYear();
   const h=document.querySelector('#yearPast .yr-fold');if(h)h.focus({preventScroll:true});
+}
+
+// ══ MISSING PAGE COUNTS ══
+// Looks up every book on the shelf that has no length, by its ISBN when there
+// is one (that edition), else by title and author (a typical edition). The list
+// is his to check and change; nothing is saved until he says so.
+const PAGES_TRIED='trr_v1_pages_tried'; // ids already looked up on this device, so Stats stops asking
+function pagesMissing(){
+  const rank={read:0,reading:1,dnf:2,unread:3};
+  return books.filter(b=>b.itemType!=='article'&&b.status!=='wishlist'&&!pageTotal(b.id))
+    .sort((a,b)=>(rank[a.status]??4)-(rank[b.status]??4)||String(b.date||'').localeCompare(String(a.date||''))||String(a.title).localeCompare(String(b.title)));
+}
+function pagesTried(){try{const a=JSON.parse(localStorage.getItem(PAGES_TRIED));return new Set(Array.isArray(a)?a:[]);}catch(e){return new Set();}}
+// A typical length from search hits that really are this book. Pure.
+function typicalPages(hits,title,author){
+  const key=bdKey(title,author);
+  const n=(hits||[]).filter(h=>(h.authors||[]).some(a=>bdKey(h.title,a)===key)).map(h=>+h.pages||0).filter(x=>x>=20&&x<=5000).sort((a,b)=>a-b);
+  return n.length?n[Math.floor((n.length-1)/2)]:0;
+}
+async function findPages(b){
+  const isbn=String(b.isbn||'').replace(/[-\s]/g,''),problems=[],ok=x=>x>=20&&x<=5000;
+  if(isbn){
+    const o=await olByIsbn(isbn);if(o.error)problems.push('Open Library '+o.error);
+    if(o.book&&ok(+o.book.pages))return {n:+o.book.pages,how:'Your edition'};
+    const g=await gbQuery(`isbn:${isbn}`,2);if(g.error)problems.push('Google Books '+g.error);
+    const hit=g.hits.find(h=>h.isbn===isbn&&ok(+h.pages));if(hit)return {n:+hit.pages,how:'Your edition'};
+  }
+  const title=ddShort(b.title),who=String(b.author||'').split(',')[0].trim();
+  if(!who)return {n:0,problems};
+  const o=await olSearch(`${title} ${who}`,5);if(o.error)problems.push('Open Library '+o.error);
+  let n=typicalPages(o.hits,b.title,b.author);
+  if(!n){const g=await gbQuery(`intitle:"${title}" inauthor:"${who}"`,8);if(g.error)problems.push('Google Books '+g.error);n=typicalPages(g.hits,b.title,b.author);}
+  return n?{n,how:'A typical edition'}:{n:0,problems};
+}
+async function openPageFinder(){
+  const todo=pagesMissing();if(!todo.length)return;
+  const old=document.getElementById('pagesSheet');if(old)old.remove();
+  const wrap=vEl('div','sheet-backdrop');wrap.id='pagesSheet';wrap.style.zIndex='8600';
+  const sheet=vEl('div','sheet');sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','pagesTitle');
+  const key=e=>{if(e.key==='Escape')close();};
+  const close=()=>{wrap.remove();document.removeEventListener('keydown',key);if(document.getElementById('view-stats').classList.contains('active'))renderYear();};
+  document.addEventListener('keydown',key);
+  const h=vEl('h3','sheet-title','Missing page counts');h.id='pagesTitle';
+  const body=vEl('div'),say=vEl('p','next-msg'),bar=vEl('span','be-bar-t'),fill=vEl('i');bar.append(fill);say.setAttribute('role','status');
+  const cancel=vEl('button','sheet-cancel','Close');cancel.type='button';cancel.addEventListener('click',close);
+  body.append(say,bar);sheet.append(vEl('div','sheet-grip'),h,body,cancel);wrap.append(sheet);document.body.append(wrap);
+  const found=new Map();let at=0,done=0;
+  const step=()=>{say.textContent=`Looking up ${plural(todo.length,'book')}… ${done} done`;fill.style.width=done/todo.length*100+'%';};step();
+  const worker=async()=>{while(at<todo.length&&wrap.isConnected){const b=todo[at++];found.set(b.id,await findPages(b));done++;if(wrap.isConnected)step();}};
+  await Promise.all([worker(),worker(),worker()]);
+  if(!wrap.isConnected)return;
+  const got=todo.filter(b=>found.get(b.id).n),none=todo.filter(b=>!found.get(b.id).n);
+  const problems=none.flatMap(b=>found.get(b.id).problems||[]),unsure=none.filter(b=>(found.get(b.id).problems||[]).length);
+  // Not found is settled now; a count that was found stays on offer until he saves.
+  const settle=list=>localStorage.setItem(PAGES_TRIED,JSON.stringify([...new Set([...pagesTried(),...list.map(b=>b.id)])].filter(id=>books.some(b=>b.id===id))));
+  settle(none.filter(b=>!unsure.includes(b)));
+  bar.remove();
+  say.textContent=(got.length?`Found ${got.length} of ${todo.length}. Change any that don’t match your copy, or clear one to skip it.`:'None found. You can type any you know.')
+    +(unsure.length?` ${plural(unsure.length,'book')} couldn’t be checked just now, so try again later.${quotaHint(problems)}`:'');
+  const save1=vEl('button','btn btn-primary be-wide pf-save');save1.type='button';save1.id='pagesSave';
+  const inputs=[],count=()=>{const n=inputs.filter(([,i])=>+i.value>0).length;save1.textContent=n?`Save ${plural(n,'page count')}`:'Nothing to save';save1.disabled=!n;};
+  const list=items=>{
+    const ul=vEl('ul','pf-list');
+    for(const b of items){
+      const f=found.get(b.id),li=vEl('li'),t=vEl('span','pf-t'),i=document.createElement('input');
+      t.append(vEl('b',null,ddShort(b.title)),vEl('small',null,f.n?f.how:unsure.includes(b)?'Couldn’t check':'Not found'));
+      Object.assign(i,{type:'number',inputMode:'numeric',min:1,max:5000,value:f.n||'',placeholder:'Pages'});i.setAttribute('aria-label',`Pages in ${b.title}`);
+      i.addEventListener('input',count);inputs.push([b.id,i]);li.append(listCover(b),t,i);ul.append(li);
+    }
+    return ul;
+  };
+  if(got.length)body.append(list(got));
+  if(none.length){if(got.length)body.append(vEl('div','sheet-label','Not found'));body.append(list(none));}
+  body.append(save1);count();
+  save1.addEventListener('click',()=>{
+    const put=[];
+    for(const [id,i] of inputs){
+      const b=books.find(x=>x.id===id),n=Math.round(+i.value);
+      if(!b||!(n>0&&n<=5000)||pageTotal(id))continue;
+      b.pages=n;put.push([id,n]);
+    }
+    if(!put.length)return;
+    settle(got);
+    const of=()=>put.map(([id,n])=>[books.find(b=>b.id===id),n]).filter(([b])=>b);
+    saveBooks(...of().map(([b])=>b));close();
+    beUndo(`${plural(put.length,'page count')} saved`,()=>{
+      const back=of().filter(([b,n])=>b.pages===n).map(([b])=>{delete b.pages;return b;});
+      const tried=pagesTried();for(const b of got)tried.delete(b.id);
+      localStorage.setItem(PAGES_TRIED,JSON.stringify([...tried]));
+      if(back.length)saveBooks(...back);refreshBehindEditor();
+    });
+  });
 }
 
 // ══ YEAR IN COVERS ══

@@ -47,7 +47,8 @@ Finishing or leaving a form saves, always with Undo: book fields through
 only the questions that fit the status (`handleStatusChange`). `saveBook()` saves
 only answers to questions that were showing.
 A book's length is `pageTotal(id)`: its sessions' total, else `pages` on the book, which
-is asked for whatever the status and is editable in Details.
+is asked for whatever the status and is editable in Details. Stats offers to look up the
+missing ones (`openPageFinder`): he checks the list, then saves; the line hides once all were tried.
 
 ## Lists
 
